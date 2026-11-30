@@ -120,8 +120,7 @@ export interface ChannelGroup {
   operator: 'any' | 'all';
 
   /**
-   * Whether this channel group was created by the system or a user. Only user
-   * created channel groups can be modified.
+   * Whether this channel group was created by the system or a user.
    */
   source: 'system' | 'user';
 
