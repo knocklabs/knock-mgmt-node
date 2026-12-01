@@ -157,7 +157,8 @@ export type Audience = StaticAudience | DynamicAudience;
  */
 export interface AudienceCondition {
   /**
-   * The operator to use when evaluating the condition.
+   * The operator to use when evaluating the condition. `is_audience_member` and
+   * `is_not_audience_member` can't be used when creating or updating an audience.
    */
   operator:
     | 'equal_to'
@@ -192,7 +193,8 @@ export interface AudienceCondition {
 
   /**
    * The argument to compare against. Can be a static value (string, number, boolean)
-   * or a dynamic path expression.
+   * or a dynamic path expression. For `is_timestamp_between`, a JSON object with ISO
+   * 8601 `start` and `end` datetimes, where `start` is before `end`.
    */
   argument?: string | null;
 }
@@ -247,7 +249,7 @@ export namespace AudienceRequest {
     /**
      * A list of segments that define the dynamic audience membership criteria. Each
      * segment contains one or more conditions joined by AND. Multiple segments are
-     * joined by OR.
+     * joined by OR. At most 10 segments.
      */
     segments?: Array<DynamicAudienceRequest.Segment>;
   }
@@ -255,7 +257,7 @@ export namespace AudienceRequest {
   export namespace DynamicAudienceRequest {
     export interface Segment {
       /**
-       * A list of conditions within this segment, joined by AND.
+       * A list of conditions within this segment, joined by AND. At most 10 conditions.
        */
       conditions: Array<AudiencesAPI.AudienceCondition>;
     }
