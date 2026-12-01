@@ -43,7 +43,14 @@ export class ChannelGroups extends APIResource {
   }
 
   /**
-   * Archives (soft deletes) a channel group by key.
+   * Archives (soft deletes) a channel group by key. Channel groups are account-wide,
+   * so this deletes the group in every environment.
+   *
+   * Returns a 422 with the code `channel_group_in_use` while a workflow that isn't
+   * archived, or a broadcast that hasn't been sent, targets the group in any
+   * environment or branch. Knock checks both a workflow's saved changes and its
+   * published version. Deleting a group frees its key, so upserting the same key
+   * afterward creates a new channel group.
    *
    * @example
    * ```ts
@@ -58,7 +65,12 @@ export class ChannelGroups extends APIResource {
   }
 
   /**
-   * Creates or updates a channel group by key.
+   * Creates or updates a channel group by key. Channel groups are account-wide, so a
+   * change takes effect immediately in every environment, without a commit.
+   *
+   * When `operator` is `any` and the group has more than one rule, every rule except
+   * the last must be an `if` or `unless` rule. Returns a 422 when an `always` rule
+   * comes before the last rule.
    *
    * @example
    * ```ts
@@ -114,8 +126,8 @@ export interface ChannelGroup {
   name: string;
 
   /**
-   * Determines how the channel rules are applied ('any' means any rule can match,
-   * 'all' means all rules must match).
+   * How many matching rules send. `any` sends through the first matching rule's
+   * channel only. `all` sends through every matching rule's channel.
    */
   operator: 'any' | 'all';
 
@@ -256,8 +268,9 @@ export namespace ChannelGroupUpsertParams {
     channel_rules?: Array<ChannelGroup.ChannelRule>;
 
     /**
-     * Determines how the channel rules are applied ('any' means any rule can match,
-     * 'all' means all rules must match). Defaults to 'any'.
+     * How many matching rules send. `any` sends through the first matching rule's
+     * channel only. `all` sends through every matching rule's channel. Defaults to
+     * `any`.
      */
     operator?: 'any' | 'all';
 

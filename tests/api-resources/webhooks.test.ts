@@ -31,7 +31,6 @@ describe('resource webhooks', () => {
         active: true,
         description: 'My webhook endpoint',
       },
-      branch: 'feature-branch',
       environment: 'development',
     });
   });
@@ -54,7 +53,7 @@ describe('resource webhooks', () => {
     await expect(
       client.webhooks.retrieve(
         '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
-        { branch: 'feature-branch', environment: 'development' },
+        { environment: 'development' },
         { path: '/_stainless_unknown_path' },
       ),
     ).rejects.toThrow(KnockMgmt.NotFoundError);
@@ -83,7 +82,6 @@ describe('resource webhooks', () => {
         active: true,
         description: 'My webhook endpoint',
       },
-      branch: 'feature-branch',
       environment: 'development',
     });
   });
@@ -109,7 +107,6 @@ describe('resource webhooks', () => {
           active: true,
           after: 'after',
           before: 'before',
-          branch: 'feature-branch',
           environment: 'development',
           event_type: 'event_type',
           limit: 0,
@@ -137,7 +134,7 @@ describe('resource webhooks', () => {
     await expect(
       client.webhooks.delete(
         '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',
-        { branch: 'feature-branch', environment: 'development' },
+        { environment: 'development' },
         { path: '/_stainless_unknown_path' },
       ),
     ).rejects.toThrow(KnockMgmt.NotFoundError);

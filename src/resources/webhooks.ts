@@ -22,8 +22,8 @@ export class Webhooks extends APIResource {
    * ```
    */
   create(params: WebhookCreateParams, options?: RequestOptions): APIPromise<WebhookCreateResponse> {
-    const { branch, environment, ...body } = params;
-    return this._client.post('/v1/webhooks', { query: { branch, environment }, body, ...options });
+    const { environment, ...body } = params;
+    return this._client.post('/v1/webhooks', { query: { environment }, body, ...options });
   }
 
   /**
@@ -65,8 +65,8 @@ export class Webhooks extends APIResource {
     params: WebhookUpdateParams,
     options?: RequestOptions,
   ): APIPromise<WebhookUpdateResponse> {
-    const { branch, environment, ...body } = params;
-    return this._client.put(path`/v1/webhooks/${id}`, { query: { branch, environment }, body, ...options });
+    const { environment, ...body } = params;
+    return this._client.put(path`/v1/webhooks/${id}`, { query: { environment }, body, ...options });
   }
 
   /**
@@ -102,8 +102,8 @@ export class Webhooks extends APIResource {
     params: WebhookDeleteParams | null | undefined = {},
     options?: RequestOptions,
   ): APIPromise<WebhookDeleteResponse> {
-    const { branch, environment } = params ?? {};
-    return this._client.delete(path`/v1/webhooks/${id}`, { query: { branch, environment }, ...options });
+    const { environment } = params ?? {};
+    return this._client.delete(path`/v1/webhooks/${id}`, { query: { environment }, ...options });
   }
 }
 
@@ -219,13 +219,6 @@ export interface WebhookCreateParams {
   webhook: WebhookRequest;
 
   /**
-   * Query param: The slug of a branch to use. When `environment` is omitted, the
-   * branch is resolved from Development after the account default is injected. When
-   * `environment` is supplied, it must be `"development"`.
-   */
-  branch?: string;
-
-  /**
    * Query param: The environment slug. When omitted, the account's default
    * environment is used.
    */
@@ -233,13 +226,6 @@ export interface WebhookCreateParams {
 }
 
 export interface WebhookRetrieveParams {
-  /**
-   * The slug of a branch to use. When `environment` is omitted, the branch is
-   * resolved from Development after the account default is injected. When
-   * `environment` is supplied, it must be `"development"`.
-   */
-  branch?: string;
-
   /**
    * The environment slug. When omitted, the account's default environment is used.
    */
@@ -251,13 +237,6 @@ export interface WebhookUpdateParams {
    * Body param: The request body for creating or updating an outbound webhook.
    */
   webhook: WebhookRequest;
-
-  /**
-   * Query param: The slug of a branch to use. When `environment` is omitted, the
-   * branch is resolved from Development after the account default is injected. When
-   * `environment` is supplied, it must be `"development"`.
-   */
-  branch?: string;
 
   /**
    * Query param: The environment slug. When omitted, the account's default
@@ -273,13 +252,6 @@ export interface WebhookListParams extends EntriesCursorParams {
   active?: boolean;
 
   /**
-   * The slug of a branch to use. When `environment` is omitted, the branch is
-   * resolved from Development after the account default is injected. When
-   * `environment` is supplied, it must be `"development"`.
-   */
-  branch?: string;
-
-  /**
    * The environment slug. When omitted, the account's default environment is used.
    */
   environment?: string;
@@ -291,13 +263,6 @@ export interface WebhookListParams extends EntriesCursorParams {
 }
 
 export interface WebhookDeleteParams {
-  /**
-   * The slug of a branch to use. When `environment` is omitted, the branch is
-   * resolved from Development after the account default is injected. When
-   * `environment` is supplied, it must be `"development"`.
-   */
-  branch?: string;
-
   /**
    * The environment slug. When omitted, the account's default environment is used.
    */

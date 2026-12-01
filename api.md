@@ -660,3 +660,15 @@ Types:
 Methods:
 
 - <code title="post /v1/feedback">client.feedback.<a href="./src/resources/feedback.ts">create</a>({ ...params }) -> FeedbackCreateResponse</code>
+
+# ChannelProviders
+
+Types:
+
+- <code><a href="./src/resources/channel-providers.ts">ChannelProvider</a></code>
+- <code><a href="./src/resources/channel-providers.ts">ChannelProviderListResponse</a></code>
+
+Methods:
+
+- <code title="get /v1/channel_providers/{provider_id}">client.channelProviders.<a href="./src/resources/channel-providers.ts">retrieve</a>(providerID) -> ChannelProvider</code>
+- <code title="get /v1/channel_providers">client.channelProviders.<a href="./src/resources/channel-providers.ts">list</a>() -> ChannelProviderListResponse</code>

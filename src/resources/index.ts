@@ -81,6 +81,11 @@ export {
   type ChannelGroupsEntriesCursor,
 } from './channel-groups';
 export {
+  ChannelProviders,
+  type ChannelProvider,
+  type ChannelProviderListResponse,
+} from './channel-providers';
+export {
   Channels,
   type Channel,
   type ChannelEnvironmentSettings,

@@ -99,6 +99,11 @@ import {
   ChannelGroupsEntriesCursor,
 } from './resources/channel-groups';
 import {
+  ChannelProvider,
+  ChannelProviderListResponse,
+  ChannelProviders,
+} from './resources/channel-providers';
+import {
   Channel,
   ChannelEnvironmentSettings,
   ChannelListParams,
@@ -1276,6 +1281,7 @@ export class KnockMgmt {
    * Feedback lets you report bugs, friction, and feature requests to Knock.
    */
   feedback: API.Feedback = new API.Feedback(this);
+  channelProviders: API.ChannelProviders = new API.ChannelProviders(this);
 }
 
 KnockMgmt.Templates = Templates;
@@ -1311,6 +1317,7 @@ KnockMgmt.WarehouseSyncs = WarehouseSyncs;
 KnockMgmt.HeadlessAccounts = HeadlessAccounts;
 KnockMgmt.Warehouses = Warehouses;
 KnockMgmt.Feedback = Feedback;
+KnockMgmt.ChannelProviders = ChannelProviders;
 
 export declare namespace KnockMgmt {
   export type RequestOptions = Opts.RequestOptions;
@@ -1789,6 +1796,12 @@ export declare namespace KnockMgmt {
     Feedback as Feedback,
     type FeedbackCreateResponse as FeedbackCreateResponse,
     type FeedbackCreateParams as FeedbackCreateParams,
+  };
+
+  export {
+    ChannelProviders as ChannelProviders,
+    type ChannelProvider as ChannelProvider,
+    type ChannelProviderListResponse as ChannelProviderListResponse,
   };
 
   export type MessageTypeBooleanField = API.MessageTypeBooleanField;
