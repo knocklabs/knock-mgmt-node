@@ -184,6 +184,17 @@ export {
   type GoalsEntriesCursor,
 } from './goals/goals';
 export {
+  GuideGroups,
+  type GuideGroup,
+  type GuideGroupDisplayInterval,
+  type GuideGroupDisplaySequence,
+  type GuideGroupUpdateResponse,
+  type GuideGroupListResponse,
+  type GuideGroupRetrieveParams,
+  type GuideGroupUpdateParams,
+  type GuideGroupListParams,
+} from './guide-groups';
+export {
   Guides,
   type Guide,
   type GuideActivationURLPattern,
@@ -342,14 +353,18 @@ export {
   type WarehouseSyncRequest,
   type WarehouseSyncSource,
   type WarehouseSyncTarget,
+  type WarehouseSyncDeleteResponse,
   type WarehouseSyncListRunsResponse,
+  type WarehouseSyncRetryDeliveryResponse,
   type WarehouseSyncRunResponse,
   type WarehouseSyncUpdateSettingsResponse,
   type WarehouseSyncUpsertResponse,
   type WarehouseSyncValidateResponse,
   type WarehouseSyncRetrieveParams,
   type WarehouseSyncListParams,
+  type WarehouseSyncDeleteParams,
   type WarehouseSyncListRunsParams,
+  type WarehouseSyncRetryDeliveryParams,
   type WarehouseSyncRunParams,
   type WarehouseSyncUpdateSettingsParams,
   type WarehouseSyncUpsertParams,
@@ -359,8 +374,14 @@ export {
 export {
   Warehouses,
   type Warehouse,
+  type WarehouseUpdateResponse,
+  type WarehouseDeleteResponse,
+  type WarehouseTestResponse,
   type WarehouseRetrieveParams,
+  type WarehouseUpdateParams,
   type WarehouseListParams,
+  type WarehouseDeleteParams,
+  type WarehouseTestParams,
   type WarehousesEntriesCursor,
 } from './warehouses';
 export {

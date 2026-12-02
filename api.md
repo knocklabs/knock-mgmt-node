@@ -608,7 +608,9 @@ Types:
 - <code><a href="./src/resources/warehouse-syncs.ts">WarehouseSyncRequest</a></code>
 - <code><a href="./src/resources/warehouse-syncs.ts">WarehouseSyncSource</a></code>
 - <code><a href="./src/resources/warehouse-syncs.ts">WarehouseSyncTarget</a></code>
+- <code><a href="./src/resources/warehouse-syncs.ts">WarehouseSyncDeleteResponse</a></code>
 - <code><a href="./src/resources/warehouse-syncs.ts">WarehouseSyncListRunsResponse</a></code>
+- <code><a href="./src/resources/warehouse-syncs.ts">WarehouseSyncRetryDeliveryResponse</a></code>
 - <code><a href="./src/resources/warehouse-syncs.ts">WarehouseSyncRunResponse</a></code>
 - <code><a href="./src/resources/warehouse-syncs.ts">WarehouseSyncUpdateSettingsResponse</a></code>
 - <code><a href="./src/resources/warehouse-syncs.ts">WarehouseSyncUpsertResponse</a></code>
@@ -618,7 +620,9 @@ Methods:
 
 - <code title="get /v1/warehouse_syncs/{warehouse_sync_key}">client.warehouseSyncs.<a href="./src/resources/warehouse-syncs.ts">retrieve</a>(warehouseSyncKey, { ...params }) -> WarehouseSync</code>
 - <code title="get /v1/warehouse_syncs">client.warehouseSyncs.<a href="./src/resources/warehouse-syncs.ts">list</a>({ ...params }) -> WarehouseSyncsEntriesCursor</code>
+- <code title="delete /v1/warehouse_syncs/{warehouse_sync_key}">client.warehouseSyncs.<a href="./src/resources/warehouse-syncs.ts">delete</a>(warehouseSyncKey, { ...params }) -> WarehouseSyncDeleteResponse</code>
 - <code title="get /v1/warehouse_syncs/{warehouse_sync_key}/runs">client.warehouseSyncs.<a href="./src/resources/warehouse-syncs.ts">listRuns</a>(warehouseSyncKey, { ...params }) -> WarehouseSyncListRunsResponse</code>
+- <code title="put /v1/warehouse_syncs/{warehouse_sync_key}/retry_delivery">client.warehouseSyncs.<a href="./src/resources/warehouse-syncs.ts">retryDelivery</a>(warehouseSyncKey, { ...params }) -> WarehouseSyncRetryDeliveryResponse</code>
 - <code title="put /v1/warehouse_syncs/{warehouse_sync_key}/run">client.warehouseSyncs.<a href="./src/resources/warehouse-syncs.ts">run</a>(warehouseSyncKey, { ...params }) -> WarehouseSyncRunResponse</code>
 - <code title="put /v1/warehouse_syncs/{warehouse_sync_key}/settings">client.warehouseSyncs.<a href="./src/resources/warehouse-syncs.ts">updateSettings</a>(warehouseSyncKey, { ...params }) -> WarehouseSyncUpdateSettingsResponse</code>
 - <code title="put /v1/warehouse_syncs/{warehouse_sync_key}">client.warehouseSyncs.<a href="./src/resources/warehouse-syncs.ts">upsert</a>(warehouseSyncKey, { ...params }) -> WarehouseSyncUpsertResponse</code>
@@ -645,11 +649,17 @@ Methods:
 Types:
 
 - <code><a href="./src/resources/warehouses.ts">Warehouse</a></code>
+- <code><a href="./src/resources/warehouses.ts">WarehouseUpdateResponse</a></code>
+- <code><a href="./src/resources/warehouses.ts">WarehouseDeleteResponse</a></code>
+- <code><a href="./src/resources/warehouses.ts">WarehouseTestResponse</a></code>
 
 Methods:
 
 - <code title="get /v1/warehouses/{warehouse_key}">client.warehouses.<a href="./src/resources/warehouses.ts">retrieve</a>(warehouseKey, { ...params }) -> Warehouse</code>
+- <code title="put /v1/warehouses/{warehouse_key}">client.warehouses.<a href="./src/resources/warehouses.ts">update</a>(warehouseKey, { ...params }) -> WarehouseUpdateResponse</code>
 - <code title="get /v1/warehouses">client.warehouses.<a href="./src/resources/warehouses.ts">list</a>({ ...params }) -> WarehousesEntriesCursor</code>
+- <code title="delete /v1/warehouses/{warehouse_key}">client.warehouses.<a href="./src/resources/warehouses.ts">delete</a>(warehouseKey, { ...params }) -> WarehouseDeleteResponse</code>
+- <code title="put /v1/warehouses/{warehouse_key}/test">client.warehouses.<a href="./src/resources/warehouses.ts">test</a>(warehouseKey, { ...params }) -> WarehouseTestResponse</code>
 
 # Feedback
 
@@ -672,3 +682,19 @@ Methods:
 
 - <code title="get /v1/channel_providers/{provider_id}">client.channelProviders.<a href="./src/resources/channel-providers.ts">retrieve</a>(providerID) -> ChannelProvider</code>
 - <code title="get /v1/channel_providers">client.channelProviders.<a href="./src/resources/channel-providers.ts">list</a>() -> ChannelProviderListResponse</code>
+
+# GuideGroups
+
+Types:
+
+- <code><a href="./src/resources/guide-groups.ts">GuideGroup</a></code>
+- <code><a href="./src/resources/guide-groups.ts">GuideGroupDisplayInterval</a></code>
+- <code><a href="./src/resources/guide-groups.ts">GuideGroupDisplaySequence</a></code>
+- <code><a href="./src/resources/guide-groups.ts">GuideGroupUpdateResponse</a></code>
+- <code><a href="./src/resources/guide-groups.ts">GuideGroupListResponse</a></code>
+
+Methods:
+
+- <code title="get /v1/guide_groups/{guide_group_key}">client.guideGroups.<a href="./src/resources/guide-groups.ts">retrieve</a>(guideGroupKey, { ...params }) -> GuideGroup</code>
+- <code title="put /v1/guide_groups/{guide_group_key}">client.guideGroups.<a href="./src/resources/guide-groups.ts">update</a>(guideGroupKey, { ...params }) -> GuideGroupUpdateResponse</code>
+- <code title="get /v1/guide_groups">client.guideGroups.<a href="./src/resources/guide-groups.ts">list</a>({ ...params }) -> GuideGroupListResponse</code>

@@ -1,6 +1,7 @@
 // File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
 import { APIResource } from '../core/resource';
+import * as WorkflowsAPI from './workflows/workflows';
 import { APIPromise } from '../core/api-promise';
 import { EntriesCursor, type EntriesCursorParams, PagePromise } from '../core/pagination';
 import { RequestOptions } from '../internal/request-options';
@@ -142,6 +143,11 @@ export interface ChannelEnvironmentSettings {
    * by channel type.
    */
   channel_settings?: { [key: string]: unknown } | null;
+
+  /**
+   * A group of conditions to be evaluated.
+   */
+  conditions?: WorkflowsAPI.ConditionGroup | null;
 
   /**
    * Provider-specific settings (e.g., API keys, credentials). Structure varies by

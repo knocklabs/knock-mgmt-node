@@ -51,6 +51,34 @@ export class WarehouseSyncs extends APIResource {
   }
 
   /**
+   * Archives a warehouse sync in a given environment and stops it from running. A
+   * sync lives in one environment, so no other environment is changed. Records it
+   * already imported stay in Knock, and its key can be used for a new sync.
+   * Archiving can't be undone.
+   *
+   * Returns a 404 when no live sync has the key, including when it's already
+   * archived.
+   *
+   * @example
+   * ```ts
+   * const warehouseSync = await client.warehouseSyncs.delete(
+   *   'warehouse_sync_key',
+   * );
+   * ```
+   */
+  delete(
+    warehouseSyncKey: string,
+    params: WarehouseSyncDeleteParams | null | undefined = {},
+    options?: RequestOptions,
+  ): APIPromise<WarehouseSyncDeleteResponse> {
+    const { environment } = params ?? {};
+    return this._client.delete(path`/v1/warehouse_syncs/${warehouseSyncKey}`, {
+      query: { environment },
+      ...options,
+    });
+  }
+
+  /**
    * Returns the most recent runs of a warehouse sync, newest first.
    *
    * @example
@@ -66,6 +94,30 @@ export class WarehouseSyncs extends APIResource {
     options?: RequestOptions,
   ): APIPromise<WarehouseSyncListRunsResponse> {
     return this._client.get(path`/v1/warehouse_syncs/${warehouseSyncKey}/runs`, { query, ...options });
+  }
+
+  /**
+   * Delivers the published warehouse sync again after its delivery failed, when its
+   * `status` is `delivery_failed`. The last version that delivered keeps running
+   * until this succeeds. Refused for any other status.
+   *
+   * @example
+   * ```ts
+   * const response = await client.warehouseSyncs.retryDelivery(
+   *   'warehouse_sync_key',
+   * );
+   * ```
+   */
+  retryDelivery(
+    warehouseSyncKey: string,
+    params: WarehouseSyncRetryDeliveryParams | null | undefined = {},
+    options?: RequestOptions,
+  ): APIPromise<WarehouseSyncRetryDeliveryResponse> {
+    const { environment } = params ?? {};
+    return this._client.put(path`/v1/warehouse_syncs/${warehouseSyncKey}/retry_delivery`, {
+      query: { environment },
+      ...options,
+    });
   }
 
   /**
@@ -453,6 +505,16 @@ export interface WarehouseSyncTarget {
 }
 
 /**
+ * The response from archiving a warehouse sync.
+ */
+export interface WarehouseSyncDeleteResponse {
+  /**
+   * The result of the archive operation.
+   */
+  result: string;
+}
+
+/**
  * A paginated list of WarehouseSyncRun. Contains a list of entries and page
  * information.
  */
@@ -552,6 +614,17 @@ export namespace WarehouseSyncListRunsResponse {
 /**
  * Wraps the WarehouseSync response under the `warehouse_sync` key.
  */
+export interface WarehouseSyncRetryDeliveryResponse {
+  /**
+   * A warehouse sync reads rows from a warehouse on a schedule and writes them to
+   * Knock as users, tenants, objects, audience members, or subscriptions.
+   */
+  warehouse_sync: WarehouseSync;
+}
+
+/**
+ * Wraps the WarehouseSync response under the `warehouse_sync` key.
+ */
 export interface WarehouseSyncRunResponse {
   /**
    * A warehouse sync reads rows from a warehouse on a schedule and writes them to
@@ -621,7 +694,21 @@ export interface WarehouseSyncListParams extends EntriesCursorParams {
   hide_uncommitted_changes?: boolean;
 }
 
+export interface WarehouseSyncDeleteParams {
+  /**
+   * The environment slug. When omitted, the account's default environment is used.
+   */
+  environment?: string;
+}
+
 export interface WarehouseSyncListRunsParams {
+  /**
+   * The environment slug. When omitted, the account's default environment is used.
+   */
+  environment?: string;
+}
+
+export interface WarehouseSyncRetryDeliveryParams {
   /**
    * The environment slug. When omitted, the account's default environment is used.
    */
@@ -704,7 +791,9 @@ export declare namespace WarehouseSyncs {
     type WarehouseSyncRequest as WarehouseSyncRequest,
     type WarehouseSyncSource as WarehouseSyncSource,
     type WarehouseSyncTarget as WarehouseSyncTarget,
+    type WarehouseSyncDeleteResponse as WarehouseSyncDeleteResponse,
     type WarehouseSyncListRunsResponse as WarehouseSyncListRunsResponse,
+    type WarehouseSyncRetryDeliveryResponse as WarehouseSyncRetryDeliveryResponse,
     type WarehouseSyncRunResponse as WarehouseSyncRunResponse,
     type WarehouseSyncUpdateSettingsResponse as WarehouseSyncUpdateSettingsResponse,
     type WarehouseSyncUpsertResponse as WarehouseSyncUpsertResponse,
@@ -712,7 +801,9 @@ export declare namespace WarehouseSyncs {
     type WarehouseSyncsEntriesCursor as WarehouseSyncsEntriesCursor,
     type WarehouseSyncRetrieveParams as WarehouseSyncRetrieveParams,
     type WarehouseSyncListParams as WarehouseSyncListParams,
+    type WarehouseSyncDeleteParams as WarehouseSyncDeleteParams,
     type WarehouseSyncListRunsParams as WarehouseSyncListRunsParams,
+    type WarehouseSyncRetryDeliveryParams as WarehouseSyncRetryDeliveryParams,
     type WarehouseSyncRunParams as WarehouseSyncRunParams,
     type WarehouseSyncUpdateSettingsParams as WarehouseSyncUpdateSettingsParams,
     type WarehouseSyncUpsertParams as WarehouseSyncUpsertParams,

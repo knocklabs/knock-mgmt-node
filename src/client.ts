@@ -176,6 +176,17 @@ import {
 } from './resources/email-layouts';
 import { Feedback, FeedbackCreateParams, FeedbackCreateResponse } from './resources/feedback';
 import {
+  GuideGroup,
+  GuideGroupDisplayInterval,
+  GuideGroupDisplaySequence,
+  GuideGroupListParams,
+  GuideGroupListResponse,
+  GuideGroupRetrieveParams,
+  GuideGroupUpdateParams,
+  GuideGroupUpdateResponse,
+  GuideGroups,
+} from './resources/guide-groups';
+import {
   Guide,
   GuideActivateParams,
   GuideActivateResponse,
@@ -323,12 +334,16 @@ import {
 import {
   WarehouseSync,
   WarehouseSyncChangeTracking,
+  WarehouseSyncDeleteParams,
+  WarehouseSyncDeleteResponse,
   WarehouseSyncListParams,
   WarehouseSyncListRunsParams,
   WarehouseSyncListRunsResponse,
   WarehouseSyncMapping,
   WarehouseSyncRequest,
   WarehouseSyncRetrieveParams,
+  WarehouseSyncRetryDeliveryParams,
+  WarehouseSyncRetryDeliveryResponse,
   WarehouseSyncRunParams,
   WarehouseSyncRunResponse,
   WarehouseSyncSource,
@@ -344,8 +359,14 @@ import {
 } from './resources/warehouse-syncs';
 import {
   Warehouse,
+  WarehouseDeleteParams,
+  WarehouseDeleteResponse,
   WarehouseListParams,
   WarehouseRetrieveParams,
+  WarehouseTestParams,
+  WarehouseTestResponse,
+  WarehouseUpdateParams,
+  WarehouseUpdateResponse,
   Warehouses,
   WarehousesEntriesCursor,
 } from './resources/warehouses';
@@ -1282,6 +1303,10 @@ export class KnockMgmt {
    */
   feedback: API.Feedback = new API.Feedback(this);
   channelProviders: API.ChannelProviders = new API.ChannelProviders(this);
+  /**
+   * Guides let you define in-app guides that can be displayed to users based on priority and other conditions.
+   */
+  guideGroups: API.GuideGroups = new API.GuideGroups(this);
 }
 
 KnockMgmt.Templates = Templates;
@@ -1318,6 +1343,7 @@ KnockMgmt.HeadlessAccounts = HeadlessAccounts;
 KnockMgmt.Warehouses = Warehouses;
 KnockMgmt.Feedback = Feedback;
 KnockMgmt.ChannelProviders = ChannelProviders;
+KnockMgmt.GuideGroups = GuideGroups;
 
 export declare namespace KnockMgmt {
   export type RequestOptions = Opts.RequestOptions;
@@ -1759,7 +1785,9 @@ export declare namespace KnockMgmt {
     type WarehouseSyncRequest as WarehouseSyncRequest,
     type WarehouseSyncSource as WarehouseSyncSource,
     type WarehouseSyncTarget as WarehouseSyncTarget,
+    type WarehouseSyncDeleteResponse as WarehouseSyncDeleteResponse,
     type WarehouseSyncListRunsResponse as WarehouseSyncListRunsResponse,
+    type WarehouseSyncRetryDeliveryResponse as WarehouseSyncRetryDeliveryResponse,
     type WarehouseSyncRunResponse as WarehouseSyncRunResponse,
     type WarehouseSyncUpdateSettingsResponse as WarehouseSyncUpdateSettingsResponse,
     type WarehouseSyncUpsertResponse as WarehouseSyncUpsertResponse,
@@ -1767,7 +1795,9 @@ export declare namespace KnockMgmt {
     type WarehouseSyncsEntriesCursor as WarehouseSyncsEntriesCursor,
     type WarehouseSyncRetrieveParams as WarehouseSyncRetrieveParams,
     type WarehouseSyncListParams as WarehouseSyncListParams,
+    type WarehouseSyncDeleteParams as WarehouseSyncDeleteParams,
     type WarehouseSyncListRunsParams as WarehouseSyncListRunsParams,
+    type WarehouseSyncRetryDeliveryParams as WarehouseSyncRetryDeliveryParams,
     type WarehouseSyncRunParams as WarehouseSyncRunParams,
     type WarehouseSyncUpdateSettingsParams as WarehouseSyncUpdateSettingsParams,
     type WarehouseSyncUpsertParams as WarehouseSyncUpsertParams,
@@ -1787,9 +1817,15 @@ export declare namespace KnockMgmt {
   export {
     Warehouses as Warehouses,
     type Warehouse as Warehouse,
+    type WarehouseUpdateResponse as WarehouseUpdateResponse,
+    type WarehouseDeleteResponse as WarehouseDeleteResponse,
+    type WarehouseTestResponse as WarehouseTestResponse,
     type WarehousesEntriesCursor as WarehousesEntriesCursor,
     type WarehouseRetrieveParams as WarehouseRetrieveParams,
+    type WarehouseUpdateParams as WarehouseUpdateParams,
     type WarehouseListParams as WarehouseListParams,
+    type WarehouseDeleteParams as WarehouseDeleteParams,
+    type WarehouseTestParams as WarehouseTestParams,
   };
 
   export {
@@ -1802,6 +1838,18 @@ export declare namespace KnockMgmt {
     ChannelProviders as ChannelProviders,
     type ChannelProvider as ChannelProvider,
     type ChannelProviderListResponse as ChannelProviderListResponse,
+  };
+
+  export {
+    GuideGroups as GuideGroups,
+    type GuideGroup as GuideGroup,
+    type GuideGroupDisplayInterval as GuideGroupDisplayInterval,
+    type GuideGroupDisplaySequence as GuideGroupDisplaySequence,
+    type GuideGroupUpdateResponse as GuideGroupUpdateResponse,
+    type GuideGroupListResponse as GuideGroupListResponse,
+    type GuideGroupRetrieveParams as GuideGroupRetrieveParams,
+    type GuideGroupUpdateParams as GuideGroupUpdateParams,
+    type GuideGroupListParams as GuideGroupListParams,
   };
 
   export type MessageTypeBooleanField = API.MessageTypeBooleanField;
