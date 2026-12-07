@@ -378,7 +378,7 @@ export interface Duration {
 }
 
 /**
- * A goal condition: an event plus optional match conditions.
+ * A goal condition: an event plus, for a source event, optional match conditions.
  */
 export interface ExitCriteriaItems {
   /**
@@ -391,8 +391,8 @@ export interface ExitCriteriaItems {
 
   /**
    * Optional list of condition groups. The rule matches when any group matches, and
-   * a group matches when all of its conditions match. Must be empty for
-   * goal_completed.
+   * a group matches when all of its conditions match. Only for integration_source.
+   * Must be empty for goal_completed and audience.
    */
   match_conditions?: Array<ConditionGroup>;
 }
