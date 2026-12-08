@@ -2097,14 +2097,24 @@ export namespace WorkflowTriggerEvents {
     event_type: 'track';
 
     /**
-     * The ID of the integration source that emits the event.
-     */
-    integration_source_id: string;
-
-    /**
      * The trigger event type.
      */
     type: 'source_event';
+
+    /**
+     * The ID of the integration source that emits the event. One of
+     * `integration_source_id` or `integration_source_key` is required. Ignored when
+     * `integration_source_key` is also given and resolves.
+     */
+    integration_source_id?: string;
+
+    /**
+     * The key of the integration source that emits the event. One of
+     * `integration_source_id` or `integration_source_key` is required. Takes
+     * precedence over `integration_source_id` when both are given. Prefer this field,
+     * since keys are portable across accounts.
+     */
+    integration_source_key?: string;
 
     /**
      * Optional parameters to customize the triggered workflow run.
