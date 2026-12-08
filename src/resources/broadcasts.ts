@@ -635,10 +635,18 @@ export interface BroadcastRunParams {
   settings?: BroadcastRunParams.Settings;
 
   /**
-   * Body param: When set, runs only this message-sending channel step. Guide steps,
-   * legacy in-app steps, and unknown ids are rejected.
+   * Body param: The id of a message-sending channel step to run on its own. Prefer
+   * `step_ref`, which takes priority when both are set. Guide steps, legacy in-app
+   * steps, and unknown ids are rejected.
    */
   step_id?: string | null;
+
+  /**
+   * Body param: When set, runs only the message-sending channel step with this
+   * `ref`. Takes priority over `step_id`. Guide steps, legacy in-app steps, and
+   * unknown refs are rejected.
+   */
+  step_ref?: string | null;
 
   /**
    * Body param: The tenant to associate the broadcast run with. Must not contain
