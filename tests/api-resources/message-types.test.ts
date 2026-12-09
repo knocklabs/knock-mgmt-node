@@ -124,6 +124,7 @@ describe('resource messageTypes', () => {
       commit_message: 'commit_message',
       environment: 'development',
       force: true,
+      preserve_semver: true,
     });
   });
 

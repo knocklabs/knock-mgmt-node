@@ -72,9 +72,19 @@ export class MessageTypes extends APIResource {
     params: MessageTypeUpsertParams,
     options?: RequestOptions,
   ): APIPromise<MessageTypeUpsertResponse> {
-    const { allow_empty, annotate, branch, commit, commit_message, environment, force, ...body } = params;
+    const {
+      allow_empty,
+      annotate,
+      branch,
+      commit,
+      commit_message,
+      environment,
+      force,
+      preserve_semver,
+      ...body
+    } = params;
     return this._client.put(path`/v1/message_types/${messageTypeKey}`, {
-      query: { allow_empty, annotate, branch, commit, commit_message, environment, force },
+      query: { allow_empty, annotate, branch, commit, commit_message, environment, force, preserve_semver },
       body,
       ...options,
     });
@@ -390,6 +400,15 @@ export interface MessageTypeUpsertParams {
    * environment check and origin environment checks.
    */
   force?: boolean;
+
+  /**
+   * Query param: When set to true with `commit`, publishes the message type at the
+   * `semver` given in the request body instead of the next computed semver. The
+   * semver must not be lower than the last published one, and can only equal it when
+   * the variants are unchanged. Useful for keeping message types in step across
+   * accounts. Not supported on branches.
+   */
+  preserve_semver?: boolean;
 }
 
 export interface MessageTypeValidateParams {
