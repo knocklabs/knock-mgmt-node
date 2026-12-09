@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.49.0](https://github.com/knocklabs/knock-mgmt-node/compare/v0.48.0...v0.49.0) (2026-12-09)
+
+
+### Features
+
+* Add integration_source_key to workflow event triggers for upserts and validation (v0.1.1845) ([4c7f991](https://github.com/knocklabs/knock-mgmt-node/commit/4c7f99160a826fe26d34ca09db051f8057cf26e3))
+* Run broadcasts and workflows from a specific message-sending step by ref (v0.1.1847) ([60fcead](https://github.com/knocklabs/knock-mgmt-node/commit/60fcead256dd507824472210449be734c2c5ccff))
+* update mapi spec to v0.1.1843 ([51c3778](https://github.com/knocklabs/knock-mgmt-node/commit/51c377829c134fd0f0aae18b231c97e82504ab0e))
+* Upsert message types can now set the optional preserve_semver flag (v0.1.1848) ([63c0b57](https://github.com/knocklabs/knock-mgmt-node/commit/63c0b57f129d7696df2ac0d6a2f8cb9e9fe79f5e))
+
 ## [0.48.0](https://github.com/knocklabs/knock-mgmt-node/compare/v0.47.0...v0.48.0) (2026-12-02)
 
 
