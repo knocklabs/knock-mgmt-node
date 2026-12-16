@@ -168,6 +168,11 @@ export namespace AuthVerifyResponse {
     tenant_preferences_allowed?: boolean;
 
     /**
+     * Whether translation management system integrations are available.
+     */
+    translation_integrations_allowed?: boolean;
+
+    /**
      * Whether multi-language translations are supported.
      */
     translations_allowed?: boolean;

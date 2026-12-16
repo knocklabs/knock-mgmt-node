@@ -542,9 +542,10 @@ export namespace WarehouseSyncListRunsResponse {
     id: string;
 
     /**
-     * The status of the run.
+     * The status of the run. A run is `did_not_finish` when it never reported an end
+     * and a later run has started since. That status changes if the run ends later.
      */
-    status: 'running' | 'completed' | 'completed_with_errors' | 'failed';
+    status: 'running' | 'completed' | 'completed_with_errors' | 'failed' | 'did_not_finish';
 
     /**
      * When the run ended.
