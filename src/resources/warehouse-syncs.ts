@@ -244,7 +244,7 @@ export interface WarehouseSync {
   /**
    * How often the sync runs, in minutes.
    */
-  frequency_minutes: 10 | 15 | 60 | 360 | 720 | 1440;
+  frequency_minutes: 15 | 60 | 360 | 720 | 1440;
 
   /**
    * Whether the sync has a draft that hasn't been published.
@@ -737,7 +737,7 @@ export interface WarehouseSyncUpdateSettingsParams {
   /**
    * Body param: How often the sync runs, in minutes.
    */
-  frequency_minutes?: 10 | 15 | 60 | 360 | 720 | 1440;
+  frequency_minutes?: 15 | 60 | 360 | 720 | 1440;
 }
 
 export interface WarehouseSyncUpsertParams {

@@ -1,6 +1,7 @@
 // File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
 import { APIResource } from '../core/resource';
+import * as GoalsAPI from './goals/goals';
 import * as WorkflowsAPI from './workflows/workflows';
 import { APIPromise } from '../core/api-promise';
 import { EntriesCursor, type EntriesCursorParams, PagePromise } from '../core/pagination';
@@ -291,8 +292,9 @@ export interface Broadcast {
   status: 'draft' | 'scheduled' | 'sent';
 
   /**
-   * A list of broadcast step objects in the broadcast. Broadcasts only support
-   * channel, branch, and delay steps.
+   * A list of broadcast step objects in the broadcast. Broadcasts support channel,
+   * delay, branch, random cohort, update data, update object, update tenant, update
+   * user, and wait for event steps.
    */
   steps: Array<
     | WorkflowsAPI.WorkflowWebhookStep
@@ -305,6 +307,11 @@ export interface Broadcast {
     | WorkflowsAPI.WorkflowBranchStep
     | WorkflowsAPI.WorkflowDelayStep
     | WorkflowsAPI.WorkflowRandomCohortStep
+    | WorkflowsAPI.WorkflowUpdateDataStep
+    | WorkflowsAPI.WorkflowUpdateObjectStep
+    | WorkflowsAPI.WorkflowUpdateTenantStep
+    | WorkflowsAPI.WorkflowUpdateUserStep
+    | WorkflowWaitForEventStep
   >;
 
   /**
@@ -389,8 +396,9 @@ export interface BroadcastRequest {
   name: string;
 
   /**
-   * A list of broadcast step objects in the broadcast. Broadcasts only support
-   * channel, branch, and delay steps.
+   * A list of broadcast step objects in the broadcast. Broadcasts support channel,
+   * delay, branch, random cohort, update data, update object, update tenant, update
+   * user, and wait for event steps.
    */
   steps: Array<
     | WorkflowsAPI.WorkflowWebhookStep
@@ -403,6 +411,11 @@ export interface BroadcastRequest {
     | WorkflowsAPI.WorkflowBranchStep
     | WorkflowsAPI.WorkflowDelayStep
     | WorkflowsAPI.WorkflowRandomCohortStep
+    | WorkflowsAPI.WorkflowUpdateDataStep
+    | WorkflowsAPI.WorkflowUpdateObjectStep
+    | WorkflowsAPI.WorkflowUpdateTenantStep
+    | WorkflowsAPI.WorkflowUpdateUserStep
+    | WorkflowWaitForEventStep
   >;
 
   /**
@@ -454,6 +467,353 @@ export namespace BroadcastRequest {
      * opted out of a certain kind. Defaults to false.
      */
     override_preferences?: boolean;
+  }
+}
+
+/**
+ * A wait for event function step that pauses a workflow until a matching event is
+ * received.
+ */
+export interface WorkflowWaitForEventStep {
+  /**
+   * The reference key of the workflow step. Must be unique per workflow.
+   */
+  ref: string;
+
+  /**
+   * The settings for the wait for event step. When `event.event_type` is `message`
+   * or `workflow`, `match_conditions` is required.
+   */
+  settings:
+    | WorkflowWaitForEventStep.UnionMember0
+    | WorkflowWaitForEventStep.UnionMember1
+    | WorkflowWaitForEventStep.UnionMember2
+    | WorkflowWaitForEventStep.UnionMember3
+    | WorkflowWaitForEventStep.UnionMember4;
+
+  /**
+   * The type of the workflow step.
+   */
+  type: 'wait_for_event';
+
+  /**
+   * A group of conditions to be evaluated.
+   */
+  conditions?: WorkflowsAPI.ConditionGroup | null;
+
+  /**
+   * An arbitrary string attached to a workflow step. Useful for adding notes about
+   * the workflow for internal purposes.
+   */
+  description?: string | null;
+
+  /**
+   * A name for the workflow step.
+   */
+  name?: string | null;
+}
+
+export namespace WorkflowWaitForEventStep {
+  /**
+   * Settings for waiting on an integration source event.
+   */
+  export interface UnionMember0 {
+    /**
+     * An integration source event to wait for.
+     */
+    event: GoalsAPI.WorkflowWaitForEventIntegrationSourceEvent;
+
+    /**
+     * A duration of time, represented as a unit and a value.
+     */
+    expires_after?: WorkflowsAPI.Duration | null;
+
+    /**
+     * A list of condition groups the incoming event must match to resolve the wait.
+     */
+    match_conditions?: Array<UnionMember0.MatchCondition>;
+
+    /**
+     * The action to take when a matching event is received.
+     */
+    on_match?: 'continue' | 'halt';
+
+    /**
+     * The action to take when the wait expires before a match.
+     */
+    on_timeout?: 'continue' | 'halt';
+  }
+
+  export namespace UnionMember0 {
+    export interface MatchCondition {
+      /**
+       * A list of conditions.
+       */
+      conditions?: Array<WorkflowsAPI.Condition>;
+
+      /**
+       * The operator used to join the conditions in the group.
+       */
+      operator?: 'and';
+    }
+  }
+
+  /**
+   * Settings for waiting on a message event.
+   */
+  export interface UnionMember1 {
+    /**
+     * A message event to wait for from a message source.
+     */
+    event: UnionMember1.Event;
+
+    /**
+     * Required when waiting for a message event. A list of condition groups the
+     * incoming event must match to resolve the wait.
+     */
+    match_conditions: Array<UnionMember1.MatchCondition>;
+
+    /**
+     * A duration of time, represented as a unit and a value.
+     */
+    expires_after?: WorkflowsAPI.Duration | null;
+
+    /**
+     * The action to take when a matching event is received.
+     */
+    on_match?: 'continue' | 'halt';
+
+    /**
+     * The action to take when the wait expires before a match.
+     */
+    on_timeout?: 'continue' | 'halt';
+  }
+
+  export namespace UnionMember1 {
+    /**
+     * A message event to wait for from a message source.
+     */
+    export interface Event {
+      /**
+       * The message lifecycle event to wait for.
+       */
+      event_key:
+        | 'created'
+        | 'queued'
+        | 'sent'
+        | 'not_sent'
+        | 'delivered'
+        | 'delivery_attempted'
+        | 'undelivered'
+        | 'bounced'
+        | 'complaint'
+        | 'read'
+        | 'unread'
+        | 'seen'
+        | 'unseen'
+        | 'archived'
+        | 'unarchived'
+        | 'interacted'
+        | 'link_clicked';
+
+      /**
+       * The type of event to wait for.
+       */
+      event_type: 'message';
+
+      /**
+       * The key of the message source to scope the wait to.
+       */
+      source_key: string;
+
+      /**
+       * The type of message source to scope the wait to.
+       */
+      source_type: 'workflow' | 'broadcast' | 'guide';
+    }
+
+    export interface MatchCondition {
+      /**
+       * A list of conditions.
+       */
+      conditions?: Array<WorkflowsAPI.Condition>;
+
+      /**
+       * The operator used to join the conditions in the group.
+       */
+      operator?: 'and';
+    }
+  }
+
+  /**
+   * Settings for waiting on a workflow event.
+   */
+  export interface UnionMember2 {
+    /**
+     * A workflow lifecycle event to wait for from a child workflow run for the same
+     * recipient.
+     */
+    event: UnionMember2.Event;
+
+    /**
+     * Required when waiting for a workflow event. A list of condition groups the
+     * incoming event must match to resolve the wait.
+     */
+    match_conditions: Array<UnionMember2.MatchCondition>;
+
+    /**
+     * A duration of time, represented as a unit and a value.
+     */
+    expires_after?: WorkflowsAPI.Duration | null;
+
+    /**
+     * The action to take when a matching event is received.
+     */
+    on_match?: 'continue' | 'halt';
+
+    /**
+     * The action to take when the wait expires before a match.
+     */
+    on_timeout?: 'continue' | 'halt';
+  }
+
+  export namespace UnionMember2 {
+    /**
+     * A workflow lifecycle event to wait for from a child workflow run for the same
+     * recipient.
+     */
+    export interface Event {
+      /**
+       * The workflow lifecycle event to wait for.
+       */
+      event_key: 'started' | 'completed';
+
+      /**
+       * The type of event to wait for.
+       */
+      event_type: 'workflow';
+
+      /**
+       * The key of the workflow whose lifecycle event should match this wait.
+       */
+      source_key: string;
+    }
+
+    export interface MatchCondition {
+      /**
+       * A list of conditions.
+       */
+      conditions?: Array<WorkflowsAPI.Condition>;
+
+      /**
+       * The operator used to join the conditions in the group.
+       */
+      operator?: 'and';
+    }
+  }
+
+  /**
+   * Settings for waiting on an audience membership event.
+   */
+  export interface UnionMember3 {
+    /**
+     * An audience membership event to wait for when a recipient enters or exits an
+     * audience.
+     */
+    event: GoalsAPI.WorkflowWaitForEventAudienceEvent;
+
+    /**
+     * A duration of time, represented as a unit and a value.
+     */
+    expires_after?: WorkflowsAPI.Duration | null;
+
+    /**
+     * A list of condition groups the incoming event must match to resolve the wait.
+     */
+    match_conditions?: Array<UnionMember3.MatchCondition>;
+
+    /**
+     * The action to take when a matching event is received.
+     */
+    on_match?: 'continue' | 'halt';
+
+    /**
+     * The action to take when the wait expires before a match.
+     */
+    on_timeout?: 'continue' | 'halt';
+  }
+
+  export namespace UnionMember3 {
+    export interface MatchCondition {
+      /**
+       * A list of conditions.
+       */
+      conditions?: Array<WorkflowsAPI.Condition>;
+
+      /**
+       * The operator used to join the conditions in the group.
+       */
+      operator?: 'and';
+    }
+  }
+
+  /**
+   * Settings for waiting on a recipient change event.
+   */
+  export interface UnionMember4 {
+    /**
+     * A recipient updated event to wait for from the workflow recipient.
+     */
+    event: UnionMember4.Event;
+
+    /**
+     * A duration of time, represented as a unit and a value.
+     */
+    expires_after?: WorkflowsAPI.Duration | null;
+
+    /**
+     * A list of condition groups the incoming event must match to resolve the wait.
+     */
+    match_conditions?: Array<UnionMember4.MatchCondition>;
+
+    /**
+     * The action to take when a matching event is received.
+     */
+    on_match?: 'continue' | 'halt';
+
+    /**
+     * The action to take when the wait expires before a match.
+     */
+    on_timeout?: 'continue' | 'halt';
+  }
+
+  export namespace UnionMember4 {
+    /**
+     * A recipient updated event to wait for from the workflow recipient.
+     */
+    export interface Event {
+      /**
+       * The type of event to wait for.
+       */
+      event_type: 'recipient';
+
+      /**
+       * Recipient lifecycle event to wait for. Always "updated" today.
+       */
+      event_key?: 'updated';
+    }
+
+    export interface MatchCondition {
+      /**
+       * A list of conditions.
+       */
+      conditions?: Array<WorkflowsAPI.Condition>;
+
+      /**
+       * The operator used to join the conditions in the group.
+       */
+      operator?: 'and';
+    }
   }
 }
 
@@ -769,6 +1129,7 @@ export declare namespace Broadcasts {
   export {
     type Broadcast as Broadcast,
     type BroadcastRequest as BroadcastRequest,
+    type WorkflowWaitForEventStep as WorkflowWaitForEventStep,
     type BroadcastDeleteResponse as BroadcastDeleteResponse,
     type BroadcastCancelResponse as BroadcastCancelResponse,
     type BroadcastRunResponse as BroadcastRunResponse,

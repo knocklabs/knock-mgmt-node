@@ -16,6 +16,7 @@ export {
   type GoalCondition,
   type GoalRequest,
   type WorkflowWaitForEventAudienceEvent,
+  type WorkflowWaitForEventIntegrationSourceEvent,
   type GoalArchiveResponse,
   type GoalCloneResponse,
   type GoalUpsertResponse,

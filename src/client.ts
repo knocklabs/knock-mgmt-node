@@ -88,6 +88,7 @@ import {
   BroadcastValidateResponse,
   Broadcasts,
   BroadcastsEntriesCursor,
+  WorkflowWaitForEventStep,
 } from './resources/broadcasts';
 import {
   ChannelGroup,
@@ -409,6 +410,7 @@ import {
   Goals,
   GoalsEntriesCursor,
   WorkflowWaitForEventAudienceEvent,
+  WorkflowWaitForEventIntegrationSourceEvent,
 } from './resources/goals/goals';
 import {
   Condition,
@@ -1626,6 +1628,7 @@ export declare namespace KnockMgmt {
     Broadcasts as Broadcasts,
     type Broadcast as Broadcast,
     type BroadcastRequest as BroadcastRequest,
+    type WorkflowWaitForEventStep as WorkflowWaitForEventStep,
     type BroadcastDeleteResponse as BroadcastDeleteResponse,
     type BroadcastCancelResponse as BroadcastCancelResponse,
     type BroadcastRunResponse as BroadcastRunResponse,
@@ -1671,6 +1674,7 @@ export declare namespace KnockMgmt {
     type GoalCondition as GoalCondition,
     type GoalRequest as GoalRequest,
     type WorkflowWaitForEventAudienceEvent as WorkflowWaitForEventAudienceEvent,
+    type WorkflowWaitForEventIntegrationSourceEvent as WorkflowWaitForEventIntegrationSourceEvent,
     type GoalArchiveResponse as GoalArchiveResponse,
     type GoalCloneResponse as GoalCloneResponse,
     type GoalUpsertResponse as GoalUpsertResponse,

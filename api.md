@@ -383,6 +383,7 @@ Types:
 
 - <code><a href="./src/resources/broadcasts.ts">Broadcast</a></code>
 - <code><a href="./src/resources/broadcasts.ts">BroadcastRequest</a></code>
+- <code><a href="./src/resources/broadcasts.ts">WorkflowWaitForEventStep</a></code>
 - <code><a href="./src/resources/broadcasts.ts">BroadcastDeleteResponse</a></code>
 - <code><a href="./src/resources/broadcasts.ts">BroadcastCancelResponse</a></code>
 - <code><a href="./src/resources/broadcasts.ts">BroadcastRunResponse</a></code>
@@ -434,6 +435,7 @@ Types:
 - <code><a href="./src/resources/goals/goals.ts">GoalCondition</a></code>
 - <code><a href="./src/resources/goals/goals.ts">GoalRequest</a></code>
 - <code><a href="./src/resources/goals/goals.ts">WorkflowWaitForEventAudienceEvent</a></code>
+- <code><a href="./src/resources/goals/goals.ts">WorkflowWaitForEventIntegrationSourceEvent</a></code>
 - <code><a href="./src/resources/goals/goals.ts">GoalArchiveResponse</a></code>
 - <code><a href="./src/resources/goals/goals.ts">GoalCloneResponse</a></code>
 - <code><a href="./src/resources/goals/goals.ts">GoalUpsertResponse</a></code>

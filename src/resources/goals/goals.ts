@@ -221,42 +221,13 @@ export interface GoalCondition {
   /**
    * The event to track. Supports integration_source and audience event types.
    */
-  event: GoalCondition.WorkflowWaitForEventIntegrationSourceEvent | WorkflowWaitForEventAudienceEvent;
+  event: WorkflowWaitForEventIntegrationSourceEvent | WorkflowWaitForEventAudienceEvent;
 
   /**
    * Optional list of condition groups; each group uses an operator (and/or) with
    * nested conditions.
    */
   match_conditions?: Array<WorkflowsAPI.ConditionGroup>;
-}
-
-export namespace GoalCondition {
-  /**
-   * An integration source event to wait for.
-   */
-  export interface WorkflowWaitForEventIntegrationSourceEvent {
-    /**
-     * The name of the event to wait for.
-     */
-    event_key: string;
-
-    /**
-     * The type of event to wait for.
-     */
-    event_type: 'integration_source';
-
-    /**
-     * The key of the integration source that emits the event to wait for.
-     */
-    integration_source_key: string;
-
-    /**
-     * JSON path into the source event that yields the recipient user ID, for example,
-     * body.userId. For legacy sources, use the field name without prefixing body. When
-     * omitted, a default will be automatically set.
-     */
-    recipient_path?: string | null;
-  }
 }
 
 /**
@@ -300,6 +271,33 @@ export interface WorkflowWaitForEventAudienceEvent {
    * The type of event to wait for.
    */
   event_type: 'audience';
+}
+
+/**
+ * An integration source event to wait for.
+ */
+export interface WorkflowWaitForEventIntegrationSourceEvent {
+  /**
+   * The name of the event to wait for.
+   */
+  event_key: string;
+
+  /**
+   * The type of event to wait for.
+   */
+  event_type: 'integration_source';
+
+  /**
+   * The key of the integration source that emits the event to wait for.
+   */
+  integration_source_key: string;
+
+  /**
+   * JSON path into the source event that yields the recipient user ID, for example,
+   * body.userId. For legacy sources, use the field name without prefixing body. When
+   * omitted, a default will be automatically set.
+   */
+  recipient_path?: string | null;
 }
 
 /**
@@ -471,6 +469,7 @@ export declare namespace Goals {
     type GoalCondition as GoalCondition,
     type GoalRequest as GoalRequest,
     type WorkflowWaitForEventAudienceEvent as WorkflowWaitForEventAudienceEvent,
+    type WorkflowWaitForEventIntegrationSourceEvent as WorkflowWaitForEventIntegrationSourceEvent,
     type GoalArchiveResponse as GoalArchiveResponse,
     type GoalCloneResponse as GoalCloneResponse,
     type GoalUpsertResponse as GoalUpsertResponse,
