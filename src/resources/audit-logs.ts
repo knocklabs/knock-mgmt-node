@@ -94,7 +94,7 @@ export interface AuditLogListResponse {
   /**
    * Where the action originated.
    */
-  request_source: 'dashboard' | 'mapi' | 'agent' | null;
+  request_source: 'dashboard' | 'mapi' | 'agent' | 'integration' | null;
 
   /**
    * The resource the action changed. `type` and `identifier` follow the commit
