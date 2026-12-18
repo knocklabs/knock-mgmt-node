@@ -5,6 +5,7 @@ import * as WorkflowsAPI from './workflows';
 import * as BroadcastsAPI from '../broadcasts';
 import * as ChannelsAPI from '../channels';
 import * as MembersAPI from '../members';
+import * as ReusableRequestsAPI from '../reusable-requests';
 import * as TemplatesAPI from '../templates';
 import * as GoalsAPI from '../goals/goals';
 import * as StepsAPI from './steps';
@@ -1115,7 +1116,9 @@ export interface WorkflowEmailStep {
 
 /**
  * A fetch function step. Retrieves data from an external source and merges it into
- * the workflow's `data` scope for use in later steps. Read more in the
+ * the workflow's `data` scope for use in later steps. A fetch step can define its
+ * own request in `settings`, or link to a reusable request with
+ * `reusable_step_key`. Read more in the
  * [docs](https://docs.knock.app/designing-workflows/fetch-function).
  */
 export interface WorkflowFetchStep {
@@ -1125,9 +1128,10 @@ export interface WorkflowFetchStep {
   ref: string;
 
   /**
-   * A request template for a fetch function step.
+   * The HTTP request a fetch step or reusable request runs. A fetch step linked to a
+   * reusable request takes its request from the reusable request.
    */
-  settings: TemplatesAPI.RequestTemplate;
+  settings: ReusableRequestsAPI.ReusableRequestSettings;
 
   /**
    * The type of the workflow step.
@@ -1149,6 +1153,15 @@ export interface WorkflowFetchStep {
    * A name for the workflow step.
    */
   name?: string | null;
+
+  /**
+   * The key of a reusable request in this environment for the step to link to. A
+   * linked step runs the reusable request's published request, so on write
+   * `settings.method` is still required but only `settings.data_input_values_str` is
+   * saved. On read, `settings` holds the reusable request's request. Omit for a
+   * fetch step that defines its own request.
+   */
+  reusable_step_key?: string | null;
 }
 
 /**
@@ -1598,6 +1611,7 @@ export type WorkflowStep =
   | BroadcastsAPI.WorkflowWaitForEventStep
   | WorkflowBatchStep
   | WorkflowFetchStep
+  | WorkflowStep.WorkflowUpdateAudienceStep
   | WorkflowUpdateDataStep
   | WorkflowUpdateObjectStep
   | WorkflowUpdateTenantStep
@@ -1606,6 +1620,64 @@ export type WorkflowStep =
   | WorkflowBranchStep
   | WorkflowRandomCohortStep
   | WorkflowTriggerWorkflowStep;
+
+export namespace WorkflowStep {
+  /**
+   * An update audience function step. Adds the workflow recipient to a static
+   * audience, or removes them from one.
+   */
+  export interface WorkflowUpdateAudienceStep {
+    /**
+     * The reference key of the workflow step. Must be unique per workflow.
+     */
+    ref: string;
+
+    /**
+     * The settings for the update audience step.
+     */
+    settings: WorkflowUpdateAudienceStep.Settings;
+
+    /**
+     * The type of the workflow step.
+     */
+    type: 'update_audience';
+
+    /**
+     * A group of conditions to be evaluated.
+     */
+    conditions?: WorkflowsAPI.ConditionGroup | null;
+
+    /**
+     * An arbitrary string attached to a workflow step. Useful for adding notes about
+     * the workflow for internal purposes.
+     */
+    description?: string | null;
+
+    /**
+     * A name for the workflow step.
+     */
+    name?: string | null;
+  }
+
+  export namespace WorkflowUpdateAudienceStep {
+    /**
+     * The settings for the update audience step.
+     */
+    export interface Settings {
+      /**
+       * Whether to add the recipient to the audience (`add_to`) or remove them from it
+       * (`remove_from`). Omitted or null on a draft step.
+       */
+      action?: 'add_to' | 'remove_from' | null;
+
+      /**
+       * The key of the static audience to update. Omitted or null on a draft step that
+       * has no audience yet.
+       */
+      audience_key?: string | null;
+    }
+  }
+}
 
 /**
  * A throttle function step. Read more in the

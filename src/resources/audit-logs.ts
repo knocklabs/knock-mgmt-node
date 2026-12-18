@@ -195,6 +195,7 @@ export namespace AuditLogListResponse {
       | 'user'
       | 'variable'
       | 'view'
+      | 'warehouse'
       | 'webhook'
       | 'workflow'
       | 'unknown';
@@ -267,6 +268,7 @@ export interface AuditLogListParams extends EntriesCursorParams {
     | 'user'
     | 'variable'
     | 'view'
+    | 'warehouse'
     | 'webhook'
     | 'workflow'
     | Array<
@@ -305,6 +307,7 @@ export interface AuditLogListParams extends EntriesCursorParams {
         | 'user'
         | 'variable'
         | 'view'
+        | 'warehouse'
         | 'webhook'
         | 'workflow'
       >;

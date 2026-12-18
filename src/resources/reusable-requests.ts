@@ -218,7 +218,8 @@ export interface ReusableRequest {
   key: string;
 
   /**
-   * The HTTP request a reusable request runs.
+   * The HTTP request a fetch step or reusable request runs. A fetch step linked to a
+   * reusable request takes its request from the reusable request.
    */
   settings: ReusableRequestSettings;
 
@@ -259,7 +260,8 @@ export interface ReusableRequest {
  */
 export interface ReusableRequestRequest {
   /**
-   * The HTTP request a reusable request runs.
+   * The HTTP request a fetch step or reusable request runs. A fetch step linked to a
+   * reusable request takes its request from the reusable request.
    */
   settings: ReusableRequestSettings;
 
@@ -285,7 +287,8 @@ export interface ReusableRequestRequest {
 }
 
 /**
- * The HTTP request a reusable request runs.
+ * The HTTP request a fetch step or reusable request runs. A fetch step linked to a
+ * reusable request takes its request from the reusable request.
  */
 export interface ReusableRequestSettings {
   /**
