@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.50.0](https://github.com/knocklabs/knock-mgmt-node/compare/v0.49.0...v0.50.0) (2026-12-21)
+
+
+### Features
+
+* add audience update steps and reusable step links to workflows and broadcasts (v0.1.1854) ([9ef6293](https://github.com/knocklabs/knock-mgmt-node/commit/9ef629350ab6455797e02b3fc33c1038f112b7e5))
+* Add translation archive, discard, and unarchive methods plus guide and workflow options (v0.1.1859) ([34e5d60](https://github.com/knocklabs/knock-mgmt-node/commit/34e5d603ed80cd7b5f8c9d989f59c514935a2a3f))
+* Broadcast workflows can now include data, object, tenant, user, and wait-for-event steps (v0.1.1850) ([8e00016](https://github.com/knocklabs/knock-mgmt-node/commit/8e0001631aba8dd76af7670c447a16e4d89b930a))
+* check translation integration access and list sync runs with did_not_finish status (v0.1.1852) ([e8c77b3](https://github.com/knocklabs/knock-mgmt-node/commit/e8c77b34d5308b9850289db550a48c7ff32210bd))
+
+
+### Bug Fixes
+
+* audit log listing can filter entries by integration request source (v0.1.1853) ([9984e93](https://github.com/knocklabs/knock-mgmt-node/commit/9984e93fee50c2ad0ff515c1636d925359a5ae50))
+
 ## [0.49.0](https://github.com/knocklabs/knock-mgmt-node/compare/v0.48.0...v0.49.0) (2026-12-09)
 
 
