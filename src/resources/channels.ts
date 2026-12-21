@@ -111,6 +111,11 @@ export interface Channel {
   environment_settings?: { [key: string]: ChannelEnvironmentSettings } | null;
 
   /**
+   * Whether the channel was created by a user or is managed by Knock (`system`).
+   */
+  visibility?: 'user' | 'system';
+
+  /**
    * The resources where this channel is visible as a step destination (e.g.
    * workflow, broadcast).
    */
@@ -196,6 +201,12 @@ export interface EmailChannelSettings {
   cc_address?: string | null;
 
   /**
+   * Whether Knock inlines CSS styles into HTML elements for better email client
+   * compatibility. Defaults to `true`.
+   */
+  css_inlining_enabled?: boolean;
+
+  /**
    * The email address from which this channel will send. Supports liquid.
    */
   from_address?: string | null;
@@ -250,6 +261,12 @@ export interface InAppFeedChannelSettings {
  */
 export interface PushChannelSettings {
   /**
+   * A JSON template for any custom overrides to merge into the API payload that is
+   * sent to the push provider. Supports liquid.
+   */
+  json_overrides?: string | null;
+
+  /**
    * Whether to deregister a push-token when a push send hard bounces. This is to
    * prevent the same token from being used for future pushes.
    */
@@ -261,6 +278,12 @@ export interface PushChannelSettings {
  * step.
  */
 export interface SMSChannelSettings {
+  /**
+   * A JSON template for any custom overrides to merge into the API payload that is
+   * sent to the SMS provider. Supports liquid.
+   */
+  json_overrides?: string | null;
+
   /**
    * Whether to track link clicks on SMS notifications.
    */

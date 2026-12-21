@@ -22,7 +22,9 @@ export class Workflows extends APIResource {
   steps: StepsAPI.Steps = new StepsAPI.Steps(this._client);
 
   /**
-   * Retrieve a workflow by its key in a given environment.
+   * Retrieve a workflow by its key in a given environment. HTTP fetch steps omit
+   * `url`, `body`, `headers`, `query_params` and `signing_key` from their settings
+   * unless the token has the `workflows:manage` permission in the environment.
    *
    * @example
    * ```ts
@@ -41,7 +43,9 @@ export class Workflows extends APIResource {
 
   /**
    * Returns a paginated list of workflows available in a given environment. The
-   * workflows are returned alphabetically by `key`.
+   * workflows are returned alphabetically by `key`. HTTP fetch steps omit `url`,
+   * `body`, `headers`, `query_params` and `signing_key` from their settings unless
+   * the token has the `workflows:manage` permission in the environment.
    *
    * @example
    * ```ts
@@ -550,11 +554,6 @@ export interface Workflow {
   conditions?: ConditionGroup | null;
 
   /**
-   * The timestamp of when the workflow was deleted. (read-only).
-   */
-  deleted_at?: string;
-
-  /**
    * An arbitrary string attached to a workflow object. Useful for adding notes about
    * the workflow for internal purposes. Maximum of 280 characters allowed.
    */
@@ -730,6 +729,11 @@ export interface WorkflowBatchStep {
    * The type of the workflow step.
    */
   type: 'batch';
+
+  /**
+   * A group of conditions to be evaluated.
+   */
+  conditions?: ConditionGroup | null;
 
   /**
    * An arbitrary string attached to a workflow step. Useful for adding notes about
@@ -931,6 +935,29 @@ export interface WorkflowChatStep {
    * A name for the workflow step.
    */
   name?: string | null;
+
+  /**
+   * The ID of the conversation that holds the message in `reply_to_message_id`, for
+   * providers that need one, such as Microsoft Teams. Supports Liquid. Requires
+   * `reply_to_message_id`.
+   */
+  reply_to_conversation_id?: string | null;
+
+  /**
+   * The ID of the parent message in an existing thread, so the message is sent as a
+   * threaded reply. Supports Liquid, and is usually supplied through workflow data.
+   * For Microsoft Teams, the activity ID of the thread's root message. Can't be
+   * combined with `reply_to_step_ref`.
+   */
+  reply_to_message_id?: string | null;
+
+  /**
+   * The `ref` of an earlier chat step in the workflow that uses the same channel.
+   * The message is sent as a threaded reply to the message that step delivered, to
+   * the same destination. Can't be combined with `reply_to_message_id` or a
+   * `template.settings.recipient_connection` override.
+   */
+  reply_to_step_ref?: string | null;
 
   /**
    * A list of send window objects. Must include one send window object per day of
@@ -2029,6 +2056,11 @@ export namespace WorkflowUpdateObjectStep {
      * the object.
      */
     update_properties: string;
+
+    /**
+     * How the object to update is chosen. Always `reference` for update object steps.
+     */
+    recipient_mode?: 'reference';
   }
 }
 
@@ -2204,6 +2236,12 @@ export interface WorkflowWebhookStep {
   conditions?: ConditionGroup | null;
 
   /**
+   * A JSON string of input values for this step. Validated against the input schema
+   * of the step's channel.
+   */
+  data_input_values_str?: string | null;
+
+  /**
    * An arbitrary string attached to a workflow step. Useful for adding notes about
    * the workflow for internal purposes.
    */
@@ -2290,11 +2328,6 @@ export interface WorkflowRetrieveResponse {
    * external user (recipient) of a workflow.
    */
   created_by?: MembersAPI.MemberUser | null;
-
-  /**
-   * The timestamp of when the workflow was deleted. (read-only).
-   */
-  deleted_at?: string;
 
   /**
    * An arbitrary string attached to a workflow object. Useful for adding notes about

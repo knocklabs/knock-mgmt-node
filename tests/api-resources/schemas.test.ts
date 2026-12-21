@@ -64,8 +64,8 @@ describe('resource schemas', () => {
   });
 
   // Mock server tests are disabled
-  test.skip('upsert', async () => {
-    const responsePromise = client.schemas.upsert('item_type');
+  test.skip('upsert: only required params', async () => {
+    const responsePromise = client.schemas.upsert('item_type', { schema: { properties: [{ key: 'plan' }] } });
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
     const response = await responsePromise;
@@ -76,25 +76,31 @@ describe('resource schemas', () => {
   });
 
   // Mock server tests are disabled
-  test.skip('upsert: request options and params are passed correctly', async () => {
-    // ensure the request options are being passed correctly by passing an invalid HTTP method in order to cause an error
-    await expect(
-      client.schemas.upsert(
-        'item_type',
-        {
-          branch: 'feature-branch',
-          collection: 'collection',
-          environment: 'development',
-          body: {},
-        },
-        { path: '/_stainless_unknown_path' },
-      ),
-    ).rejects.toThrow(KnockMgmt.NotFoundError);
+  test.skip('upsert: required and optional params', async () => {
+    const response = await client.schemas.upsert('item_type', {
+      schema: {
+        properties: [
+          {
+            key: 'plan',
+            description: "The user's current billing plan.",
+            item_type: null,
+            preview_text: 'Enterprise',
+            type: 'string',
+            visible: true,
+          },
+        ],
+      },
+      branch: 'feature-branch',
+      collection: 'collection',
+      environment: 'development',
+    });
   });
 
   // Mock server tests are disabled
-  test.skip('validate', async () => {
-    const responsePromise = client.schemas.validate('item_type');
+  test.skip('validate: only required params', async () => {
+    const responsePromise = client.schemas.validate('item_type', {
+      schema: { properties: [{ key: 'plan' }] },
+    });
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
     const response = await responsePromise;
@@ -105,19 +111,23 @@ describe('resource schemas', () => {
   });
 
   // Mock server tests are disabled
-  test.skip('validate: request options and params are passed correctly', async () => {
-    // ensure the request options are being passed correctly by passing an invalid HTTP method in order to cause an error
-    await expect(
-      client.schemas.validate(
-        'item_type',
-        {
-          branch: 'feature-branch',
-          collection: 'collection',
-          environment: 'development',
-          body: {},
-        },
-        { path: '/_stainless_unknown_path' },
-      ),
-    ).rejects.toThrow(KnockMgmt.NotFoundError);
+  test.skip('validate: required and optional params', async () => {
+    const response = await client.schemas.validate('item_type', {
+      schema: {
+        properties: [
+          {
+            key: 'plan',
+            description: "The user's current billing plan.",
+            item_type: null,
+            preview_text: 'Enterprise',
+            type: 'string',
+            visible: true,
+          },
+        ],
+      },
+      branch: 'feature-branch',
+      collection: 'collection',
+      environment: 'development',
+    });
   });
 });

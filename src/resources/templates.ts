@@ -37,21 +37,40 @@ export class Templates extends APIResource {
  */
 export interface ChatTemplate {
   /**
-   * The markdown body of the chat template.
-   */
-  markdown_body: string;
-
-  /**
    * A JSON template for the chat notification message payload. Only present if not
    * using the markdown body.
    */
   json_body?: string | null;
 
   /**
+   * The markdown body of the chat template. Only present if not using `json_body`.
+   */
+  markdown_body?: string;
+
+  /**
+   * The settings for the chat template. Omitted when no settings are set.
+   */
+  settings?: ChatTemplate.Settings;
+
+  /**
    * The summary of the chat template. Used by some chat apps in their push
    * notifications.
    */
   summary?: string;
+}
+
+export namespace ChatTemplate {
+  /**
+   * The settings for the chat template. Omitted when no settings are set.
+   */
+  export interface Settings {
+    /**
+     * A JSON string, which can use Liquid, that overrides where the message is
+     * delivered, in place of the recipient's channel data. Required for chat steps on
+     * a managed Slack channel unless the step sets `reply_to_step_ref`.
+     */
+    recipient_connection?: string | null;
+  }
 }
 
 /**
@@ -91,6 +110,12 @@ export interface EmailTemplate {
    * when no layout is selected.
    */
   is_mjml?: boolean | null;
+
+  /**
+   * The preview text (preheader) that email clients show after the subject line.
+   * Available to the email layout as `{{ preview_text }}`.
+   */
+  preview_text?: string | null;
 
   /**
    * A text template for the email body. When omitted, the email template will be
@@ -678,9 +703,9 @@ export interface PushTemplate {
   text_body: string;
 
   /**
-   * The title of the push notification.
+   * The title of the push notification. Omitted when not set.
    */
-  title: string;
+  title?: string;
 }
 
 export namespace PushTemplate {

@@ -12,7 +12,9 @@ import { path } from '../internal/utils/path';
  */
 export class ReusableRequests extends APIResource {
   /**
-   * Retrieves a reusable request by its key.
+   * Retrieves a reusable request by its key. Settings omit `url`, `body`, `headers`,
+   * `query_params` and `signing_key` unless the token has the `workflows:manage`
+   * permission in the environment.
    *
    * @example
    * ```ts
@@ -29,7 +31,9 @@ export class ReusableRequests extends APIResource {
   }
 
   /**
-   * Returns a paginated list of reusable requests for an environment.
+   * Returns a paginated list of reusable requests for an environment. Settings omit
+   * `url`, `body`, `headers`, `query_params` and `signing_key` unless the token has
+   * the `workflows:manage` permission in the environment.
    *
    * @example
    * ```ts

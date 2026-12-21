@@ -48,6 +48,99 @@ export class Translations extends APIResource {
   }
 
   /**
+   * Archives a translation, identified by its locale code, namespace and tenant,
+   * across all environments, not only the one in the request. The token needs the
+   * `translations:manage` permission in every environment that holds a copy of the
+   * translation.
+   *
+   * Archiving renames the translation's locale code in every environment, so a new
+   * translation can use it. Templates that use the translation's keys fall back to
+   * the base language or default locale, when one exists. Restore it with the
+   * unarchive endpoint, using its original locale code.
+   *
+   * Returns a 404 when no live translation matches, including when it's already
+   * archived.
+   *
+   * @example
+   * ```ts
+   * const translation = await client.translations.delete(
+   *   'locale_code',
+   * );
+   * ```
+   */
+  delete(
+    localeCode: string,
+    params: TranslationDeleteParams | null | undefined = {},
+    options?: RequestOptions,
+  ): APIPromise<TranslationDeleteResponse> {
+    const { environment, namespace, tenant } = params ?? {};
+    return this._client.delete(path`/v1/translations/${localeCode}`, {
+      query: { environment, namespace, tenant },
+      ...options,
+    });
+  }
+
+  /**
+   * Discards the uncommitted changes to a translation in a given environment,
+   * returning it to its last committed version. Other environments aren't changed.
+   *
+   * Returns the translation unchanged when it has no uncommitted changes. Returns a
+   * 422 when the translation has never been committed, or can't be changed in the
+   * environment.
+   *
+   * @example
+   * ```ts
+   * const response = await client.translations.discard(
+   *   'locale_code',
+   * );
+   * ```
+   */
+  discard(
+    localeCode: string,
+    params: TranslationDiscardParams | null | undefined = {},
+    options?: RequestOptions,
+  ): APIPromise<TranslationDiscardResponse> {
+    const { branch, environment, format, namespace, tenant } = params ?? {};
+    return this._client.put(path`/v1/translations/${localeCode}/discard`, {
+      query: { branch, environment, format, namespace, tenant },
+      ...options,
+    });
+  }
+
+  /**
+   * Restores an archived translation by its original locale code, namespace and
+   * tenant, with every copy archived alongside it in other environments. The token
+   * needs the `translations:manage` permission in every environment that holds a
+   * copy of the archived translation.
+   *
+   * When the translation was archived more than once, the most recent archive in the
+   * environment is restored.
+   *
+   * Returns a 404 when the translation isn't archived in the environment, including
+   * when an earlier or concurrent request already restored it. Returns a 422 with
+   * the code `key_in_use` when a live translation in any environment uses the locale
+   * code, namespace and tenant.
+   *
+   * @example
+   * ```ts
+   * const response = await client.translations.unarchive(
+   *   'locale_code',
+   * );
+   * ```
+   */
+  unarchive(
+    localeCode: string,
+    params: TranslationUnarchiveParams | null | undefined = {},
+    options?: RequestOptions,
+  ): APIPromise<TranslationUnarchiveResponse> {
+    const { environment, format, namespace, tenant } = params ?? {};
+    return this._client.put(path`/v1/translations/${localeCode}/unarchive`, {
+      query: { environment, format, namespace, tenant },
+      ...options,
+    });
+  }
+
+  /**
    * Updates a translation of a given locale code + namespace, or creates a new one
    * if it does not yet exist.
    *
@@ -154,15 +247,15 @@ export interface Translation {
   content: string;
 
   /**
+   * The timestamp of when the translation was created.
+   */
+  created_at: string;
+
+  /**
    * Indicates whether content is a JSON encoded object string or a string in the PO
    * format.
    */
   format: 'json' | 'po';
-
-  /**
-   * The timestamp of when the translation was created.
-   */
-  inserted_at: string;
 
   /**
    * The locale code for the translation object.
@@ -170,14 +263,24 @@ export interface Translation {
   locale_code: string;
 
   /**
-   * An optional namespace for the translation to help categorize your translations.
-   */
-  namespace: string;
-
-  /**
    * The timestamp of when the translation was last updated.
    */
   updated_at: string;
+
+  /**
+   * The slug of the environment in which the translation exists.
+   */
+  environment?: string;
+
+  /**
+   * An optional namespace for the translation to help categorize your translations.
+   */
+  namespace?: string;
+
+  /**
+   * The SHA hash of the translation data.
+   */
+  sha?: string;
 
   /**
    * An optional tenant identifier to scope the translation to a specific tenant.
@@ -207,6 +310,36 @@ export interface TranslationRequest {
  * Wraps the Translation response under the `translation` key.
  */
 export interface TranslationRetrieveResponse {
+  /**
+   * A translation object.
+   */
+  translation: Translation;
+}
+
+/**
+ * The response from archiving a translation.
+ */
+export interface TranslationDeleteResponse {
+  /**
+   * The result of the archive operation.
+   */
+  result: string;
+}
+
+/**
+ * Wraps the Translation response under the `translation` key.
+ */
+export interface TranslationDiscardResponse {
+  /**
+   * A translation object.
+   */
+  translation: Translation;
+}
+
+/**
+ * Wraps the Translation response under the `translation` key.
+ */
+export interface TranslationUnarchiveResponse {
   /**
    * A translation object.
    */
@@ -320,6 +453,76 @@ export interface TranslationListParams extends EntriesCursorParams {
   tenant?: string;
 }
 
+export interface TranslationDeleteParams {
+  /**
+   * The environment slug. When omitted, the account's default environment is used.
+   */
+  environment?: string;
+
+  /**
+   * The namespace of the translation. Omit it for a translation without one.
+   */
+  namespace?: string;
+
+  /**
+   * The tenant of the translation. Omit it for a translation without one.
+   */
+  tenant?: string;
+}
+
+export interface TranslationDiscardParams {
+  /**
+   * The slug of a branch to use. When `environment` is omitted, the branch is
+   * resolved from Development after the account default is injected. When
+   * `environment` is supplied, it must be `"development"`.
+   */
+  branch?: string;
+
+  /**
+   * The environment slug. When omitted, the account's default environment is used.
+   */
+  environment?: string;
+
+  /**
+   * Optionally specify the returned content format. Supports 'json' and 'po'.
+   * Defaults to 'json'.
+   */
+  format?: 'json' | 'po';
+
+  /**
+   * The namespace of the translation. Omit it for a translation without one.
+   */
+  namespace?: string;
+
+  /**
+   * The tenant of the translation. Omit it for a translation without one.
+   */
+  tenant?: string;
+}
+
+export interface TranslationUnarchiveParams {
+  /**
+   * The environment slug. When omitted, the account's default environment is used.
+   */
+  environment?: string;
+
+  /**
+   * Optionally specify the returned content format. Supports 'json' and 'po'.
+   * Defaults to 'json'.
+   */
+  format?: 'json' | 'po';
+
+  /**
+   * The namespace of the translation. Omit it for a translation without one.
+   */
+  namespace?: string;
+
+  /**
+   * The tenant of the translation. Omit it for a translation without one.
+   */
+  tenant?: string;
+}
+
 export interface TranslationUpsertParams {
   /**
    * Query param: An optional namespace that identifies the translation.
@@ -412,11 +615,17 @@ export declare namespace Translations {
     type Translation as Translation,
     type TranslationRequest as TranslationRequest,
     type TranslationRetrieveResponse as TranslationRetrieveResponse,
+    type TranslationDeleteResponse as TranslationDeleteResponse,
+    type TranslationDiscardResponse as TranslationDiscardResponse,
+    type TranslationUnarchiveResponse as TranslationUnarchiveResponse,
     type TranslationUpsertResponse as TranslationUpsertResponse,
     type TranslationValidateResponse as TranslationValidateResponse,
     type TranslationsEntriesCursor as TranslationsEntriesCursor,
     type TranslationRetrieveParams as TranslationRetrieveParams,
     type TranslationListParams as TranslationListParams,
+    type TranslationDeleteParams as TranslationDeleteParams,
+    type TranslationDiscardParams as TranslationDiscardParams,
+    type TranslationUnarchiveParams as TranslationUnarchiveParams,
     type TranslationUpsertParams as TranslationUpsertParams,
     type TranslationValidateParams as TranslationValidateParams,
   };

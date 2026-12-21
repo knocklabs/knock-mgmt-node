@@ -141,9 +141,12 @@ describe('resource dataSources', () => {
     await expect(
       client.dataSources.listSources(
         {
+          after: 'after',
           annotate: true,
+          before: 'before',
           environment: 'development',
           include: ['environment_settings'],
+          limit: 0,
         },
         { path: '/_stainless_unknown_path' },
       ),

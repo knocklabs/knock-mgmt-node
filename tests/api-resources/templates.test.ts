@@ -41,6 +41,7 @@ describe('resource templates', () => {
         subject: 'Hello {{ recipient.name }}',
         html_body: '<p>Welcome!</p>',
         is_mjml: true,
+        preview_text: 'Get started with {{ vars.app_name }}',
         text_body:
           'Hello, {{ recipient.name }}! Welcome to {{ vars.app_name }} Get started here: {{ data.sign_in_url }}.',
         visual_blocks: [

@@ -263,19 +263,27 @@ export interface Guide {
   activation_url_patterns?: Array<GuideActivationURLPattern>;
 
   /**
-   * The timestamp of when the guide was archived.
+   * A list of rules on the current URL's pathname that describe when the guide
+   * should be shown. Can't be combined with `activation_url_patterns`.
    */
-  archived_at?: string | null;
+  activation_url_rules?: Array<GuideActivationURLRule>;
+
+  /**
+   * The time the guide is scheduled to become active, set by activating the guide
+   * with a `from` time. (read-only).
+   */
+  active_from?: string | null;
+
+  /**
+   * The time the guide is scheduled to become inactive, set by activating the guide
+   * with an `until` time. (read-only).
+   */
+  active_until?: string | null;
 
   /**
    * The key of the channel in which the guide exists.
    */
   channel_key?: string;
-
-  /**
-   * The timestamp of when the guide was deleted.
-   */
-  deleted_at?: string | null;
 
   /**
    * An arbitrary string attached to a guide object. Useful for adding notes about
@@ -287,6 +295,13 @@ export interface Guide {
    * A group of conditions to be evaluated.
    */
   guide_audience_conditions?: WorkflowsAPI.ConditionGroup | null;
+
+  /**
+   * Whether engagement with the guide (seen, interacted, archived) is tracked per
+   * tenant rather than once per user. Only available when per-tenant guide scoping
+   * is enabled for the account.
+   */
+  scoped_per_tenant?: boolean;
 
   /**
    * The semver of the guide.
@@ -309,6 +324,12 @@ export interface Guide {
    * targeting all users.
    */
   target_audience_key?: string | null;
+
+  /**
+   * Whether a user must be a member of the target audience within the current tenant
+   * to see the guide. Only returned when `target_audience_key` is set.
+   */
+  target_audience_strict_tenancy?: boolean;
 
   /**
    * A group of conditions to be evaluated.
@@ -349,6 +370,32 @@ export interface GuideActivationURLPattern {
 }
 
 /**
+ * A rule that allows or blocks a guide based on the pathname of the user's current
+ * URL.
+ */
+export interface GuideActivationURLRule {
+  /**
+   * The value to compare the URL part with.
+   */
+  argument: string;
+
+  /**
+   * Whether to allow or block the guide when the rule matches.
+   */
+  directive: 'allow' | 'block';
+
+  /**
+   * How to compare the URL part with the argument.
+   */
+  operator: 'equal_to' | 'contains';
+
+  /**
+   * The part of the URL to match against.
+   */
+  variable: 'pathname';
+}
+
+/**
  * A request to create or update a guide.
  */
 export interface GuideRequest {
@@ -373,14 +420,10 @@ export interface GuideRequest {
   activation_url_patterns?: Array<GuideActivationURLPattern>;
 
   /**
-   * The timestamp of when the guide was archived.
+   * A list of rules on the current URL's pathname that describe when the guide
+   * should be shown. Can't be combined with `activation_url_patterns`.
    */
-  archived_at?: string | null;
-
-  /**
-   * The timestamp of when the guide was deleted.
-   */
-  deleted_at?: string | null;
+  activation_url_rules?: Array<GuideActivationURLRule>;
 
   /**
    * An arbitrary string attached to a guide object. Useful for adding notes about
@@ -394,6 +437,13 @@ export interface GuideRequest {
   guide_audience_conditions?: WorkflowsAPI.ConditionGroup | null;
 
   /**
+   * Whether engagement with the guide (seen, interacted, archived) is tracked per
+   * tenant rather than once per user. Only available when per-tenant guide scoping
+   * is enabled for the account.
+   */
+  scoped_per_tenant?: boolean;
+
+  /**
    * Use tags to organize resources internally within your account. For example, by
    * team or product area.
    */
@@ -404,6 +454,12 @@ export interface GuideRequest {
    * targeting all users.
    */
   target_audience_key?: string | null;
+
+  /**
+   * Whether a user must be a member of the target audience within the current tenant
+   * to see the guide. Only returned when `target_audience_key` is set.
+   */
+  target_audience_strict_tenancy?: boolean;
 
   /**
    * A group of conditions to be evaluated.
@@ -435,6 +491,12 @@ export interface GuideStep {
    * The key of the template schema variant to use.
    */
   schema_variant_key: string;
+
+  /**
+   * A JSON Schema for the step's `values`, built from its message type variant. Only
+   * returned when the request sets `include_json_schema=true`.
+   */
+  json_schema?: { [key: string]: unknown };
 
   /**
    * A name for the step.
@@ -536,6 +598,12 @@ export interface GuideRetrieveParams {
    * returned. When false, both committed and uncommitted changes will be returned.
    */
   hide_uncommitted_changes?: boolean;
+
+  /**
+   * Whether to include a `json_schema` for each step's `values`, built from its
+   * message type variant.
+   */
+  include_json_schema?: boolean;
 }
 
 export interface GuideListParams extends EntriesCursorParams {
@@ -561,6 +629,12 @@ export interface GuideListParams extends EntriesCursorParams {
    * returned. When false, both committed and uncommitted changes will be returned.
    */
   hide_uncommitted_changes?: boolean;
+
+  /**
+   * Whether to include a `json_schema` for each step's `values`, built from its
+   * message type variant.
+   */
+  include_json_schema?: boolean;
 }
 
 export type GuideActivateParams =
@@ -717,6 +791,7 @@ export declare namespace Guides {
   export {
     type Guide as Guide,
     type GuideActivationURLPattern as GuideActivationURLPattern,
+    type GuideActivationURLRule as GuideActivationURLRule,
     type GuideRequest as GuideRequest,
     type GuideStep as GuideStep,
     type GuideActivateResponse as GuideActivateResponse,

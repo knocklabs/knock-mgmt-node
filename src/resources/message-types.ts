@@ -159,11 +159,6 @@ export interface MessageType {
   owner: 'system' | 'user';
 
   /**
-   * An HTML/liquid template for the message type preview.
-   */
-  preview: string;
-
-  /**
    * The semantic version of the message type.
    */
   semver: string;
@@ -189,16 +184,6 @@ export interface MessageType {
   variants: Array<MessageTypeVariant>;
 
   /**
-   * The timestamp of when the message type was deleted.
-   */
-  archived_at?: string | null;
-
-  /**
-   * The timestamp of when the message type was deleted.
-   */
-  deleted_at?: string | null;
-
-  /**
    * An arbitrary string attached to a message type object. Useful for adding notes
    * about the message type for internal purposes. Maximum of 280 characters allowed.
    */
@@ -208,6 +193,11 @@ export interface MessageType {
    * The icon name of the message type.
    */
   icon_name?: string;
+
+  /**
+   * An HTML/liquid template for the message type preview.
+   */
+  preview?: string;
 }
 
 /**

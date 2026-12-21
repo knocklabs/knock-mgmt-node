@@ -94,6 +94,38 @@ export class Audiences extends APIResource {
   }
 
   /**
+   * Unarchives the newest archive of an audience by key, with every copy archived
+   * alongside it in other environments.
+   *
+   * Archiving deletes an audience's members, so a static audience comes back with no
+   * members. Broadcasts that targeted the audience before the archive don't target
+   * it again.
+   *
+   * Returns a 404 when the key isn't archived, including when an earlier or
+   * concurrent request already restored it. Returns a 422 with the code `key_in_use`
+   * when a live audience uses the key. Audiences aren't branched, so passing a
+   * `branch` returns a 422.
+   *
+   * @example
+   * ```ts
+   * const response = await client.audiences.unarchive(
+   *   'audience_key',
+   * );
+   * ```
+   */
+  unarchive(
+    audienceKey: string,
+    params: AudienceUnarchiveParams | null | undefined = {},
+    options?: RequestOptions,
+  ): APIPromise<AudienceUnarchiveResponse> {
+    const { environment } = params ?? {};
+    return this._client.put(path`/v1/audiences/${audienceKey}/unarchive`, {
+      query: { environment },
+      ...options,
+    });
+  }
+
+  /**
    * Updates an audience of a given key, or creates a new one if it does not yet
    * exist.
    *
@@ -290,13 +322,6 @@ export interface DynamicAudience {
   name: string;
 
   /**
-   * A list of segments that define the dynamic audience membership criteria. Each
-   * segment contains one or more conditions joined by AND. Multiple segments are
-   * joined by OR.
-   */
-  segments: Array<DynamicAudience.Segment>;
-
-  /**
    * The type of audience. Always `dynamic` for dynamic audiences.
    */
   type: 'dynamic';
@@ -310,6 +335,13 @@ export interface DynamicAudience {
    * A description of the audience.
    */
   description?: string | null;
+
+  /**
+   * A list of segments that define the dynamic audience membership criteria. Each
+   * segment contains one or more conditions joined by AND. Multiple segments are
+   * joined by OR.
+   */
+  segments?: Array<DynamicAudience.Segment>;
 
   /**
    * The SHA hash of the audience data.
@@ -385,6 +417,18 @@ export interface AudienceArchiveResponse {
  * Wraps the Audience response under the `audience` key.
  */
 export interface AudienceDiscardResponse {
+  /**
+   * An audience defines a set of users that can be targeted for notifications. Can
+   * be either a `StaticAudience` (members explicitly added/removed) or a
+   * `DynamicAudience` (members determined by segment conditions).
+   */
+  audience: Audience;
+}
+
+/**
+ * Wraps the Audience response under the `audience` key.
+ */
+export interface AudienceUnarchiveResponse {
   /**
    * An audience defines a set of users that can be targeted for notifications. Can
    * be either a `StaticAudience` (members explicitly added/removed) or a
@@ -481,6 +525,13 @@ export interface AudienceDiscardParams {
   environment?: string;
 }
 
+export interface AudienceUnarchiveParams {
+  /**
+   * The environment slug. When omitted, the account's default environment is used.
+   */
+  environment?: string;
+}
+
 export interface AudienceUpsertParams {
   /**
    * Body param: An audience object with attributes to create or update an audience.
@@ -563,6 +614,7 @@ export declare namespace Audiences {
     type StaticAudience as StaticAudience,
     type AudienceArchiveResponse as AudienceArchiveResponse,
     type AudienceDiscardResponse as AudienceDiscardResponse,
+    type AudienceUnarchiveResponse as AudienceUnarchiveResponse,
     type AudienceUpsertResponse as AudienceUpsertResponse,
     type AudienceValidateResponse as AudienceValidateResponse,
     type AudiencesEntriesCursor as AudiencesEntriesCursor,
@@ -570,6 +622,7 @@ export declare namespace Audiences {
     type AudienceListParams as AudienceListParams,
     type AudienceArchiveParams as AudienceArchiveParams,
     type AudienceDiscardParams as AudienceDiscardParams,
+    type AudienceUnarchiveParams as AudienceUnarchiveParams,
     type AudienceUpsertParams as AudienceUpsertParams,
     type AudienceValidateParams as AudienceValidateParams,
   };

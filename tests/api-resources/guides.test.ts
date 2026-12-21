@@ -31,6 +31,7 @@ describe('resource guides', () => {
           branch: 'feature-branch',
           environment: 'development',
           hide_uncommitted_changes: true,
+          include_json_schema: true,
         },
         { path: '/_stainless_unknown_path' },
       ),
@@ -61,6 +62,7 @@ describe('resource guides', () => {
           branch: 'feature-branch',
           environment: 'development',
           hide_uncommitted_changes: true,
+          include_json_schema: true,
           limit: 0,
         },
         { path: '/_stainless_unknown_path' },
@@ -214,6 +216,13 @@ describe('resource guides', () => {
             schema_key: 'tooltip',
             schema_semver: '1.0.0',
             schema_variant_key: 'default',
+            json_schema: {
+              additionalProperties: 'bar',
+              properties: 'bar',
+              required: 'bar',
+              title: 'bar',
+              type: 'bar',
+            },
             name: 'Welcome to the App',
             values: { text_field: 'bar' },
           },
@@ -225,8 +234,14 @@ describe('resource guides', () => {
             search: 'tab=settings',
           },
         ],
-        archived_at: '2019-12-27T18:11:19.117Z',
-        deleted_at: '2019-12-27T18:11:19.117Z',
+        activation_url_rules: [
+          {
+            argument: '/dashboard',
+            directive: 'allow',
+            operator: 'contains',
+            variable: 'pathname',
+          },
+        ],
         description: 'A guide to help users get started with the application',
         guide_audience_conditions: {
           all: [
@@ -237,8 +252,10 @@ describe('resource guides', () => {
             },
           ],
         },
+        scoped_per_tenant: true,
         tags: ['string'],
         target_audience_key: 'target_audience_key',
+        target_audience_strict_tenancy: true,
         target_property_conditions: {
           all: [
             {
@@ -296,6 +313,13 @@ describe('resource guides', () => {
             schema_key: 'tooltip',
             schema_semver: '1.0.0',
             schema_variant_key: 'default',
+            json_schema: {
+              additionalProperties: 'bar',
+              properties: 'bar',
+              required: 'bar',
+              title: 'bar',
+              type: 'bar',
+            },
             name: 'Welcome to the App',
             values: { text_field: 'bar' },
           },
@@ -307,8 +331,14 @@ describe('resource guides', () => {
             search: 'tab=settings',
           },
         ],
-        archived_at: '2019-12-27T18:11:19.117Z',
-        deleted_at: '2019-12-27T18:11:19.117Z',
+        activation_url_rules: [
+          {
+            argument: '/dashboard',
+            directive: 'allow',
+            operator: 'contains',
+            variable: 'pathname',
+          },
+        ],
         description: 'A guide to help users get started with the application',
         guide_audience_conditions: {
           all: [
@@ -319,8 +349,10 @@ describe('resource guides', () => {
             },
           ],
         },
+        scoped_per_tenant: true,
         tags: ['string'],
         target_audience_key: 'target_audience_key',
+        target_audience_strict_tenancy: true,
         target_property_conditions: {
           all: [
             {

@@ -20,7 +20,7 @@ export class Schemas extends APIResource {
     itemType: string,
     query: SchemaRetrieveParams | null | undefined = {},
     options?: RequestOptions,
-  ): APIPromise<unknown> {
+  ): APIPromise<SchemaRetrieveResponse> {
     return this._client.get(path`/v1/schemas/${itemType}`, { query, ...options });
   }
 
@@ -52,18 +52,20 @@ export class Schemas extends APIResource {
    *
    * @example
    * ```ts
-   * const response = await client.schemas.upsert('item_type');
+   * const response = await client.schemas.upsert('item_type', {
+   *   schema: { properties: [{ key: 'plan' }] },
+   * });
    * ```
    */
   upsert(
     itemType: string,
-    params: SchemaUpsertParams | null | undefined = undefined,
+    params: SchemaUpsertParams,
     options?: RequestOptions,
-  ): APIPromise<unknown> {
-    const { branch, collection, environment, body } = params ?? {};
+  ): APIPromise<SchemaUpsertResponse> {
+    const { branch, collection, environment, ...body } = params;
     return this._client.put(path`/v1/schemas/${itemType}`, {
       query: { branch, collection, environment },
-      body: body,
+      body,
       ...options,
     });
   }
@@ -74,18 +76,21 @@ export class Schemas extends APIResource {
    *
    * @example
    * ```ts
-   * const response = await client.schemas.validate('item_type');
+   * const response = await client.schemas.validate(
+   *   'item_type',
+   *   { schema: { properties: [{ key: 'plan' }] } },
+   * );
    * ```
    */
   validate(
     itemType: string,
-    params: SchemaValidateParams | null | undefined = undefined,
+    params: SchemaValidateParams,
     options?: RequestOptions,
-  ): APIPromise<unknown> {
-    const { branch, collection, environment, body } = params ?? {};
+  ): APIPromise<SchemaValidateResponse> {
+    const { branch, collection, environment, ...body } = params;
     return this._client.put(path`/v1/schemas/${itemType}/validate`, {
       query: { branch, collection, environment },
-      body: body,
+      body,
       ...options,
     });
   }
@@ -103,7 +108,7 @@ export interface ItemSchema {
   /**
    * The managed properties for the schema.
    */
-  properties: Array<ItemSchema.Property>;
+  properties: Array<ItemSchemaProperty>;
 
   /**
    * The object collection key. Only present for object schemas.
@@ -111,44 +116,61 @@ export interface ItemSchema {
   item_id?: string | null;
 }
 
-export namespace ItemSchema {
+/**
+ * A property definition within an item schema.
+ */
+export interface ItemSchemaProperty {
   /**
-   * A property definition within an item schema.
+   * The property key.
    */
-  export interface Property {
-    /**
-     * The property key.
-     */
-    key: string;
+  key: string;
 
-    /**
-     * The description of the property.
-     */
-    description?: string | null;
+  /**
+   * The description of the property.
+   */
+  description?: string | null;
 
-    /**
-     * The referenced item type when the property stores an item reference.
-     */
-    item_type?: string | null;
+  /**
+   * The referenced item type when the property stores an item reference.
+   */
+  item_type?: string | null;
 
-    /**
-     * The property preview text.
-     */
-    preview_text?: string | null;
+  /**
+   * The property preview text.
+   */
+  preview_text?: string | null;
 
-    /**
-     * The primitive or referenced item type for the property.
-     */
-    type?: string | null;
+  /**
+   * The primitive or referenced item type for the property.
+   */
+  type?: string | null;
 
-    /**
-     * Whether the property is visible in the schema management UI.
-     */
-    visible?: boolean;
-  }
+  /**
+   * Whether the property is visible in the schema management UI.
+   */
+  visible?: boolean;
 }
 
-export type SchemaRetrieveResponse = unknown;
+/**
+ * The item schema properties to change. Properties that aren't listed are left
+ * unchanged.
+ */
+export interface ItemSchemaRequest {
+  /**
+   * The properties to add or update, matched by `key`.
+   */
+  properties: Array<ItemSchemaProperty>;
+}
+
+/**
+ * Wraps the ItemSchema response under the `schema` key.
+ */
+export interface SchemaRetrieveResponse {
+  /**
+   * A managed schema configuration for users, tenants, or objects.
+   */
+  schema: ItemSchema;
+}
 
 /**
  * A paginated list of ItemSchema. Contains a list of entries and page information.
@@ -165,9 +187,30 @@ export interface SchemaListResponse {
   page_info: Shared.PageInfo;
 }
 
-export type SchemaUpsertResponse = unknown;
+/**
+ * Wraps the ItemSchema response under the `schema` key.
+ */
+export interface SchemaUpsertResponse {
+  /**
+   * A managed schema configuration for users, tenants, or objects.
+   */
+  schema: ItemSchema;
+}
 
-export type SchemaValidateResponse = unknown;
+/**
+ * The result of validating an item schema change without saving it.
+ */
+export interface SchemaValidateResponse {
+  /**
+   * The permissions the token needs to apply the change.
+   */
+  required_permissions: Array<string>;
+
+  /**
+   * Whether the change is valid.
+   */
+  valid: boolean;
+}
 
 export interface SchemaRetrieveParams {
   /**
@@ -209,6 +252,12 @@ export interface SchemaListParams {
 
 export interface SchemaUpsertParams {
   /**
+   * Body param: The item schema properties to change. Properties that aren't listed
+   * are left unchanged.
+   */
+  schema: ItemSchemaRequest;
+
+  /**
    * Query param: The slug of a branch to use. When `environment` is omitted, the
    * branch is resolved from Development after the account default is injected. When
    * `environment` is supplied, it must be `"development"`.
@@ -225,15 +274,16 @@ export interface SchemaUpsertParams {
    * environment is used.
    */
   environment?: string;
-
-  /**
-   * Body param
-   */
-  body?: unknown;
 }
 
 export interface SchemaValidateParams {
   /**
+   * Body param: The item schema properties to change. Properties that aren't listed
+   * are left unchanged.
+   */
+  schema: ItemSchemaRequest;
+
+  /**
    * Query param: The slug of a branch to use. When `environment` is omitted, the
    * branch is resolved from Development after the account default is injected. When
    * `environment` is supplied, it must be `"development"`.
@@ -250,16 +300,13 @@ export interface SchemaValidateParams {
    * environment is used.
    */
   environment?: string;
-
-  /**
-   * Body param
-   */
-  body?: unknown;
 }
 
 export declare namespace Schemas {
   export {
     type ItemSchema as ItemSchema,
+    type ItemSchemaProperty as ItemSchemaProperty,
+    type ItemSchemaRequest as ItemSchemaRequest,
     type SchemaRetrieveResponse as SchemaRetrieveResponse,
     type SchemaListResponse as SchemaListResponse,
     type SchemaUpsertResponse as SchemaUpsertResponse,

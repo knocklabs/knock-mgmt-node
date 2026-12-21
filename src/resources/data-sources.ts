@@ -118,7 +118,7 @@ export class DataSources extends APIResource {
   }
 
   /**
-   * Returns connected sources for the project.
+   * Returns a paginated list of connected sources for the project.
    *
    * @example
    * ```ts
@@ -373,6 +373,12 @@ export interface SourceEventActionMapping {
    * The timestamp of when the mapping was last updated.
    */
   updated_at: string;
+
+  /**
+   * The ID of the mapping. Pass it back in an upsert to update this mapping instead
+   * of adding a new one.
+   */
+  id?: string;
 
   /**
    * The action-specific parameters for the mapping.
@@ -1016,6 +1022,11 @@ export interface SourcesResponse {
    * Sources.
    */
   entries: Array<SourcesResponse.Entry>;
+
+  /**
+   * The information about a paginated result.
+   */
+  page_info: Shared.PageInfo;
 }
 
 export namespace SourcesResponse {
@@ -1127,9 +1138,19 @@ export interface DataSourceListLogsParams extends EntriesCursorParams {
 
 export interface DataSourceListSourcesParams {
   /**
+   * The cursor to fetch entries after.
+   */
+  after?: string;
+
+  /**
    * Whether to annotate the resource. Only used in the Knock CLI.
    */
   annotate?: boolean;
+
+  /**
+   * The cursor to fetch entries before.
+   */
+  before?: string;
 
   /**
    * The environment slug. When omitted, the account's default environment is used.
@@ -1140,6 +1161,11 @@ export interface DataSourceListSourcesParams {
    * Associated resources to include in each source. Accepts `environment_settings`.
    */
   include?: Array<'environment_settings'>;
+
+  /**
+   * The number of entries to fetch per-page.
+   */
+  limit?: number;
 }
 
 export interface DataSourceRehearseParams {

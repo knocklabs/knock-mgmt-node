@@ -105,6 +105,9 @@ Types:
 - <code><a href="./src/resources/translations.ts">Translation</a></code>
 - <code><a href="./src/resources/translations.ts">TranslationRequest</a></code>
 - <code><a href="./src/resources/translations.ts">TranslationRetrieveResponse</a></code>
+- <code><a href="./src/resources/translations.ts">TranslationDeleteResponse</a></code>
+- <code><a href="./src/resources/translations.ts">TranslationDiscardResponse</a></code>
+- <code><a href="./src/resources/translations.ts">TranslationUnarchiveResponse</a></code>
 - <code><a href="./src/resources/translations.ts">TranslationUpsertResponse</a></code>
 - <code><a href="./src/resources/translations.ts">TranslationValidateResponse</a></code>
 
@@ -112,6 +115,9 @@ Methods:
 
 - <code title="get /v1/translations/{locale_code}">client.translations.<a href="./src/resources/translations.ts">retrieve</a>(localeCode, { ...params }) -> TranslationRetrieveResponse</code>
 - <code title="get /v1/translations">client.translations.<a href="./src/resources/translations.ts">list</a>({ ...params }) -> TranslationsEntriesCursor</code>
+- <code title="delete /v1/translations/{locale_code}">client.translations.<a href="./src/resources/translations.ts">delete</a>(localeCode, { ...params }) -> TranslationDeleteResponse</code>
+- <code title="put /v1/translations/{locale_code}/discard">client.translations.<a href="./src/resources/translations.ts">discard</a>(localeCode, { ...params }) -> TranslationDiscardResponse</code>
+- <code title="put /v1/translations/{locale_code}/unarchive">client.translations.<a href="./src/resources/translations.ts">unarchive</a>(localeCode, { ...params }) -> TranslationUnarchiveResponse</code>
 - <code title="put /v1/translations/{locale_code}">client.translations.<a href="./src/resources/translations.ts">upsert</a>(localeCode, { ...params }) -> TranslationUpsertResponse</code>
 - <code title="put /v1/translations/{locale_code}/validate">client.translations.<a href="./src/resources/translations.ts">validate</a>(localeCode, { ...params }) -> TranslationValidateResponse</code>
 
@@ -343,6 +349,7 @@ Types:
 
 - <code><a href="./src/resources/guides.ts">Guide</a></code>
 - <code><a href="./src/resources/guides.ts">GuideActivationURLPattern</a></code>
+- <code><a href="./src/resources/guides.ts">GuideActivationURLRule</a></code>
 - <code><a href="./src/resources/guides.ts">GuideRequest</a></code>
 - <code><a href="./src/resources/guides.ts">GuideStep</a></code>
 - <code><a href="./src/resources/guides.ts">GuideActivateResponse</a></code>
@@ -415,6 +422,7 @@ Types:
 - <code><a href="./src/resources/audiences.ts">StaticAudience</a></code>
 - <code><a href="./src/resources/audiences.ts">AudienceArchiveResponse</a></code>
 - <code><a href="./src/resources/audiences.ts">AudienceDiscardResponse</a></code>
+- <code><a href="./src/resources/audiences.ts">AudienceUnarchiveResponse</a></code>
 - <code><a href="./src/resources/audiences.ts">AudienceUpsertResponse</a></code>
 - <code><a href="./src/resources/audiences.ts">AudienceValidateResponse</a></code>
 
@@ -424,6 +432,7 @@ Methods:
 - <code title="get /v1/audiences">client.audiences.<a href="./src/resources/audiences.ts">list</a>({ ...params }) -> AudiencesEntriesCursor</code>
 - <code title="delete /v1/audiences/{audience_key}">client.audiences.<a href="./src/resources/audiences.ts">archive</a>(audienceKey, { ...params }) -> AudienceArchiveResponse</code>
 - <code title="put /v1/audiences/{audience_key}/discard">client.audiences.<a href="./src/resources/audiences.ts">discard</a>(audienceKey, { ...params }) -> AudienceDiscardResponse</code>
+- <code title="put /v1/audiences/{audience_key}/unarchive">client.audiences.<a href="./src/resources/audiences.ts">unarchive</a>(audienceKey, { ...params }) -> AudienceUnarchiveResponse</code>
 - <code title="put /v1/audiences/{audience_key}">client.audiences.<a href="./src/resources/audiences.ts">upsert</a>(audienceKey, { ...params }) -> AudienceUpsertResponse</code>
 - <code title="put /v1/audiences/{audience_key}/validate">client.audiences.<a href="./src/resources/audiences.ts">validate</a>(audienceKey, { ...params }) -> AudienceValidateResponse</code>
 
@@ -499,6 +508,8 @@ Methods:
 Types:
 
 - <code><a href="./src/resources/schemas.ts">ItemSchema</a></code>
+- <code><a href="./src/resources/schemas.ts">ItemSchemaProperty</a></code>
+- <code><a href="./src/resources/schemas.ts">ItemSchemaRequest</a></code>
 - <code><a href="./src/resources/schemas.ts">SchemaRetrieveResponse</a></code>
 - <code><a href="./src/resources/schemas.ts">SchemaListResponse</a></code>
 - <code><a href="./src/resources/schemas.ts">SchemaUpsertResponse</a></code>
@@ -506,10 +517,10 @@ Types:
 
 Methods:
 
-- <code title="get /v1/schemas/{item_type}">client.schemas.<a href="./src/resources/schemas.ts">retrieve</a>(itemType, { ...params }) -> unknown</code>
+- <code title="get /v1/schemas/{item_type}">client.schemas.<a href="./src/resources/schemas.ts">retrieve</a>(itemType, { ...params }) -> SchemaRetrieveResponse</code>
 - <code title="get /v1/schemas">client.schemas.<a href="./src/resources/schemas.ts">list</a>({ ...params }) -> SchemaListResponse</code>
-- <code title="put /v1/schemas/{item_type}">client.schemas.<a href="./src/resources/schemas.ts">upsert</a>(itemType, { ...params }) -> unknown</code>
-- <code title="put /v1/schemas/{item_type}/validate">client.schemas.<a href="./src/resources/schemas.ts">validate</a>(itemType, { ...params }) -> unknown</code>
+- <code title="put /v1/schemas/{item_type}">client.schemas.<a href="./src/resources/schemas.ts">upsert</a>(itemType, { ...params }) -> SchemaUpsertResponse</code>
+- <code title="put /v1/schemas/{item_type}/validate">client.schemas.<a href="./src/resources/schemas.ts">validate</a>(itemType, { ...params }) -> SchemaValidateResponse</code>
 
 # PreferenceCenter
 

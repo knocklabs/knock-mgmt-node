@@ -21,9 +21,11 @@ export class Variables extends APIResource {
   }
 
   /**
-   * Returns a list of variables. When an environment is specified, returns
-   * per-environment variables. Otherwise, returns project-scoped variables with
-   * per-environment overrides.
+   * Returns a list of variables. When an environment is specified, returns a
+   * paginated list of that environment's variables, each with its `owner` and
+   * `environment`. Otherwise, returns every project-scoped variable with its
+   * per-environment overrides in `environment_values`, in a single page that ignores
+   * the pagination parameters.
    *
    * @example
    * ```ts
@@ -113,10 +115,22 @@ export interface Variable {
   description?: string | null;
 
   /**
+   * The slug of the environment the value belongs to. Only present for
+   * environment-scoped responses.
+   */
+  environment?: string;
+
+  /**
    * A map of environment slugs to their override values. Only present for
    * project-scoped responses.
    */
   environment_values?: { [key: string]: string | null };
+
+  /**
+   * Whether the variable was created by a user or is managed by Knock (`system`).
+   * Only present for environment-scoped responses.
+   */
+  owner?: 'user' | 'system';
 
   /**
    * The default value of the variable. For secret variables, this is obfuscated.

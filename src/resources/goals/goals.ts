@@ -360,6 +360,12 @@ export interface GoalRetrieveParams {
    * The environment slug. When omitted, the account's default environment is used.
    */
   environment?: string;
+
+  /**
+   * Whether to hide uncommitted changes. When true, only committed changes will be
+   * returned. When false, both committed and uncommitted changes will be returned.
+   */
+  hide_uncommitted_changes?: boolean;
 }
 
 export interface GoalListParams extends EntriesCursorParams {
@@ -379,6 +385,12 @@ export interface GoalListParams extends EntriesCursorParams {
    * The environment slug. When omitted, the account's default environment is used.
    */
   environment?: string;
+
+  /**
+   * Whether to hide uncommitted changes. When true, only committed changes will be
+   * returned. When false, both committed and uncommitted changes will be returned.
+   */
+  hide_uncommitted_changes?: boolean;
 }
 
 export interface GoalArchiveParams {

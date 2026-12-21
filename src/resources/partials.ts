@@ -280,6 +280,12 @@ export interface PartialRequest {
   >;
 
   /**
+   * Tags to organize the partial internally within your account, for example by team
+   * or product area.
+   */
+  tags?: Array<string>;
+
+  /**
    * Indicates whether the partial can be used in the visual editor. Only applies to
    * HTML partials.
    */
@@ -298,7 +304,7 @@ export interface PartialResource {
   /**
    * The timestamp of when the partial was created.
    */
-  inserted_at: string;
+  created_at: string;
 
   /**
    * The unique key string for the partial object. Must be at minimum 3 characters
@@ -360,6 +366,17 @@ export interface PartialResource {
     | Shared.MessageTypeTextareaField
     | Shared.MessageTypeURLField
   >;
+
+  /**
+   * The SHA hash of the partial data.
+   */
+  sha?: string;
+
+  /**
+   * Tags to organize the partial internally within your account, for example by team
+   * or product area.
+   */
+  tags?: Array<string>;
 
   /**
    * Indicates whether the partial can be used in the visual editor. Only applies to
