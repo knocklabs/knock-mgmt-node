@@ -42,7 +42,11 @@ Types:
 - <code><a href="./src/resources/email-layouts.ts">BrandingOverrides</a></code>
 - <code><a href="./src/resources/email-layouts.ts">EmailLayout</a></code>
 - <code><a href="./src/resources/email-layouts.ts">EmailLayoutRequest</a></code>
+- <code><a href="./src/resources/email-layouts.ts">EmailLayoutDeleteResponse</a></code>
+- <code><a href="./src/resources/email-layouts.ts">EmailLayoutDefaultResponse</a></code>
+- <code><a href="./src/resources/email-layouts.ts">EmailLayoutDiscardResponse</a></code>
 - <code><a href="./src/resources/email-layouts.ts">EmailLayoutPreviewResponse</a></code>
+- <code><a href="./src/resources/email-layouts.ts">EmailLayoutUnarchiveResponse</a></code>
 - <code><a href="./src/resources/email-layouts.ts">EmailLayoutUpsertResponse</a></code>
 - <code><a href="./src/resources/email-layouts.ts">EmailLayoutValidateResponse</a></code>
 
@@ -50,7 +54,11 @@ Methods:
 
 - <code title="get /v1/email_layouts/{email_layout_key}">client.emailLayouts.<a href="./src/resources/email-layouts.ts">retrieve</a>(emailLayoutKey, { ...params }) -> EmailLayout</code>
 - <code title="get /v1/email_layouts">client.emailLayouts.<a href="./src/resources/email-layouts.ts">list</a>({ ...params }) -> EmailLayoutsEntriesCursor</code>
+- <code title="delete /v1/email_layouts/{email_layout_key}">client.emailLayouts.<a href="./src/resources/email-layouts.ts">delete</a>(emailLayoutKey, { ...params }) -> EmailLayoutDeleteResponse</code>
+- <code title="put /v1/email_layouts/{email_layout_key}/default">client.emailLayouts.<a href="./src/resources/email-layouts.ts">default</a>(emailLayoutKey, { ...params }) -> EmailLayoutDefaultResponse</code>
+- <code title="put /v1/email_layouts/{email_layout_key}/discard">client.emailLayouts.<a href="./src/resources/email-layouts.ts">discard</a>(emailLayoutKey, { ...params }) -> EmailLayoutDiscardResponse</code>
 - <code title="post /v1/email_layouts/preview">client.emailLayouts.<a href="./src/resources/email-layouts.ts">preview</a>({ ...params }) -> EmailLayoutPreviewResponse</code>
+- <code title="put /v1/email_layouts/{email_layout_key}/unarchive">client.emailLayouts.<a href="./src/resources/email-layouts.ts">unarchive</a>(emailLayoutKey, { ...params }) -> EmailLayoutUnarchiveResponse</code>
 - <code title="put /v1/email_layouts/{email_layout_key}">client.emailLayouts.<a href="./src/resources/email-layouts.ts">upsert</a>(emailLayoutKey, { ...params }) -> EmailLayoutUpsertResponse</code>
 - <code title="put /v1/email_layouts/{email_layout_key}/validate">client.emailLayouts.<a href="./src/resources/email-layouts.ts">validate</a>(emailLayoutKey, { ...params }) -> EmailLayoutValidateResponse</code>
 

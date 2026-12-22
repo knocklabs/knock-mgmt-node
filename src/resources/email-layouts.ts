@@ -48,6 +48,99 @@ export class EmailLayouts extends APIResource {
   }
 
   /**
+   * Archives an email layout by key across all environments, not only the one in the
+   * request. The token needs the `email_layouts:manage` permission in every
+   * environment that holds a copy of the layout.
+   *
+   * Archiving renames the layout's key in every environment, so a new layout can use
+   * the key. Restore it with the unarchive endpoint, using its original key.
+   *
+   * Returns a 422 with the code `email_layout_is_default` while the layout is the
+   * default layout in any environment. Set another layout as the default there
+   * first. Returns a 422 with the code `email_layout_in_use` while a workflow or an
+   * unsent broadcast in any environment uses the layout. Remove it from them first.
+   * Returns a 404 when no live layout has the key, including when it's already
+   * archived.
+   *
+   * @example
+   * ```ts
+   * const emailLayout = await client.emailLayouts.delete(
+   *   'email_layout_key',
+   * );
+   * ```
+   */
+  delete(
+    emailLayoutKey: string,
+    params: EmailLayoutDeleteParams | null | undefined = {},
+    options?: RequestOptions,
+  ): APIPromise<EmailLayoutDeleteResponse> {
+    const { environment } = params ?? {};
+    return this._client.delete(path`/v1/email_layouts/${emailLayoutKey}`, {
+      query: { environment },
+      ...options,
+    });
+  }
+
+  /**
+   * Makes an email layout the default layout of a given environment or branch, in
+   * place of the current default. Email steps without a layout of their own use the
+   * default layout.
+   *
+   * The default is set per environment and takes effect right away. It isn't part of
+   * the layout's versions, so there's nothing to commit. When the layout is next
+   * promoted, the destination environment takes its default setting.
+   *
+   * Returns the email layout unchanged when it's already the default. Returns a 422
+   * when the layout can't be changed in the environment.
+   *
+   * @example
+   * ```ts
+   * const response = await client.emailLayouts.default(
+   *   'email_layout_key',
+   * );
+   * ```
+   */
+  default(
+    emailLayoutKey: string,
+    params: EmailLayoutDefaultParams | null | undefined = {},
+    options?: RequestOptions,
+  ): APIPromise<EmailLayoutDefaultResponse> {
+    const { branch, environment } = params ?? {};
+    return this._client.put(path`/v1/email_layouts/${emailLayoutKey}/default`, {
+      query: { branch, environment },
+      ...options,
+    });
+  }
+
+  /**
+   * Discards the uncommitted changes to an email layout in a given environment or
+   * branch, returning it to its last committed version. Other environments aren't
+   * changed.
+   *
+   * Returns the email layout unchanged when it has no uncommitted changes. Returns a
+   * 422 when the layout has never been committed, or can't be changed in the
+   * environment.
+   *
+   * @example
+   * ```ts
+   * const response = await client.emailLayouts.discard(
+   *   'email_layout_key',
+   * );
+   * ```
+   */
+  discard(
+    emailLayoutKey: string,
+    params: EmailLayoutDiscardParams | null | undefined = {},
+    options?: RequestOptions,
+  ): APIPromise<EmailLayoutDiscardResponse> {
+    const { branch, environment } = params ?? {};
+    return this._client.put(path`/v1/email_layouts/${emailLayoutKey}/discard`, {
+      query: { branch, environment },
+      ...options,
+    });
+  }
+
+  /**
    * Renders an email layout preview, without requiring a layout to be persisted
    * within Knock. This is useful for previewing layouts in isolation, before saving
    * them.
@@ -74,6 +167,38 @@ export class EmailLayouts extends APIResource {
     return this._client.post('/v1/email_layouts/preview', {
       query: { branch, environment },
       body,
+      ...options,
+    });
+  }
+
+  /**
+   * Restores an archived email layout by its original key, with every copy archived
+   * alongside it in other environments. The token needs the `email_layouts:manage`
+   * permission in every environment that holds a copy of the archived layout.
+   *
+   * When the key was archived more than once, the most recent archive in the
+   * environment is restored. A copy that was the default layout stays the default,
+   * unless its environment has another default now.
+   *
+   * Returns a 404 when the key isn't archived in the environment, including when an
+   * earlier or concurrent request already restored it. Returns a 422 with the code
+   * `key_in_use` when a live email layout uses the key.
+   *
+   * @example
+   * ```ts
+   * const response = await client.emailLayouts.unarchive(
+   *   'email_layout_key',
+   * );
+   * ```
+   */
+  unarchive(
+    emailLayoutKey: string,
+    params: EmailLayoutUnarchiveParams | null | undefined = {},
+    options?: RequestOptions,
+  ): APIPromise<EmailLayoutUnarchiveResponse> {
+    const { environment } = params ?? {};
+    return this._client.put(path`/v1/email_layouts/${emailLayoutKey}/unarchive`, {
+      query: { environment },
       ...options,
     });
   }
@@ -337,6 +462,36 @@ export namespace EmailLayoutRequest {
 }
 
 /**
+ * The response from archiving an email layout.
+ */
+export interface EmailLayoutDeleteResponse {
+  /**
+   * The result of the archive operation.
+   */
+  result: string;
+}
+
+/**
+ * Wraps the EmailLayout response under the `email_layout` key.
+ */
+export interface EmailLayoutDefaultResponse {
+  /**
+   * A versioned email layout used within an environment.
+   */
+  email_layout: EmailLayout;
+}
+
+/**
+ * Wraps the EmailLayout response under the `email_layout` key.
+ */
+export interface EmailLayoutDiscardResponse {
+  /**
+   * A versioned email layout used within an environment.
+   */
+  email_layout: EmailLayout;
+}
+
+/**
  * A response to an email layout preview request.
  */
 export interface EmailLayoutPreviewResponse {
@@ -391,6 +546,16 @@ export namespace EmailLayoutPreviewResponse {
      */
     text_body?: string | null;
   }
+}
+
+/**
+ * Wraps the EmailLayout response under the `email_layout` key.
+ */
+export interface EmailLayoutUnarchiveResponse {
+  /**
+   * A versioned email layout used within an environment.
+   */
+  email_layout: EmailLayout;
 }
 
 /**
@@ -463,6 +628,41 @@ export interface EmailLayoutListParams extends EntriesCursorParams {
   hide_uncommitted_changes?: boolean;
 }
 
+export interface EmailLayoutDeleteParams {
+  /**
+   * The environment slug. When omitted, the account's default environment is used.
+   */
+  environment?: string;
+}
+
+export interface EmailLayoutDefaultParams {
+  /**
+   * The slug of a branch to use. When `environment` is omitted, the branch is
+   * resolved from Development after the account default is injected. When
+   * `environment` is supplied, it must be `"development"`.
+   */
+  branch?: string;
+
+  /**
+   * The environment slug. When omitted, the account's default environment is used.
+   */
+  environment?: string;
+}
+
+export interface EmailLayoutDiscardParams {
+  /**
+   * The slug of a branch to use. When `environment` is omitted, the branch is
+   * resolved from Development after the account default is injected. When
+   * `environment` is supplied, it must be `"development"`.
+   */
+  branch?: string;
+
+  /**
+   * The environment slug. When omitted, the account's default environment is used.
+   */
+  environment?: string;
+}
+
 export interface EmailLayoutPreviewParams {
   /**
    * Body param: A request to update or create an email layout.
@@ -528,6 +728,13 @@ export namespace EmailLayoutPreviewParams {
      */
     categories?: Array<string> | null;
   }
+}
+
+export interface EmailLayoutUnarchiveParams {
+  /**
+   * The environment slug. When omitted, the account's default environment is used.
+   */
+  environment?: string;
 }
 
 export interface EmailLayoutUpsertParams {
@@ -604,13 +811,21 @@ export declare namespace EmailLayouts {
     type BrandingOverrides as BrandingOverrides,
     type EmailLayout as EmailLayout,
     type EmailLayoutRequest as EmailLayoutRequest,
+    type EmailLayoutDeleteResponse as EmailLayoutDeleteResponse,
+    type EmailLayoutDefaultResponse as EmailLayoutDefaultResponse,
+    type EmailLayoutDiscardResponse as EmailLayoutDiscardResponse,
     type EmailLayoutPreviewResponse as EmailLayoutPreviewResponse,
+    type EmailLayoutUnarchiveResponse as EmailLayoutUnarchiveResponse,
     type EmailLayoutUpsertResponse as EmailLayoutUpsertResponse,
     type EmailLayoutValidateResponse as EmailLayoutValidateResponse,
     type EmailLayoutsEntriesCursor as EmailLayoutsEntriesCursor,
     type EmailLayoutRetrieveParams as EmailLayoutRetrieveParams,
     type EmailLayoutListParams as EmailLayoutListParams,
+    type EmailLayoutDeleteParams as EmailLayoutDeleteParams,
+    type EmailLayoutDefaultParams as EmailLayoutDefaultParams,
+    type EmailLayoutDiscardParams as EmailLayoutDiscardParams,
     type EmailLayoutPreviewParams as EmailLayoutPreviewParams,
+    type EmailLayoutUnarchiveParams as EmailLayoutUnarchiveParams,
     type EmailLayoutUpsertParams as EmailLayoutUpsertParams,
     type EmailLayoutValidateParams as EmailLayoutValidateParams,
   };
