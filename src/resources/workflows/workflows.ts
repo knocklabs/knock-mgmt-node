@@ -2601,7 +2601,10 @@ export interface WorkflowRunParams {
   actor?: string | WorkflowRunParams.ObjectRecipientReference | InlineIdentifyUserRequest | null;
 
   /**
-   * Body param: A key to cancel the workflow run.
+   * Body param: A key to cancel the workflow run while it is paused. Cancelling uses
+   * the committed workflow, so the workflow must be committed and active in the
+   * environment. See
+   * [canceling workflows](https://docs.knock.app/send-notifications/canceling-workflows).
    */
   cancellation_key?: string | null;
 
