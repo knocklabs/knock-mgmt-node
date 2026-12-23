@@ -543,9 +543,11 @@ export namespace WarehouseSyncListRunsResponse {
 
     /**
      * The status of the run. A run is `did_not_finish` when it never reported an end
-     * and a later run has started since. That status changes if the run ends later.
+     * and a later run has started since. That status changes if the run ends later. A
+     * run is `system_issue` when a problem on Knock's side stopped it. The next run
+     * picks up the changes it missed.
      */
-    status: 'running' | 'completed' | 'completed_with_errors' | 'failed' | 'did_not_finish';
+    status: 'running' | 'completed' | 'completed_with_errors' | 'failed' | 'did_not_finish' | 'system_issue';
 
     /**
      * When the run ended.
