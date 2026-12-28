@@ -33,12 +33,12 @@ export class Warehouses extends APIResource {
    * belongs to the project and is shared by every environment. Its `type` can't
    * change after it's created. Connection fields left out keep their current values.
    *
-   * A Postgres `password` or a Databricks `client_secret` is write-only: Knock
-   * passes it to the warehouse service and never stores or returns it. Send it again
-   * with any change to the connection. A save with a secret tests the connection
-   * before returning. Otherwise, the connection is tested in the background. Either
-   * way, check `connection_status` for the result, since a failed connection still
-   * saves.
+   * A Postgres `password`, Databricks `client_secret`, or BigQuery
+   * `service_account_key` is write-only. Knock passes it to the warehouse service.
+   * Send it again when changing the connection. A save with a secret tests the
+   * connection before returning. Otherwise, the connection is tested in the
+   * background. Either way, check `connection_status` for the result, since a failed
+   * connection still saves.
    *
    * Requires permission to manage extensions. On an account that restricts
    * production changes, a warehouse a production sync reads from can't be changed
@@ -110,8 +110,8 @@ export class Warehouses extends APIResource {
   /**
    * Tests the warehouse's connection now, such as after installing its public key in
    * the warehouse. Returns the warehouse with the result in `connection_status`,
-   * `connection_error`, and `last_tested_at`. A Postgres or Databricks connection
-   * whose last save failed needs its secret again, so upsert it instead.
+   * `connection_error`, and `last_tested_at`. A connection whose last credential
+   * save failed needs its secret again, so upsert it instead.
    *
    * @example
    * ```ts
@@ -183,18 +183,224 @@ export interface Warehouse {
   connection_error?: { [key: string]: unknown } | null;
 
   /**
-   * How Knock connects to the warehouse. The fields depend on the warehouse type,
-   * such as `host`, `port`, `database`, and `username`, or `project_id`, `region`,
-   * and `service_account_email` for BigQuery. Secrets are never returned: a Postgres
-   * warehouse has `password_set` and a Databricks warehouse has `client_secret_set`
-   * instead, true once Knock has the secret for the saved connection.
+   * The saved connection settings for the warehouse type. Secrets are never
+   * returned.
    */
-  connection_settings?: { [key: string]: unknown } | null;
+  connection_settings?:
+    | Warehouse.RedshiftConnectionSettings
+    | Warehouse.SnowflakeConnectionSettings
+    | Warehouse.PostgresConnectionSettings
+    | Warehouse.BigQueryConnectionSettings
+    | Warehouse.DatabricksConnectionSettings
+    | unknown
+    | null;
 
   /**
    * When the connection was last tested.
    */
   last_tested_at?: string | null;
+}
+
+export namespace Warehouse {
+  /**
+   * Saved Redshift connection settings.
+   */
+  export interface RedshiftConnectionSettings {
+    /**
+     * The Redshift cluster identifier.
+     */
+    cluster_identifier: string;
+
+    /**
+     * The database to read from.
+     */
+    database: string;
+
+    /**
+     * The warehouse hostname.
+     */
+    host: string;
+
+    /**
+     * The AWS IAM role to assume.
+     */
+    iam_role_arn: string;
+
+    /**
+     * The connection port.
+     */
+    port: number;
+
+    /**
+     * The AWS region of the cluster.
+     */
+    region: string;
+
+    /**
+     * The database user.
+     */
+    username: string;
+
+    /**
+     * The public key to install on the SSH host. Knock generates one if omitted.
+     */
+    ssh_public_key?: string;
+
+    /**
+     * The SSH tunnel hostname.
+     */
+    ssh_tunnel_host?: string;
+
+    /**
+     * The SSH tunnel port.
+     */
+    ssh_tunnel_port?: number;
+
+    /**
+     * The SSH tunnel user.
+     */
+    ssh_tunnel_username?: string;
+  }
+
+  /**
+   * Saved Snowflake connection settings.
+   */
+  export interface SnowflakeConnectionSettings {
+    /**
+     * The database to read from.
+     */
+    database: string;
+
+    /**
+     * The warehouse hostname.
+     */
+    host: string;
+
+    /**
+     * The connection port.
+     */
+    port: number;
+
+    /**
+     * The database user.
+     */
+    username: string;
+
+    /**
+     * The public key to install in Snowflake. Knock generates one if omitted.
+     */
+    public_key?: string;
+  }
+
+  /**
+   * Saved Postgres connection settings.
+   */
+  export interface PostgresConnectionSettings {
+    /**
+     * The database to read from.
+     */
+    database: string;
+
+    /**
+     * The warehouse hostname.
+     */
+    host: string;
+
+    /**
+     * Whether the Postgres password is set.
+     */
+    password_set: boolean;
+
+    /**
+     * The connection port.
+     */
+    port: number;
+
+    /**
+     * The database user.
+     */
+    username: string;
+
+    /**
+     * The public key to install on the SSH host. Knock generates one if omitted.
+     */
+    ssh_public_key?: string;
+
+    /**
+     * The SSH tunnel hostname.
+     */
+    ssh_tunnel_host?: string;
+
+    /**
+     * The SSH tunnel port.
+     */
+    ssh_tunnel_port?: number;
+
+    /**
+     * The SSH tunnel user.
+     */
+    ssh_tunnel_username?: string;
+  }
+
+  /**
+   * Saved BigQuery connection settings.
+   */
+  export interface BigQueryConnectionSettings {
+    /**
+     * The Google Cloud project ID.
+     */
+    project_id: string;
+
+    /**
+     * The BigQuery dataset location.
+     */
+    region: string;
+
+    /**
+     * The Google service account email.
+     */
+    service_account_email: string;
+
+    /**
+     * Whether a service account JSON key has been set.
+     */
+    service_account_key_set: boolean;
+  }
+
+  /**
+   * Saved Databricks connection settings.
+   */
+  export interface DatabricksConnectionSettings {
+    /**
+     * The catalog to read from.
+     */
+    catalog: string;
+
+    /**
+     * The service principal client ID.
+     */
+    client_id: string;
+
+    /**
+     * Whether the Databricks client secret is set.
+     */
+    client_secret_set: boolean;
+
+    /**
+     * The warehouse hostname.
+     */
+    host: string;
+
+    /**
+     * The SQL warehouse HTTP path.
+     */
+    http_path: string;
+
+    /**
+     * The connection port.
+     */
+    port: number;
+  }
 }
 
 /**
@@ -261,20 +467,17 @@ export namespace WarehouseUpdateParams {
    */
   export interface Warehouse {
     /**
-     * How Knock connects to the warehouse. The fields depend on the type. Redshift:
-     * `host`, `port`, `database`, `username`, `cluster_identifier`, `region`, and
-     * `iam_role_arn`, with optional `ssh_tunnel_host`, `ssh_tunnel_port`,
-     * `ssh_tunnel_username`, and `ssh_public_key`. Snowflake: `host`, `port`,
-     * `database`, `username`, and an optional `public_key`. Postgres: `host`, `port`,
-     * `database`, `username`, and `password`, with the same optional SSH tunnel fields
-     * as Redshift. BigQuery: `project_id`, `region`, and `service_account_email`.
-     * Databricks: `host`, `port`, `http_path`, `catalog`, `client_id`, and
-     * `client_secret`. Left out, Knock generates the Snowflake `public_key`, or the
-     * `ssh_public_key` for an SSH tunnel, and returns it for you to install. The
-     * `password` and `client_secret` are write-only, and needed again with any change
-     * to the connection. Fields left out keep their current values.
+     * Connection settings for the warehouse type. Omitted fields keep their current
+     * values.
      */
-    connection_settings?: { [key: string]: unknown };
+    connection_settings?:
+      | Warehouse.RedshiftConnectionSettingsRequest
+      | Warehouse.SnowflakeConnectionSettingsRequest
+      | Warehouse.PostgresConnectionSettingsRequest
+      | Warehouse.BigQueryConnectionSettingsRequest
+      | Warehouse.DatabricksConnectionSettingsRequest
+      | unknown
+      | null;
 
     /**
      * The name of the warehouse.
@@ -285,6 +488,210 @@ export namespace WarehouseUpdateParams {
      * The type of data warehouse.
      */
     type?: 'redshift' | 'snowflake' | 'postgres' | 'bigquery' | 'databricks';
+  }
+
+  export namespace Warehouse {
+    /**
+     * Settings for connecting to Redshift.
+     */
+    export interface RedshiftConnectionSettingsRequest {
+      /**
+       * The Redshift cluster identifier.
+       */
+      cluster_identifier?: string;
+
+      /**
+       * The database to read from.
+       */
+      database?: string;
+
+      /**
+       * The warehouse hostname.
+       */
+      host?: string;
+
+      /**
+       * The AWS IAM role to assume.
+       */
+      iam_role_arn?: string;
+
+      /**
+       * The connection port.
+       */
+      port?: number;
+
+      /**
+       * The AWS region of the cluster.
+       */
+      region?: string;
+
+      /**
+       * The public key to install on the SSH host. Knock generates one if omitted.
+       */
+      ssh_public_key?: string | null;
+
+      /**
+       * The SSH tunnel hostname.
+       */
+      ssh_tunnel_host?: string | null;
+
+      /**
+       * The SSH tunnel port.
+       */
+      ssh_tunnel_port?: number | null;
+
+      /**
+       * The SSH tunnel user.
+       */
+      ssh_tunnel_username?: string | null;
+
+      /**
+       * The database user.
+       */
+      username?: string;
+    }
+
+    /**
+     * Settings for connecting to Snowflake.
+     */
+    export interface SnowflakeConnectionSettingsRequest {
+      /**
+       * The database to read from.
+       */
+      database?: string;
+
+      /**
+       * The warehouse hostname.
+       */
+      host?: string;
+
+      /**
+       * The connection port.
+       */
+      port?: number;
+
+      /**
+       * The public key to install in Snowflake. Knock generates one if omitted.
+       */
+      public_key?: string | null;
+
+      /**
+       * The database user.
+       */
+      username?: string;
+    }
+
+    /**
+     * Settings for connecting to Postgres.
+     */
+    export interface PostgresConnectionSettingsRequest {
+      /**
+       * The database to read from.
+       */
+      database?: string;
+
+      /**
+       * The warehouse hostname.
+       */
+      host?: string;
+
+      /**
+       * The Postgres password. Send it again to change the connection.
+       */
+      password?: string;
+
+      /**
+       * The connection port.
+       */
+      port?: number;
+
+      /**
+       * The public key to install on the SSH host. Knock generates one if omitted.
+       */
+      ssh_public_key?: string | null;
+
+      /**
+       * The SSH tunnel hostname.
+       */
+      ssh_tunnel_host?: string | null;
+
+      /**
+       * The SSH tunnel port.
+       */
+      ssh_tunnel_port?: number | null;
+
+      /**
+       * The SSH tunnel user.
+       */
+      ssh_tunnel_username?: string | null;
+
+      /**
+       * The database user.
+       */
+      username?: string;
+    }
+
+    /**
+     * Settings for connecting to BigQuery.
+     */
+    export interface BigQueryConnectionSettingsRequest {
+      /**
+       * The Google Cloud project ID.
+       */
+      project_id?: string;
+
+      /**
+       * The BigQuery dataset location.
+       */
+      region?: string;
+
+      /**
+       * The Google service account email.
+       */
+      service_account_email?: string;
+
+      /**
+       * The entire Google service account JSON file as a string. Required for new
+       * connections, changes to key-based connections, and switching service accounts.
+       * Omit it to keep an existing role connection.
+       */
+      service_account_key?: string;
+    }
+
+    /**
+     * Settings for connecting to Databricks.
+     */
+    export interface DatabricksConnectionSettingsRequest {
+      /**
+       * The catalog to read from.
+       */
+      catalog?: string;
+
+      /**
+       * The service principal client ID.
+       */
+      client_id?: string;
+
+      /**
+       * The Databricks client secret. Send it again to change the connection.
+       */
+      client_secret?: string;
+
+      /**
+       * The warehouse hostname.
+       */
+      host?: string;
+
+      /**
+       * The SQL warehouse HTTP path.
+       */
+      http_path?: string;
+
+      /**
+       * The connection port.
+       */
+      port?: number;
+    }
   }
 }
 

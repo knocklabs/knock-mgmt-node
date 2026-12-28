@@ -226,10 +226,14 @@ Methods:
 
 Types:
 
+- <code><a href="./src/resources/api-keys.ts">APIKey</a></code>
 - <code><a href="./src/resources/api-keys.ts">APIKeyExchangeResponse</a></code>
 
 Methods:
 
+- <code title="post /v1/api_keys">client.apiKeys.<a href="./src/resources/api-keys.ts">create</a>({ ...params }) -> APIKey</code>
+- <code title="get /v1/api_keys">client.apiKeys.<a href="./src/resources/api-keys.ts">list</a>({ ...params }) -> APIKeysEntriesCursor</code>
+- <code title="delete /v1/api_keys/{id}">client.apiKeys.<a href="./src/resources/api-keys.ts">delete</a>(id, { ...params }) -> void</code>
 - <code title="post /v1/api_keys/exchange">client.apiKeys.<a href="./src/resources/api-keys.ts">exchange</a>({ ...params }) -> APIKeyExchangeResponse</code>
 
 # ChannelGroups
@@ -719,3 +723,30 @@ Methods:
 - <code title="get /v1/guide_groups/{guide_group_key}">client.guideGroups.<a href="./src/resources/guide-groups.ts">retrieve</a>(guideGroupKey, { ...params }) -> GuideGroup</code>
 - <code title="put /v1/guide_groups/{guide_group_key}">client.guideGroups.<a href="./src/resources/guide-groups.ts">update</a>(guideGroupKey, { ...params }) -> GuideGroupUpdateResponse</code>
 - <code title="get /v1/guide_groups">client.guideGroups.<a href="./src/resources/guide-groups.ts">list</a>({ ...params }) -> GuideGroupListResponse</code>
+
+# Domains
+
+Types:
+
+- <code><a href="./src/resources/domains.ts">Domain</a></code>
+- <code><a href="./src/resources/domains.ts">DomainUpdateResponse</a></code>
+- <code><a href="./src/resources/domains.ts">DomainVerifyResponse</a></code>
+
+Methods:
+
+- <code title="get /v1/domains/{hostname}">client.domains.<a href="./src/resources/domains.ts">retrieve</a>(hostname) -> Domain</code>
+- <code title="put /v1/domains/{hostname}">client.domains.<a href="./src/resources/domains.ts">update</a>(hostname, { ...params }) -> DomainUpdateResponse</code>
+- <code title="get /v1/domains">client.domains.<a href="./src/resources/domains.ts">list</a>({ ...params }) -> DomainsEntriesCursor</code>
+- <code title="delete /v1/domains/{hostname}">client.domains.<a href="./src/resources/domains.ts">delete</a>(hostname) -> void</code>
+- <code title="put /v1/domains/{hostname}/verify">client.domains.<a href="./src/resources/domains.ts">verify</a>(hostname) -> DomainVerifyResponse</code>
+
+# SigningKeys
+
+Types:
+
+- <code><a href="./src/resources/signing-keys.ts">SigningKey</a></code>
+
+Methods:
+
+- <code title="post /v1/signing_keys">client.signingKeys.<a href="./src/resources/signing-keys.ts">create</a>({ ...params }) -> SigningKey</code>
+- <code title="get /v1/signing_keys">client.signingKeys.<a href="./src/resources/signing-keys.ts">list</a>({ ...params }) -> SigningKeysEntriesCursor</code>

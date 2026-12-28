@@ -19,7 +19,16 @@ import { AbstractPage, type EntriesCursorParams, EntriesCursorResponse } from '.
 import * as Uploads from './core/uploads';
 import * as API from './resources/index';
 import { APIPromise } from './core/api-promise';
-import { APIKeyExchangeParams, APIKeyExchangeResponse, APIKeys } from './resources/api-keys';
+import {
+  APIKey,
+  APIKeyCreateParams,
+  APIKeyDeleteParams,
+  APIKeyExchangeParams,
+  APIKeyExchangeResponse,
+  APIKeyListParams,
+  APIKeys,
+  APIKeysEntriesCursor,
+} from './resources/api-keys';
 import {
   Asset,
   AssetCreateParams,
@@ -162,6 +171,15 @@ import {
   SourceStatusResponse,
   SourcesResponse,
 } from './resources/data-sources';
+import {
+  Domain,
+  DomainListParams,
+  DomainUpdateParams,
+  DomainUpdateResponse,
+  DomainVerifyResponse,
+  Domains,
+  DomainsEntriesCursor,
+} from './resources/domains';
 import {
   BrandingOverrides,
   EmailLayout,
@@ -311,6 +329,13 @@ import {
   SchemaValidateResponse,
   Schemas,
 } from './resources/schemas';
+import {
+  SigningKey,
+  SigningKeyCreateParams,
+  SigningKeyListParams,
+  SigningKeys,
+  SigningKeysEntriesCursor,
+} from './resources/signing-keys';
 import { Tag, TagListResponse, TagUpsertParams, TagUpsertResponse, Tags } from './resources/tags';
 import {
   ChatTemplate,
@@ -1253,6 +1278,9 @@ export class KnockMgmt {
    * Resources for managing your Knock account.
    */
   auth: API.Auth = new API.Auth(this);
+  /**
+   * API keys authenticate requests to the Knock API in an environment.
+   */
   apiKeys: API.APIKeys = new API.APIKeys(this);
   channelGroups: API.ChannelGroups = new API.ChannelGroups(this);
   channels: API.Channels = new API.Channels(this);
@@ -1328,6 +1356,14 @@ export class KnockMgmt {
    * Guides let you define in-app guides that can be displayed to users based on priority and other conditions.
    */
   guideGroups: API.GuideGroups = new API.GuideGroups(this);
+  /**
+   * Domains are custom hostnames an account uses in place of Knock's, such as for the hosted preference center.
+   */
+  domains: API.Domains = new API.Domains(this);
+  /**
+   * Signing keys are used to sign user tokens for an environment when enhanced security mode is enabled.
+   */
+  signingKeys: API.SigningKeys = new API.SigningKeys(this);
 }
 
 KnockMgmt.Templates = Templates;
@@ -1365,6 +1401,8 @@ KnockMgmt.Warehouses = Warehouses;
 KnockMgmt.Feedback = Feedback;
 KnockMgmt.ChannelProviders = ChannelProviders;
 KnockMgmt.GuideGroups = GuideGroups;
+KnockMgmt.Domains = Domains;
+KnockMgmt.SigningKeys = SigningKeys;
 
 export declare namespace KnockMgmt {
   export type RequestOptions = Opts.RequestOptions;
@@ -1539,7 +1577,12 @@ export declare namespace KnockMgmt {
 
   export {
     APIKeys as APIKeys,
+    type APIKey as APIKey,
     type APIKeyExchangeResponse as APIKeyExchangeResponse,
+    type APIKeysEntriesCursor as APIKeysEntriesCursor,
+    type APIKeyCreateParams as APIKeyCreateParams,
+    type APIKeyListParams as APIKeyListParams,
+    type APIKeyDeleteParams as APIKeyDeleteParams,
     type APIKeyExchangeParams as APIKeyExchangeParams,
   };
 
@@ -1892,6 +1935,24 @@ export declare namespace KnockMgmt {
     type GuideGroupRetrieveParams as GuideGroupRetrieveParams,
     type GuideGroupUpdateParams as GuideGroupUpdateParams,
     type GuideGroupListParams as GuideGroupListParams,
+  };
+
+  export {
+    Domains as Domains,
+    type Domain as Domain,
+    type DomainUpdateResponse as DomainUpdateResponse,
+    type DomainVerifyResponse as DomainVerifyResponse,
+    type DomainsEntriesCursor as DomainsEntriesCursor,
+    type DomainUpdateParams as DomainUpdateParams,
+    type DomainListParams as DomainListParams,
+  };
+
+  export {
+    SigningKeys as SigningKeys,
+    type SigningKey as SigningKey,
+    type SigningKeysEntriesCursor as SigningKeysEntriesCursor,
+    type SigningKeyCreateParams as SigningKeyCreateParams,
+    type SigningKeyListParams as SigningKeyListParams,
   };
 
   export type MessageTypeBooleanField = API.MessageTypeBooleanField;

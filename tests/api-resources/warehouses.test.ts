@@ -49,9 +49,17 @@ describe('resource warehouses', () => {
     const response = await client.warehouses.update('warehouse_key', {
       warehouse: {
         connection_settings: {
-          database: 'bar',
-          host: 'bar',
-          username: 'bar',
+          cluster_identifier: 'analytics',
+          database: 'ANALYTICS',
+          host: 'acme.snowflakecomputing.com',
+          iam_role_arn: 'arn:aws:iam::123456789012:role/knock',
+          port: 5439,
+          region: 'us-east-2',
+          ssh_public_key: 'ssh_public_key',
+          ssh_tunnel_host: 'ssh_tunnel_host',
+          ssh_tunnel_port: 0,
+          ssh_tunnel_username: 'ssh_tunnel_username',
+          username: 'KNOCK',
         },
         name: 'Analytics',
         type: 'snowflake',
