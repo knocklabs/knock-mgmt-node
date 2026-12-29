@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.51.0](https://github.com/knocklabs/knock-mgmt-node/compare/v0.50.0...v0.51.0) (2026-12-29)
+
+
+### Features
+
+* Add analytics retrieval for messages, broadcasts, channels, guides, and workflows (v0.1.1872) ([65c59a7](https://github.com/knocklabs/knock-mgmt-node/commit/65c59a7268f272db47a7f24d39664bd2d89f98ca))
+* add API key and signing key management, plus more warehouse connection types (v0.1.1869) ([b5c268e](https://github.com/knocklabs/knock-mgmt-node/commit/b5c268e78c1a3d8c41ab9481e10aecd51cc5764c))
+* Archive, unarchive, set default, and discard changes for email layouts (v0.1.1860) ([b61f25b](https://github.com/knocklabs/knock-mgmt-node/commit/b61f25b09e1d0f0d9b657de1db1491b66ad926c9))
+* List warehouse sync runs can now return the system_issue status (v0.1.1863) ([cb090e4](https://github.com/knocklabs/knock-mgmt-node/commit/cb090e41c4df53ae1a433e0720c898313b53c211))
+* update mapi spec to v0.1.1861 ([fa87baa](https://github.com/knocklabs/knock-mgmt-node/commit/fa87baa5f855a3adeb4fd0787600ab8d9842c223))
+* update mapi spec to v0.1.1865 ([6a06721](https://github.com/knocklabs/knock-mgmt-node/commit/6a06721d979960dde7c087443064725cfbffc0a9))
+
 ## [0.50.0](https://github.com/knocklabs/knock-mgmt-node/compare/v0.49.0...v0.50.0) (2026-12-21)
 
 
