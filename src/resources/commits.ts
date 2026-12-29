@@ -155,6 +155,13 @@ export interface Commit {
   promote_group_id: string | null;
 
   /**
+   * The timestamp of when a promote copied this commit into the environment.
+   * `created_at` keeps the time the original commit was made. Null if the commit was
+   * not created by a promote.
+   */
+  promoted_at: string | null;
+
+  /**
    * The ID of the commit this commit was promoted from. Null if the commit was not
    * created by a promote.
    */
@@ -250,7 +257,8 @@ export interface PromoteGroup {
   id: string;
 
   /**
-   * The number of commits copied into the destination environment.
+   * The number of commits copied into the destination environment. Matches the
+   * number of commits the list commits endpoint returns for this promote group.
    */
   commit_count: number;
 
@@ -409,13 +417,16 @@ export interface CommitListParams extends EntriesCursorParams {
       >;
 
   /**
-   * Only return commits created at or after this RFC 3339 timestamp. Useful for
-   * catching up after missed webhooks.
+   * Only return commits that landed in the environment at or after this RFC 3339
+   * timestamp. A promoted commit lands at its `promoted_at`, even though its
+   * `created_at` is when it was first made. Useful for catching up after missed
+   * webhooks.
    */
   since?: string;
 
   /**
-   * Only return commits created at or before this RFC 3339 timestamp.
+   * Only return commits that landed in the environment at or before this RFC 3339
+   * timestamp. A promoted commit lands at its `promoted_at`.
    */
   until?: string;
 }
