@@ -1,6 +1,7 @@
 // File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
 import { APIResource } from '../core/resource';
+import * as BroadcastsAPI from './broadcasts';
 import * as WorkflowsAPI from './workflows/workflows';
 import { APIPromise } from '../core/api-promise';
 import { EntriesCursor, type EntriesCursorParams, PagePromise } from '../core/pagination';
@@ -41,6 +42,36 @@ export class Channels extends APIResource {
     options?: RequestOptions,
   ): PagePromise<ChannelsEntriesCursor, Channel> {
     return this._client.getAPIList('/v1/channels', EntriesCursor<Channel>, { query, ...options });
+  }
+
+  /**
+   * Returns message and engagement counts for the messages sent through one channel
+   * in an environment over a time range.
+   *
+   * The range defaults to the 14 days before `ending_at`, which defaults to now, and
+   * can span at most 90 days. Events are counted in whole UTC hours, so the range is
+   * widened to the start of the hour that `starting_at` falls in and the end of the
+   * hour that `ending_at` falls in, or now if that's sooner. Ranges are cut to the
+   * account's data retention window, and the response returns the range that was
+   * counted.
+   *
+   * Message counts are the number of the channel's messages that reached each
+   * status. Engagement counts are the number of messages that reached each
+   * engagement status at least once, so a message read twice counts once.
+   *
+   * @example
+   * ```ts
+   * const response = await client.channels.analytics(
+   *   'channel_key',
+   * );
+   * ```
+   */
+  analytics(
+    channelKey: string,
+    query: ChannelAnalyticsParams | null | undefined = {},
+    options?: RequestOptions,
+  ): APIPromise<ChannelAnalyticsResponse> {
+    return this._client.get(path`/v1/channels/${channelKey}/analytics`, { query, ...options });
   }
 }
 
@@ -290,6 +321,34 @@ export interface SMSChannelSettings {
   link_tracking?: boolean;
 }
 
+/**
+ * Message and engagement counts for the messages sent through one channel in an
+ * environment over a time range.
+ */
+export interface ChannelAnalyticsResponse {
+  /**
+   * The end of the range that was counted: the end of the hour that the requested
+   * end falls in, or now if that's sooner.
+   */
+  ending_at: string;
+
+  /**
+   * Engagement with messages.
+   */
+  engagement: BroadcastsAPI.AnalyticsMessageEngagement;
+
+  /**
+   * The number of message status events of each kind.
+   */
+  messages: BroadcastsAPI.AnalyticsMessageCounts;
+
+  /**
+   * The start of the range that was counted, on the hour. Later than the requested
+   * start when the account's data retention window cut the range.
+   */
+  starting_at: string;
+}
+
 export interface ChannelListParams extends EntriesCursorParams {
   /**
    * A channel id to filter the results by.
@@ -303,6 +362,31 @@ export interface ChannelListParams extends EntriesCursorParams {
   include?: Array<'environment_settings'>;
 }
 
+export interface ChannelAnalyticsParams {
+  /**
+   * The slug of a branch to use. When `environment` is omitted, the branch is
+   * resolved from Development after the account default is injected. When
+   * `environment` is supplied, it must be `"development"`.
+   */
+  branch?: string;
+
+  /**
+   * The end of the range, as an RFC 3339 timestamp. Defaults to now.
+   */
+  ending_at?: string;
+
+  /**
+   * The environment slug. When omitted, the account's default environment is used.
+   */
+  environment?: string;
+
+  /**
+   * The start of the range, as an RFC 3339 timestamp. Defaults to the start of the
+   * UTC day 14 days before `ending_at`.
+   */
+  starting_at?: string;
+}
+
 export declare namespace Channels {
   export {
     type Channel as Channel,
@@ -312,7 +396,9 @@ export declare namespace Channels {
     type InAppFeedChannelSettings as InAppFeedChannelSettings,
     type PushChannelSettings as PushChannelSettings,
     type SMSChannelSettings as SMSChannelSettings,
+    type ChannelAnalyticsResponse as ChannelAnalyticsResponse,
     type ChannelsEntriesCursor as ChannelsEntriesCursor,
     type ChannelListParams as ChannelListParams,
+    type ChannelAnalyticsParams as ChannelAnalyticsParams,
   };
 }

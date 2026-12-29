@@ -133,6 +133,7 @@ Methods:
 
 Types:
 
+- <code><a href="./src/resources/workflows/workflows.ts">AnalyticsEngagement</a></code>
 - <code><a href="./src/resources/workflows/workflows.ts">Condition</a></code>
 - <code><a href="./src/resources/workflows/workflows.ts">ConditionGroup</a></code>
 - <code><a href="./src/resources/workflows/workflows.ts">ConditionGroupAllMatch</a></code>
@@ -154,6 +155,7 @@ Types:
 - <code><a href="./src/resources/workflows/workflows.ts">WorkflowRandomCohortStep</a></code>
 - <code><a href="./src/resources/workflows/workflows.ts">WorkflowRandomCohortStepBranch</a></code>
 - <code><a href="./src/resources/workflows/workflows.ts">WorkflowRequest</a></code>
+- <code><a href="./src/resources/workflows/workflows.ts">WorkflowRunCounts</a></code>
 - <code><a href="./src/resources/workflows/workflows.ts">WorkflowSMSStep</a></code>
 - <code><a href="./src/resources/workflows/workflows.ts">WorkflowStep</a></code>
 - <code><a href="./src/resources/workflows/workflows.ts">WorkflowThrottleStep</a></code>
@@ -167,6 +169,7 @@ Types:
 - <code><a href="./src/resources/workflows/workflows.ts">WorkflowRetrieveResponse</a></code>
 - <code><a href="./src/resources/workflows/workflows.ts">WorkflowDeleteResponse</a></code>
 - <code><a href="./src/resources/workflows/workflows.ts">WorkflowActivateResponse</a></code>
+- <code><a href="./src/resources/workflows/workflows.ts">WorkflowAnalyticsResponse</a></code>
 - <code><a href="./src/resources/workflows/workflows.ts">WorkflowDiscardResponse</a></code>
 - <code><a href="./src/resources/workflows/workflows.ts">WorkflowRunResponse</a></code>
 - <code><a href="./src/resources/workflows/workflows.ts">WorkflowUnarchiveResponse</a></code>
@@ -179,6 +182,7 @@ Methods:
 - <code title="get /v1/workflows">client.workflows.<a href="./src/resources/workflows/workflows.ts">list</a>({ ...params }) -> WorkflowsEntriesCursor</code>
 - <code title="delete /v1/workflows/{workflow_key}">client.workflows.<a href="./src/resources/workflows/workflows.ts">delete</a>(workflowKey, { ...params }) -> WorkflowDeleteResponse</code>
 - <code title="put /v1/workflows/{workflow_key}/activate">client.workflows.<a href="./src/resources/workflows/workflows.ts">activate</a>(workflowKey, { ...params }) -> WorkflowActivateResponse</code>
+- <code title="get /v1/workflows/{workflow_key}/analytics">client.workflows.<a href="./src/resources/workflows/workflows.ts">analytics</a>(workflowKey, { ...params }) -> WorkflowAnalyticsResponse</code>
 - <code title="put /v1/workflows/{workflow_key}/discard">client.workflows.<a href="./src/resources/workflows/workflows.ts">discard</a>(workflowKey, { ...params }) -> WorkflowDiscardResponse</code>
 - <code title="put /v1/workflows/{workflow_key}/run">client.workflows.<a href="./src/resources/workflows/workflows.ts">run</a>(workflowKey, { ...params }) -> WorkflowRunResponse</code>
 - <code title="put /v1/workflows/{workflow_key}/unarchive">client.workflows.<a href="./src/resources/workflows/workflows.ts">unarchive</a>(workflowKey, { ...params }) -> WorkflowUnarchiveResponse</code>
@@ -262,11 +266,13 @@ Types:
 - <code><a href="./src/resources/channels.ts">InAppFeedChannelSettings</a></code>
 - <code><a href="./src/resources/channels.ts">PushChannelSettings</a></code>
 - <code><a href="./src/resources/channels.ts">SMSChannelSettings</a></code>
+- <code><a href="./src/resources/channels.ts">ChannelAnalyticsResponse</a></code>
 
 Methods:
 
 - <code title="get /v1/channels/{channel_key}">client.channels.<a href="./src/resources/channels.ts">retrieve</a>(channelKey) -> Channel</code>
 - <code title="get /v1/channels">client.channels.<a href="./src/resources/channels.ts">list</a>({ ...params }) -> ChannelsEntriesCursor</code>
+- <code title="get /v1/channels/{channel_key}/analytics">client.channels.<a href="./src/resources/channels.ts">analytics</a>(channelKey, { ...params }) -> ChannelAnalyticsResponse</code>
 
 # Members
 
@@ -365,6 +371,7 @@ Types:
 - <code><a href="./src/resources/guides.ts">GuideRequest</a></code>
 - <code><a href="./src/resources/guides.ts">GuideStep</a></code>
 - <code><a href="./src/resources/guides.ts">GuideActivateResponse</a></code>
+- <code><a href="./src/resources/guides.ts">GuideAnalyticsResponse</a></code>
 - <code><a href="./src/resources/guides.ts">GuideArchiveResponse</a></code>
 - <code><a href="./src/resources/guides.ts">GuideDiscardResponse</a></code>
 - <code><a href="./src/resources/guides.ts">GuideUnarchiveResponse</a></code>
@@ -376,6 +383,7 @@ Methods:
 - <code title="get /v1/guides/{guide_key}">client.guides.<a href="./src/resources/guides.ts">retrieve</a>(guideKey, { ...params }) -> Guide</code>
 - <code title="get /v1/guides">client.guides.<a href="./src/resources/guides.ts">list</a>({ ...params }) -> GuidesEntriesCursor</code>
 - <code title="put /v1/guides/{guide_key}/activate">client.guides.<a href="./src/resources/guides.ts">activate</a>(guideKey, { ...params }) -> GuideActivateResponse</code>
+- <code title="get /v1/guides/{guide_key}/analytics">client.guides.<a href="./src/resources/guides.ts">analytics</a>(guideKey, { ...params }) -> GuideAnalyticsResponse</code>
 - <code title="delete /v1/guides/{guide_key}">client.guides.<a href="./src/resources/guides.ts">archive</a>(guideKey, { ...params }) -> GuideArchiveResponse</code>
 - <code title="put /v1/guides/{guide_key}/discard">client.guides.<a href="./src/resources/guides.ts">discard</a>(guideKey, { ...params }) -> GuideDiscardResponse</code>
 - <code title="put /v1/guides/{guide_key}/unarchive">client.guides.<a href="./src/resources/guides.ts">unarchive</a>(guideKey, { ...params }) -> GuideUnarchiveResponse</code>
@@ -400,10 +408,13 @@ Methods:
 
 Types:
 
+- <code><a href="./src/resources/broadcasts.ts">AnalyticsMessageCounts</a></code>
+- <code><a href="./src/resources/broadcasts.ts">AnalyticsMessageEngagement</a></code>
 - <code><a href="./src/resources/broadcasts.ts">Broadcast</a></code>
 - <code><a href="./src/resources/broadcasts.ts">BroadcastRequest</a></code>
 - <code><a href="./src/resources/broadcasts.ts">WorkflowWaitForEventStep</a></code>
 - <code><a href="./src/resources/broadcasts.ts">BroadcastDeleteResponse</a></code>
+- <code><a href="./src/resources/broadcasts.ts">BroadcastAnalyticsResponse</a></code>
 - <code><a href="./src/resources/broadcasts.ts">BroadcastCancelResponse</a></code>
 - <code><a href="./src/resources/broadcasts.ts">BroadcastRunResponse</a></code>
 - <code><a href="./src/resources/broadcasts.ts">BroadcastSendResponse</a></code>
@@ -416,6 +427,7 @@ Methods:
 - <code title="get /v1/broadcasts/{broadcast_key}">client.broadcasts.<a href="./src/resources/broadcasts.ts">retrieve</a>(broadcastKey, { ...params }) -> Broadcast</code>
 - <code title="get /v1/broadcasts">client.broadcasts.<a href="./src/resources/broadcasts.ts">list</a>({ ...params }) -> BroadcastsEntriesCursor</code>
 - <code title="delete /v1/broadcasts/{broadcast_key}">client.broadcasts.<a href="./src/resources/broadcasts.ts">delete</a>(broadcastKey, { ...params }) -> BroadcastDeleteResponse</code>
+- <code title="get /v1/broadcasts/{broadcast_key}/analytics">client.broadcasts.<a href="./src/resources/broadcasts.ts">analytics</a>(broadcastKey, { ...params }) -> BroadcastAnalyticsResponse</code>
 - <code title="put /v1/broadcasts/{broadcast_key}/cancel">client.broadcasts.<a href="./src/resources/broadcasts.ts">cancel</a>(broadcastKey, { ...params }) -> BroadcastCancelResponse</code>
 - <code title="put /v1/broadcasts/{broadcast_key}/run">client.broadcasts.<a href="./src/resources/broadcasts.ts">run</a>(broadcastKey, { ...params }) -> BroadcastRunResponse</code>
 - <code title="put /v1/broadcasts/{broadcast_key}/send">client.broadcasts.<a href="./src/resources/broadcasts.ts">send</a>(broadcastKey, { ...params }) -> BroadcastSendResponse</code>
@@ -750,3 +762,14 @@ Methods:
 
 - <code title="post /v1/signing_keys">client.signingKeys.<a href="./src/resources/signing-keys.ts">create</a>({ ...params }) -> SigningKey</code>
 - <code title="get /v1/signing_keys">client.signingKeys.<a href="./src/resources/signing-keys.ts">list</a>({ ...params }) -> SigningKeysEntriesCursor</code>
+
+# Analytics
+
+Types:
+
+- <code><a href="./src/resources/analytics.ts">MessageAnalyticsBreakdown</a></code>
+- <code><a href="./src/resources/analytics.ts">AnalyticsMessagesResponse</a></code>
+
+Methods:
+
+- <code title="get /v1/analytics/messages">client.analytics.<a href="./src/resources/analytics.ts">messages</a>({ ...params }) -> AnalyticsMessagesResponse</code>

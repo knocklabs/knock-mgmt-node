@@ -12,6 +12,12 @@ export {
   type APIKeysEntriesCursor,
 } from './api-keys';
 export {
+  Analytics,
+  type MessageAnalyticsBreakdown,
+  type AnalyticsMessagesResponse,
+  type AnalyticsMessagesParams,
+} from './analytics';
+export {
   Assets,
   type Asset,
   type AssetDeleteResponse,
@@ -62,10 +68,13 @@ export {
 } from './branches';
 export {
   Broadcasts,
+  type AnalyticsMessageCounts,
+  type AnalyticsMessageEngagement,
   type Broadcast,
   type BroadcastRequest,
   type WorkflowWaitForEventStep,
   type BroadcastDeleteResponse,
+  type BroadcastAnalyticsResponse,
   type BroadcastCancelResponse,
   type BroadcastRunResponse,
   type BroadcastSendResponse,
@@ -75,6 +84,7 @@ export {
   type BroadcastRetrieveParams,
   type BroadcastListParams,
   type BroadcastDeleteParams,
+  type BroadcastAnalyticsParams,
   type BroadcastCancelParams,
   type BroadcastRunParams,
   type BroadcastSendParams,
@@ -106,7 +116,9 @@ export {
   type InAppFeedChannelSettings,
   type PushChannelSettings,
   type SMSChannelSettings,
+  type ChannelAnalyticsResponse,
   type ChannelListParams,
+  type ChannelAnalyticsParams,
   type ChannelsEntriesCursor,
 } from './channels';
 export {
@@ -232,6 +244,7 @@ export {
   type GuideRequest,
   type GuideStep,
   type GuideActivateResponse,
+  type GuideAnalyticsResponse,
   type GuideArchiveResponse,
   type GuideDiscardResponse,
   type GuideUnarchiveResponse,
@@ -240,6 +253,7 @@ export {
   type GuideRetrieveParams,
   type GuideListParams,
   type GuideActivateParams,
+  type GuideAnalyticsParams,
   type GuideArchiveParams,
   type GuideDiscardParams,
   type GuideUnarchiveParams,
@@ -446,6 +460,7 @@ export {
 } from './webhooks';
 export {
   Workflows,
+  type AnalyticsEngagement,
   type Condition,
   type ConditionGroup,
   type ConditionGroupAllMatch,
@@ -467,6 +482,7 @@ export {
   type WorkflowRandomCohortStep,
   type WorkflowRandomCohortStepBranch,
   type WorkflowRequest,
+  type WorkflowRunCounts,
   type WorkflowSMSStep,
   type WorkflowStep,
   type WorkflowThrottleStep,
@@ -480,6 +496,7 @@ export {
   type WorkflowRetrieveResponse,
   type WorkflowDeleteResponse,
   type WorkflowActivateResponse,
+  type WorkflowAnalyticsResponse,
   type WorkflowDiscardResponse,
   type WorkflowRunResponse,
   type WorkflowUnarchiveResponse,
@@ -489,6 +506,7 @@ export {
   type WorkflowListParams,
   type WorkflowDeleteParams,
   type WorkflowActivateParams,
+  type WorkflowAnalyticsParams,
   type WorkflowDiscardParams,
   type WorkflowRunParams,
   type WorkflowUnarchiveParams,

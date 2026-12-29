@@ -108,6 +108,35 @@ describe('resource guides', () => {
   });
 
   // Mock server tests are disabled
+  test.skip('analytics', async () => {
+    const responsePromise = client.guides.analytics('guide_key');
+    const rawResponse = await responsePromise.asResponse();
+    expect(rawResponse).toBeInstanceOf(Response);
+    const response = await responsePromise;
+    expect(response).not.toBeInstanceOf(Response);
+    const dataAndResponse = await responsePromise.withResponse();
+    expect(dataAndResponse.data).toBe(response);
+    expect(dataAndResponse.response).toBe(rawResponse);
+  });
+
+  // Mock server tests are disabled
+  test.skip('analytics: request options and params are passed correctly', async () => {
+    // ensure the request options are being passed correctly by passing an invalid HTTP method in order to cause an error
+    await expect(
+      client.guides.analytics(
+        'guide_key',
+        {
+          branch: 'feature-branch',
+          ending_at: '2019-12-27T18:11:19.117Z',
+          environment: 'development',
+          starting_at: '2019-12-27T18:11:19.117Z',
+        },
+        { path: '/_stainless_unknown_path' },
+      ),
+    ).rejects.toThrow(KnockMgmt.NotFoundError);
+  });
+
+  // Mock server tests are disabled
   test.skip('archive', async () => {
     const responsePromise = client.guides.archive('guide_key');
     const rawResponse = await responsePromise.asResponse();

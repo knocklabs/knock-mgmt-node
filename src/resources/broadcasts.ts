@@ -78,6 +78,28 @@ export class Broadcasts extends APIResource {
   }
 
   /**
+   * Returns recipient, run, message and engagement counts for one sent broadcast in
+   * an environment, over all of the broadcast's messages since it was sent.
+   *
+   * Message and engagement counts are the number of the broadcast's messages that
+   * reached each status. A message read twice counts once.
+   *
+   * @example
+   * ```ts
+   * const response = await client.broadcasts.analytics(
+   *   'broadcast_key',
+   * );
+   * ```
+   */
+  analytics(
+    broadcastKey: string,
+    query: BroadcastAnalyticsParams | null | undefined = {},
+    options?: RequestOptions,
+  ): APIPromise<BroadcastAnalyticsResponse> {
+    return this._client.get(path`/v1/broadcasts/${broadcastKey}/analytics`, { query, ...options });
+  }
+
+  /**
    * Cancels sending a scheduled broadcast. The broadcast will return to draft
    * status.
    *
@@ -255,6 +277,85 @@ export class Broadcasts extends APIResource {
 }
 
 export type BroadcastsEntriesCursor = EntriesCursor<Broadcast>;
+
+/**
+ * The number of message status events of each kind.
+ */
+export interface AnalyticsMessageCounts {
+  /**
+   * Messages that bounced.
+   */
+  bounced: number;
+
+  /**
+   * Messages created.
+   */
+  created: number;
+
+  /**
+   * Messages the provider reported as delivered.
+   */
+  delivered: number;
+
+  /**
+   * Messages that weren't sent because the channel is in sandbox mode.
+   */
+  not_sent: number;
+
+  /**
+   * Messages sent to the provider.
+   */
+  sent: number;
+
+  /**
+   * Messages the provider reported as undelivered.
+   */
+  undelivered: number;
+}
+
+/**
+ * Engagement with messages.
+ */
+export interface AnalyticsMessageEngagement {
+  /**
+   * The number of messages that reached each engagement status at least once. A
+   * message read twice counts once.
+   */
+  messages: AnalyticsMessageEngagement.Messages;
+}
+
+export namespace AnalyticsMessageEngagement {
+  /**
+   * The number of messages that reached each engagement status at least once. A
+   * message read twice counts once.
+   */
+  export interface Messages {
+    /**
+     * Messages archived.
+     */
+    archived: number;
+
+    /**
+     * Messages interacted with.
+     */
+    interacted: number;
+
+    /**
+     * Messages with a tracked link that was clicked.
+     */
+    link_clicked: number;
+
+    /**
+     * Messages read.
+     */
+    read: number;
+
+    /**
+     * Messages seen.
+     */
+    seen: number;
+  }
+}
 
 /**
  * A broadcast object.
@@ -828,6 +929,50 @@ export interface BroadcastDeleteResponse {
 }
 
 /**
+ * Recipient, run, message and engagement counts for one sent broadcast, over all
+ * of its messages since it was sent.
+ */
+export interface BroadcastAnalyticsResponse {
+  /**
+   * Engagement with messages.
+   */
+  engagement: AnalyticsMessageEngagement;
+
+  /**
+   * The number of message status events of each kind.
+   */
+  messages: AnalyticsMessageCounts;
+
+  /**
+   * The number of workflow runs the broadcast triggered, one per recipient.
+   */
+  runs: BroadcastAnalyticsResponse.Runs;
+
+  /**
+   * When the broadcast was sent.
+   */
+  sent_at: string;
+
+  /**
+   * The number of distinct recipients the broadcast's messages went to. A recipient
+   * who got messages in two tenants counts twice.
+   */
+  unique_recipients: number;
+}
+
+export namespace BroadcastAnalyticsResponse {
+  /**
+   * The number of workflow runs the broadcast triggered, one per recipient.
+   */
+  export interface Runs {
+    /**
+     * Runs triggered, whatever their outcome.
+     */
+    triggered: number;
+  }
+}
+
+/**
  * Wraps the Broadcast response under the `broadcast` key.
  */
 export interface BroadcastCancelResponse {
@@ -943,6 +1088,20 @@ export interface BroadcastListParams extends EntriesCursorParams {
 }
 
 export interface BroadcastDeleteParams {
+  /**
+   * The slug of a branch to use. When `environment` is omitted, the branch is
+   * resolved from Development after the account default is injected. When
+   * `environment` is supplied, it must be `"development"`.
+   */
+  branch?: string;
+
+  /**
+   * The environment slug. When omitted, the account's default environment is used.
+   */
+  environment?: string;
+}
+
+export interface BroadcastAnalyticsParams {
   /**
    * The slug of a branch to use. When `environment` is omitted, the branch is
    * resolved from Development after the account default is injected. When
@@ -1127,10 +1286,13 @@ export interface BroadcastValidateParams {
 
 export declare namespace Broadcasts {
   export {
+    type AnalyticsMessageCounts as AnalyticsMessageCounts,
+    type AnalyticsMessageEngagement as AnalyticsMessageEngagement,
     type Broadcast as Broadcast,
     type BroadcastRequest as BroadcastRequest,
     type WorkflowWaitForEventStep as WorkflowWaitForEventStep,
     type BroadcastDeleteResponse as BroadcastDeleteResponse,
+    type BroadcastAnalyticsResponse as BroadcastAnalyticsResponse,
     type BroadcastCancelResponse as BroadcastCancelResponse,
     type BroadcastRunResponse as BroadcastRunResponse,
     type BroadcastSendResponse as BroadcastSendResponse,
@@ -1141,6 +1303,7 @@ export declare namespace Broadcasts {
     type BroadcastRetrieveParams as BroadcastRetrieveParams,
     type BroadcastListParams as BroadcastListParams,
     type BroadcastDeleteParams as BroadcastDeleteParams,
+    type BroadcastAnalyticsParams as BroadcastAnalyticsParams,
     type BroadcastCancelParams as BroadcastCancelParams,
     type BroadcastRunParams as BroadcastRunParams,
     type BroadcastSendParams as BroadcastSendParams,

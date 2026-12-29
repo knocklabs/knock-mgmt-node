@@ -3,6 +3,7 @@
 export { Steps, type StepPreviewTemplateResponse, type StepPreviewTemplateParams } from './steps';
 export {
   Workflows,
+  type AnalyticsEngagement,
   type Condition,
   type ConditionGroup,
   type ConditionGroupAllMatch,
@@ -24,6 +25,7 @@ export {
   type WorkflowRandomCohortStep,
   type WorkflowRandomCohortStepBranch,
   type WorkflowRequest,
+  type WorkflowRunCounts,
   type WorkflowSMSStep,
   type WorkflowStep,
   type WorkflowThrottleStep,
@@ -37,6 +39,7 @@ export {
   type WorkflowRetrieveResponse,
   type WorkflowDeleteResponse,
   type WorkflowActivateResponse,
+  type WorkflowAnalyticsResponse,
   type WorkflowDiscardResponse,
   type WorkflowRunResponse,
   type WorkflowUnarchiveResponse,
@@ -46,6 +49,7 @@ export {
   type WorkflowListParams,
   type WorkflowDeleteParams,
   type WorkflowActivateParams,
+  type WorkflowAnalyticsParams,
   type WorkflowDiscardParams,
   type WorkflowRunParams,
   type WorkflowUnarchiveParams,

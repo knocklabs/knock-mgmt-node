@@ -7,9 +7,6 @@ import { EntriesCursor, type EntriesCursorParams, PagePromise } from '../core/pa
 import { RequestOptions } from '../internal/request-options';
 import { path } from '../internal/utils/path';
 
-/**
- * Guides let you define in-app guides that can be displayed to users based on priority and other conditions.
- */
 export class Guides extends APIResource {
   /**
    * Get a guide by its key.
@@ -70,6 +67,36 @@ export class Guides extends APIResource {
       body,
       ...options,
     });
+  }
+
+  /**
+   * Returns the audience size and engagement counts for one guide in an environment
+   * over a time range.
+   *
+   * The range defaults to the 14 days before `ending_at`, which defaults to now, and
+   * can span at most 90 days. Events are counted in whole UTC hours, so the range is
+   * widened to the start of the hour that `starting_at` falls in and the end of the
+   * hour that `ending_at` falls in, or now if that's sooner. Ranges are cut to the
+   * account's data retention window, and the response returns the range that was
+   * counted.
+   *
+   * Engagement counts are the approximate number of the guide's messages that
+   * reached each status at least once, so a message seen twice counts once. The
+   * audience size is counted at the time of the request, whatever the range. A guide
+   * that hasn't been published in the environment has no audience or messages yet,
+   * so its counts are zero.
+   *
+   * @example
+   * ```ts
+   * const response = await client.guides.analytics('guide_key');
+   * ```
+   */
+  analytics(
+    guideKey: string,
+    query: GuideAnalyticsParams | null | undefined = {},
+    options?: RequestOptions,
+  ): APIPromise<GuideAnalyticsResponse> {
+    return this._client.get(path`/v1/guides/${guideKey}/analytics`, { query, ...options });
   }
 
   /**
@@ -522,6 +549,72 @@ export interface GuideActivateResponse {
 }
 
 /**
+ * The audience size and engagement counts for one guide in an environment over a
+ * time range.
+ */
+export interface GuideAnalyticsResponse {
+  /**
+   * The number of users the guide targets at the time of the request, whatever the
+   * range: the members of its target audience, or every user in the environment when
+   * it has none.
+   */
+  audience_count: number;
+
+  /**
+   * The end of the range that was counted: the end of the hour that the requested
+   * end falls in, or now if that's sooner.
+   */
+  ending_at: string;
+
+  /**
+   * Engagement with the guide's messages.
+   */
+  engagement: GuideAnalyticsResponse.Engagement;
+
+  /**
+   * The start of the range that was counted, on the hour. Later than the requested
+   * start when the account's data retention window cut the range.
+   */
+  starting_at: string;
+}
+
+export namespace GuideAnalyticsResponse {
+  /**
+   * Engagement with the guide's messages.
+   */
+  export interface Engagement {
+    /**
+     * The approximate number of the guide's messages that reached each engagement
+     * status at least once. A message seen twice counts once.
+     */
+    messages: Engagement.Messages;
+  }
+
+  export namespace Engagement {
+    /**
+     * The approximate number of the guide's messages that reached each engagement
+     * status at least once. A message seen twice counts once.
+     */
+    export interface Messages {
+      /**
+       * Messages archived.
+       */
+      archived: number;
+
+      /**
+       * Messages interacted with.
+       */
+      interacted: number;
+
+      /**
+       * Messages seen.
+       */
+      seen: number;
+    }
+  }
+}
+
+/**
  * The response from archiving a guide.
  */
 export interface GuideArchiveResponse {
@@ -690,6 +783,31 @@ export declare namespace GuideActivateParams {
   }
 }
 
+export interface GuideAnalyticsParams {
+  /**
+   * The slug of a branch to use. When `environment` is omitted, the branch is
+   * resolved from Development after the account default is injected. When
+   * `environment` is supplied, it must be `"development"`.
+   */
+  branch?: string;
+
+  /**
+   * The end of the range, as an RFC 3339 timestamp. Defaults to now.
+   */
+  ending_at?: string;
+
+  /**
+   * The environment slug. When omitted, the account's default environment is used.
+   */
+  environment?: string;
+
+  /**
+   * The start of the range, as an RFC 3339 timestamp. Defaults to the start of the
+   * UTC day 14 days before `ending_at`.
+   */
+  starting_at?: string;
+}
+
 export interface GuideArchiveParams {
   /**
    * The environment slug. When omitted, the account's default environment is used.
@@ -795,6 +913,7 @@ export declare namespace Guides {
     type GuideRequest as GuideRequest,
     type GuideStep as GuideStep,
     type GuideActivateResponse as GuideActivateResponse,
+    type GuideAnalyticsResponse as GuideAnalyticsResponse,
     type GuideArchiveResponse as GuideArchiveResponse,
     type GuideDiscardResponse as GuideDiscardResponse,
     type GuideUnarchiveResponse as GuideUnarchiveResponse,
@@ -804,6 +923,7 @@ export declare namespace Guides {
     type GuideRetrieveParams as GuideRetrieveParams,
     type GuideListParams as GuideListParams,
     type GuideActivateParams as GuideActivateParams,
+    type GuideAnalyticsParams as GuideAnalyticsParams,
     type GuideArchiveParams as GuideArchiveParams,
     type GuideDiscardParams as GuideDiscardParams,
     type GuideUnarchiveParams as GuideUnarchiveParams,

@@ -15,9 +15,6 @@ import { EntriesCursor, type EntriesCursorParams, PagePromise } from '../../core
 import { RequestOptions } from '../../internal/request-options';
 import { path } from '../../internal/utils/path';
 
-/**
- * Workflows let you express your cross-channel notification logic.
- */
 export class Workflows extends APIResource {
   steps: StepsAPI.Steps = new StepsAPI.Steps(this._client);
 
@@ -117,6 +114,36 @@ export class Workflows extends APIResource {
       body,
       ...options,
     });
+  }
+
+  /**
+   * Returns run, message, engagement, link and goal analytics for one workflow in an
+   * environment over a time range: totals, a series by day or hour, totals for each
+   * step, the most clicked links, and completions of the attached goal attributed to
+   * the workflow.
+   *
+   * With the `day` interval, the range defaults to the 14 days before `ending_at`
+   * and can span at most 90 days. With the `hour` interval, it defaults to the 24
+   * hours before `ending_at` and can span at most 7 days. `ending_at` defaults to
+   * now. Events are counted in whole intervals, which are days in `timezone` or UTC
+   * hours, so the range is widened to the start of the interval that `starting_at`
+   * falls in and the end of the interval that `ending_at` falls in, or now if that's
+   * sooner. Ranges are cut to the account's data retention window, and the response
+   * returns the range that was counted.
+   *
+   * @example
+   * ```ts
+   * const response = await client.workflows.analytics(
+   *   'workflow_key',
+   * );
+   * ```
+   */
+  analytics(
+    workflowKey: string,
+    query: WorkflowAnalyticsParams | null | undefined = {},
+    options?: RequestOptions,
+  ): APIPromise<WorkflowAnalyticsResponse> {
+    return this._client.get(path`/v1/workflows/${workflowKey}/analytics`, { query, ...options });
   }
 
   /**
@@ -291,6 +318,85 @@ export class Workflows extends APIResource {
 }
 
 export type WorkflowsEntriesCursor = EntriesCursor<Workflow>;
+
+/**
+ * Message engagement, as event counts and as approximate unique recipients.
+ */
+export interface AnalyticsEngagement {
+  /**
+   * The number of engagement events of each kind.
+   */
+  events: AnalyticsEngagement.Events;
+
+  /**
+   * The approximate number of distinct recipients with an engagement event of each
+   * kind.
+   */
+  unique_recipients: AnalyticsEngagement.UniqueRecipients;
+}
+
+export namespace AnalyticsEngagement {
+  /**
+   * The number of engagement events of each kind.
+   */
+  export interface Events {
+    /**
+     * Messages archived.
+     */
+    archived: number;
+
+    /**
+     * Messages marked as interacted with.
+     */
+    interacted: number;
+
+    /**
+     * Clicks on tracked links in messages.
+     */
+    link_clicked: number;
+
+    /**
+     * Messages marked as read.
+     */
+    read: number;
+
+    /**
+     * Messages marked as seen.
+     */
+    seen: number;
+  }
+
+  /**
+   * The approximate number of distinct recipients with an engagement event of each
+   * kind.
+   */
+  export interface UniqueRecipients {
+    /**
+     * Messages archived.
+     */
+    archived: number;
+
+    /**
+     * Messages marked as interacted with.
+     */
+    interacted: number;
+
+    /**
+     * Clicks on tracked links in messages.
+     */
+    link_clicked: number;
+
+    /**
+     * Messages marked as read.
+     */
+    read: number;
+
+    /**
+     * Messages marked as seen.
+     */
+    seen: number;
+  }
+}
 
 /**
  * A condition to be evaluated.
@@ -1553,6 +1659,37 @@ export namespace WorkflowRequest {
 }
 
 /**
+ * The number of workflow runs triggered, and of runs that ended with each outcome.
+ * A run that is still in progress has no outcome yet.
+ */
+export interface WorkflowRunCounts {
+  /**
+   * Runs that were cancelled, or triggered while the workflow was inactive.
+   */
+  cancelled: number;
+
+  /**
+   * Runs that completed.
+   */
+  completed: number;
+
+  /**
+   * Runs that ended with an error.
+   */
+  errored: number;
+
+  /**
+   * Runs that exited early on the workflow's exit conditions.
+   */
+  exited: number;
+
+  /**
+   * Runs triggered.
+   */
+  triggered: number;
+}
+
+/**
  * A SMS step within a workflow. Read more in the
  * [docs](https://docs.knock.app/designing-workflows/channel-step).
  */
@@ -2430,6 +2567,299 @@ export interface WorkflowActivateResponse {
 }
 
 /**
+ * Run, message, engagement, link and goal analytics for one workflow in one
+ * environment over a time range.
+ */
+export interface WorkflowAnalyticsResponse {
+  /**
+   * The end of the range that was counted.
+   */
+  ending_at: string;
+
+  /**
+   * Completions of the goal attached to the workflow that were attributed to it.
+   * Null when no goal is attached.
+   */
+  goal: WorkflowAnalyticsResponse.Goal | null;
+
+  /**
+   * The width of each interval in the series.
+   */
+  interval: 'day' | 'hour';
+
+  /**
+   * Counts per interval, oldest first. The range is widened to whole intervals, so
+   * the first and last intervals can start before `starting_at` or end after
+   * `ending_at`.
+   */
+  series: Array<WorkflowAnalyticsResponse.Series>;
+
+  /**
+   * The start of the range that was counted. Later than the requested start when the
+   * account's data retention window cut the range.
+   */
+  starting_at: string;
+
+  /**
+   * Totals for each step of the workflow's current version, in workflow order,
+   * followed by steps that have since been removed but ran in the range.
+   */
+  steps: Array<WorkflowAnalyticsResponse.Step>;
+
+  /**
+   * The IANA timezone used to bucket the series into days and to format interval
+   * timestamps.
+   */
+  timezone: string;
+
+  /**
+   * Up to 100 tracked links with the most distinct clickers in the range, most
+   * clicked first.
+   */
+  top_links: Array<WorkflowAnalyticsResponse.TopLink>;
+
+  /**
+   * Totals over the whole range.
+   */
+  totals: WorkflowAnalyticsResponse.Totals;
+}
+
+export namespace WorkflowAnalyticsResponse {
+  /**
+   * Completions of the goal attached to the workflow that were attributed to it.
+   * Null when no goal is attached.
+   */
+  export interface Goal {
+    /**
+     * The number of goal completions attributed to the workflow.
+     */
+    attributed_completions: number;
+
+    /**
+     * How many days after a message a goal completion can be attributed to the
+     * workflow.
+     */
+    attribution_window_days: number;
+
+    /**
+     * The key of the goal.
+     */
+    goal_key: string;
+
+    /**
+     * Attributed completions per interval, oldest first.
+     */
+    series: Array<Goal.Series>;
+  }
+
+  export namespace Goal {
+    /**
+     * Attributed goal completions in one interval.
+     */
+    export interface Series {
+      /**
+       * The number of attributed goal completions in the interval.
+       */
+      attributed_completions: number;
+
+      /**
+       * The end of the interval.
+       */
+      ending_at: string;
+
+      /**
+       * The start of the interval.
+       */
+      starting_at: string;
+    }
+  }
+
+  /**
+   * Counts for one interval.
+   */
+  export interface Series {
+    /**
+     * The end of the interval.
+     */
+    ending_at: string;
+
+    /**
+     * Message engagement, as event counts and as approximate unique recipients.
+     */
+    engagement: WorkflowsAPI.AnalyticsEngagement;
+
+    /**
+     * The number of messages sent and delivered in the interval.
+     */
+    messages: Series.Messages;
+
+    /**
+     * The number of workflow runs triggered, and of runs that ended with each outcome.
+     * A run that is still in progress has no outcome yet.
+     */
+    runs: WorkflowsAPI.WorkflowRunCounts;
+
+    /**
+     * The start of the interval.
+     */
+    starting_at: string;
+  }
+
+  export namespace Series {
+    /**
+     * The number of messages sent and delivered in the interval.
+     */
+    export interface Messages {
+      /**
+       * Messages delivered.
+       */
+      delivered: number;
+
+      /**
+       * Messages sent.
+       */
+      sent: number;
+    }
+  }
+
+  /**
+   * Totals for one workflow step over the range.
+   */
+  export interface Step {
+    /**
+     * Message engagement, as event counts and as approximate unique recipients.
+     */
+    engagement: WorkflowsAPI.AnalyticsEngagement;
+
+    /**
+     * The number of message status events of each kind.
+     */
+    messages: BroadcastsAPI.AnalyticsMessageCounts;
+
+    /**
+     * Whether the step is no longer in the workflow's current version.
+     */
+    removed: boolean;
+
+    /**
+     * The number of workflow runs that reached a step, by how the step ended.
+     */
+    runs: Step.Runs;
+
+    /**
+     * The ref of the step. Null for a removed step whose ref can no longer be found.
+     */
+    step_ref: string | null;
+  }
+
+  export namespace Step {
+    /**
+     * The number of workflow runs that reached a step, by how the step ended.
+     */
+    export interface Runs {
+      /**
+       * Runs that errored on the step.
+       */
+      errored: number;
+
+      /**
+       * Runs a wait step halted, on a match or on a timeout.
+       */
+      halted: number;
+
+      /**
+       * Runs that reached the step.
+       */
+      reached: number;
+
+      /**
+       * Runs that skipped the step for a reason other than an error. Runs whose step
+       * conditions weren't met aren't counted.
+       */
+      skipped: number;
+    }
+  }
+
+  /**
+   * Clicks on one tracked link in the messages of one workflow step.
+   */
+  export interface TopLink {
+    /**
+     * The number of clicks on the link.
+     */
+    click_events: number;
+
+    /**
+     * Clicks per interval, oldest first.
+     */
+    series: Array<TopLink.Series>;
+
+    /**
+     * The ref of the workflow step whose messages contained the link.
+     */
+    step_ref: string;
+
+    /**
+     * The approximate number of distinct recipients who clicked the link.
+     */
+    unique_clickers: number;
+
+    /**
+     * The normalized URL of the link.
+     */
+    url: string;
+  }
+
+  export namespace TopLink {
+    /**
+     * Clicks on the link in one interval.
+     */
+    export interface Series {
+      /**
+       * The number of clicks in the interval.
+       */
+      click_events: number;
+
+      /**
+       * The end of the interval.
+       */
+      ending_at: string;
+
+      /**
+       * The start of the interval.
+       */
+      starting_at: string;
+
+      /**
+       * The approximate number of distinct recipients who clicked.
+       */
+      unique_clickers: number;
+    }
+  }
+
+  /**
+   * Totals over the whole range.
+   */
+  export interface Totals {
+    /**
+     * Message engagement, as event counts and as approximate unique recipients.
+     */
+    engagement: WorkflowsAPI.AnalyticsEngagement;
+
+    /**
+     * The number of message status events of each kind.
+     */
+    messages: BroadcastsAPI.AnalyticsMessageCounts;
+
+    /**
+     * The number of workflow runs triggered, and of runs that ended with each outcome.
+     * A run that is still in progress has no outcome yet.
+     */
+    runs: WorkflowsAPI.WorkflowRunCounts;
+  }
+}
+
+/**
  * Wraps the Workflow response under the `workflow` key.
  */
 export interface WorkflowDiscardResponse {
@@ -2559,6 +2989,43 @@ export interface WorkflowActivateParams {
    * environment is used.
    */
   environment?: string;
+}
+
+export interface WorkflowAnalyticsParams {
+  /**
+   * The slug of a branch to use. When `environment` is omitted, the branch is
+   * resolved from Development after the account default is injected. When
+   * `environment` is supplied, it must be `"development"`.
+   */
+  branch?: string;
+
+  /**
+   * The end of the range, as an RFC 3339 timestamp. Defaults to now.
+   */
+  ending_at?: string;
+
+  /**
+   * The environment slug. When omitted, the account's default environment is used.
+   */
+  environment?: string;
+
+  /**
+   * The width of each interval in the series. Defaults to `day`.
+   */
+  interval?: 'day' | 'hour';
+
+  /**
+   * The start of the range, as an RFC 3339 timestamp. Defaults to 14 days before
+   * `ending_at` for the `day` interval and 24 hours before it for the `hour`
+   * interval.
+   */
+  starting_at?: string;
+
+  /**
+   * The IANA timezone used to bucket counts into days, and to format interval
+   * timestamps. Defaults to UTC.
+   */
+  timezone?: string;
 }
 
 export interface WorkflowDiscardParams {
@@ -2749,6 +3216,7 @@ Workflows.Steps = Steps;
 
 export declare namespace Workflows {
   export {
+    type AnalyticsEngagement as AnalyticsEngagement,
     type Condition as Condition,
     type ConditionGroup as ConditionGroup,
     type ConditionGroupAllMatch as ConditionGroupAllMatch,
@@ -2770,6 +3238,7 @@ export declare namespace Workflows {
     type WorkflowRandomCohortStep as WorkflowRandomCohortStep,
     type WorkflowRandomCohortStepBranch as WorkflowRandomCohortStepBranch,
     type WorkflowRequest as WorkflowRequest,
+    type WorkflowRunCounts as WorkflowRunCounts,
     type WorkflowSMSStep as WorkflowSMSStep,
     type WorkflowStep as WorkflowStep,
     type WorkflowThrottleStep as WorkflowThrottleStep,
@@ -2783,6 +3252,7 @@ export declare namespace Workflows {
     type WorkflowRetrieveResponse as WorkflowRetrieveResponse,
     type WorkflowDeleteResponse as WorkflowDeleteResponse,
     type WorkflowActivateResponse as WorkflowActivateResponse,
+    type WorkflowAnalyticsResponse as WorkflowAnalyticsResponse,
     type WorkflowDiscardResponse as WorkflowDiscardResponse,
     type WorkflowRunResponse as WorkflowRunResponse,
     type WorkflowUnarchiveResponse as WorkflowUnarchiveResponse,
@@ -2793,6 +3263,7 @@ export declare namespace Workflows {
     type WorkflowListParams as WorkflowListParams,
     type WorkflowDeleteParams as WorkflowDeleteParams,
     type WorkflowActivateParams as WorkflowActivateParams,
+    type WorkflowAnalyticsParams as WorkflowAnalyticsParams,
     type WorkflowDiscardParams as WorkflowDiscardParams,
     type WorkflowRunParams as WorkflowRunParams,
     type WorkflowUnarchiveParams as WorkflowUnarchiveParams,

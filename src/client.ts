@@ -20,6 +20,12 @@ import * as Uploads from './core/uploads';
 import * as API from './resources/index';
 import { APIPromise } from './core/api-promise';
 import {
+  Analytics,
+  AnalyticsMessagesParams,
+  AnalyticsMessagesResponse,
+  MessageAnalyticsBreakdown,
+} from './resources/analytics';
+import {
   APIKey,
   APIKeyCreateParams,
   APIKeyDeleteParams,
@@ -79,7 +85,11 @@ import {
   BranchesEntriesCursor,
 } from './resources/branches';
 import {
+  AnalyticsMessageCounts,
+  AnalyticsMessageEngagement,
   Broadcast,
+  BroadcastAnalyticsParams,
+  BroadcastAnalyticsResponse,
   BroadcastCancelParams,
   BroadcastCancelResponse,
   BroadcastDeleteParams,
@@ -117,6 +127,8 @@ import {
 } from './resources/channel-providers';
 import {
   Channel,
+  ChannelAnalyticsParams,
+  ChannelAnalyticsResponse,
   ChannelEnvironmentSettings,
   ChannelListParams,
   Channels,
@@ -221,6 +233,8 @@ import {
   GuideActivateResponse,
   GuideActivationURLPattern,
   GuideActivationURLRule,
+  GuideAnalyticsParams,
+  GuideAnalyticsResponse,
   GuideArchiveParams,
   GuideArchiveResponse,
   GuideDiscardParams,
@@ -457,6 +471,7 @@ import {
   WorkflowWaitForEventIntegrationSourceEvent,
 } from './resources/goals/goals';
 import {
+  AnalyticsEngagement,
   Condition,
   ConditionGroup,
   ConditionGroupAllMatch,
@@ -468,6 +483,8 @@ import {
   WorkflowAIAgentStep,
   WorkflowActivateParams,
   WorkflowActivateResponse,
+  WorkflowAnalyticsParams,
+  WorkflowAnalyticsResponse,
   WorkflowBatchStep,
   WorkflowBranchStep,
   WorkflowChatStep,
@@ -487,6 +504,7 @@ import {
   WorkflowRequest,
   WorkflowRetrieveParams,
   WorkflowRetrieveResponse,
+  WorkflowRunCounts,
   WorkflowRunParams,
   WorkflowRunResponse,
   WorkflowSMSStep,
@@ -1266,9 +1284,6 @@ export class KnockMgmt {
    * Translations are per-locale string files that can be used in your templates.
    */
   translations: API.Translations = new API.Translations(this);
-  /**
-   * Workflows let you express your cross-channel notification logic.
-   */
   workflows: API.Workflows = new API.Workflows(this);
   /**
    * A message type allows you to specify an in-app schema that defines the fields available for your in-app notifications.
@@ -1294,9 +1309,6 @@ export class KnockMgmt {
    */
   environments: API.Environments = new API.Environments(this);
   variables: API.Variables = new API.Variables(this);
-  /**
-   * Guides let you define in-app guides that can be displayed to users based on priority and other conditions.
-   */
   guides: API.Guides = new API.Guides(this);
   /**
    * Branches in Knock are a way to isolate changes to your Knock resources.
@@ -1364,6 +1376,10 @@ export class KnockMgmt {
    * Signing keys are used to sign user tokens for an environment when enhanced security mode is enabled.
    */
   signingKeys: API.SigningKeys = new API.SigningKeys(this);
+  /**
+   * Analytics report message counts and engagement for the resources in an environment.
+   */
+  analytics: API.Analytics = new API.Analytics(this);
 }
 
 KnockMgmt.Templates = Templates;
@@ -1403,6 +1419,7 @@ KnockMgmt.ChannelProviders = ChannelProviders;
 KnockMgmt.GuideGroups = GuideGroups;
 KnockMgmt.Domains = Domains;
 KnockMgmt.SigningKeys = SigningKeys;
+KnockMgmt.Analytics = Analytics;
 
 export declare namespace KnockMgmt {
   export type RequestOptions = Opts.RequestOptions;
@@ -1508,6 +1525,7 @@ export declare namespace KnockMgmt {
 
   export {
     Workflows as Workflows,
+    type AnalyticsEngagement as AnalyticsEngagement,
     type Condition as Condition,
     type ConditionGroup as ConditionGroup,
     type ConditionGroupAllMatch as ConditionGroupAllMatch,
@@ -1529,6 +1547,7 @@ export declare namespace KnockMgmt {
     type WorkflowRandomCohortStep as WorkflowRandomCohortStep,
     type WorkflowRandomCohortStepBranch as WorkflowRandomCohortStepBranch,
     type WorkflowRequest as WorkflowRequest,
+    type WorkflowRunCounts as WorkflowRunCounts,
     type WorkflowSMSStep as WorkflowSMSStep,
     type WorkflowStep as WorkflowStep,
     type WorkflowThrottleStep as WorkflowThrottleStep,
@@ -1542,6 +1561,7 @@ export declare namespace KnockMgmt {
     type WorkflowRetrieveResponse as WorkflowRetrieveResponse,
     type WorkflowDeleteResponse as WorkflowDeleteResponse,
     type WorkflowActivateResponse as WorkflowActivateResponse,
+    type WorkflowAnalyticsResponse as WorkflowAnalyticsResponse,
     type WorkflowDiscardResponse as WorkflowDiscardResponse,
     type WorkflowRunResponse as WorkflowRunResponse,
     type WorkflowUnarchiveResponse as WorkflowUnarchiveResponse,
@@ -1552,6 +1572,7 @@ export declare namespace KnockMgmt {
     type WorkflowListParams as WorkflowListParams,
     type WorkflowDeleteParams as WorkflowDeleteParams,
     type WorkflowActivateParams as WorkflowActivateParams,
+    type WorkflowAnalyticsParams as WorkflowAnalyticsParams,
     type WorkflowDiscardParams as WorkflowDiscardParams,
     type WorkflowRunParams as WorkflowRunParams,
     type WorkflowUnarchiveParams as WorkflowUnarchiveParams,
@@ -1605,8 +1626,10 @@ export declare namespace KnockMgmt {
     type InAppFeedChannelSettings as InAppFeedChannelSettings,
     type PushChannelSettings as PushChannelSettings,
     type SMSChannelSettings as SMSChannelSettings,
+    type ChannelAnalyticsResponse as ChannelAnalyticsResponse,
     type ChannelsEntriesCursor as ChannelsEntriesCursor,
     type ChannelListParams as ChannelListParams,
+    type ChannelAnalyticsParams as ChannelAnalyticsParams,
   };
 
   export {
@@ -1674,6 +1697,7 @@ export declare namespace KnockMgmt {
     type GuideRequest as GuideRequest,
     type GuideStep as GuideStep,
     type GuideActivateResponse as GuideActivateResponse,
+    type GuideAnalyticsResponse as GuideAnalyticsResponse,
     type GuideArchiveResponse as GuideArchiveResponse,
     type GuideDiscardResponse as GuideDiscardResponse,
     type GuideUnarchiveResponse as GuideUnarchiveResponse,
@@ -1683,6 +1707,7 @@ export declare namespace KnockMgmt {
     type GuideRetrieveParams as GuideRetrieveParams,
     type GuideListParams as GuideListParams,
     type GuideActivateParams as GuideActivateParams,
+    type GuideAnalyticsParams as GuideAnalyticsParams,
     type GuideArchiveParams as GuideArchiveParams,
     type GuideDiscardParams as GuideDiscardParams,
     type GuideUnarchiveParams as GuideUnarchiveParams,
@@ -1703,10 +1728,13 @@ export declare namespace KnockMgmt {
 
   export {
     Broadcasts as Broadcasts,
+    type AnalyticsMessageCounts as AnalyticsMessageCounts,
+    type AnalyticsMessageEngagement as AnalyticsMessageEngagement,
     type Broadcast as Broadcast,
     type BroadcastRequest as BroadcastRequest,
     type WorkflowWaitForEventStep as WorkflowWaitForEventStep,
     type BroadcastDeleteResponse as BroadcastDeleteResponse,
+    type BroadcastAnalyticsResponse as BroadcastAnalyticsResponse,
     type BroadcastCancelResponse as BroadcastCancelResponse,
     type BroadcastRunResponse as BroadcastRunResponse,
     type BroadcastSendResponse as BroadcastSendResponse,
@@ -1717,6 +1745,7 @@ export declare namespace KnockMgmt {
     type BroadcastRetrieveParams as BroadcastRetrieveParams,
     type BroadcastListParams as BroadcastListParams,
     type BroadcastDeleteParams as BroadcastDeleteParams,
+    type BroadcastAnalyticsParams as BroadcastAnalyticsParams,
     type BroadcastCancelParams as BroadcastCancelParams,
     type BroadcastRunParams as BroadcastRunParams,
     type BroadcastSendParams as BroadcastSendParams,
@@ -1953,6 +1982,13 @@ export declare namespace KnockMgmt {
     type SigningKeysEntriesCursor as SigningKeysEntriesCursor,
     type SigningKeyCreateParams as SigningKeyCreateParams,
     type SigningKeyListParams as SigningKeyListParams,
+  };
+
+  export {
+    Analytics as Analytics,
+    type MessageAnalyticsBreakdown as MessageAnalyticsBreakdown,
+    type AnalyticsMessagesResponse as AnalyticsMessagesResponse,
+    type AnalyticsMessagesParams as AnalyticsMessagesParams,
   };
 
   export type MessageTypeBooleanField = API.MessageTypeBooleanField;
