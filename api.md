@@ -773,3 +773,14 @@ Types:
 Methods:
 
 - <code title="get /v1/analytics/messages">client.analytics.<a href="./src/resources/analytics.ts">messages</a>({ ...params }) -> AnalyticsMessagesResponse</code>
+
+# APILogs
+
+Types:
+
+- <code><a href="./src/resources/api-logs.ts">APILog</a></code>
+
+Methods:
+
+- <code title="get /v1/api_logs/{request_id}">client.apiLogs.<a href="./src/resources/api-logs.ts">retrieve</a>(requestID, { ...params }) -> APILog</code>
+- <code title="get /v1/api_logs">client.apiLogs.<a href="./src/resources/api-logs.ts">list</a>({ ...params }) -> APILogsEntriesCursor</code>

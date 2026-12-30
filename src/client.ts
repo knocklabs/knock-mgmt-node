@@ -36,6 +36,13 @@ import {
   APIKeysEntriesCursor,
 } from './resources/api-keys';
 import {
+  APILog,
+  APILogListParams,
+  APILogRetrieveParams,
+  APILogs,
+  APILogsEntriesCursor,
+} from './resources/api-logs';
+import {
   Asset,
   AssetCreateParams,
   AssetDeleteResponse,
@@ -1380,6 +1387,10 @@ export class KnockMgmt {
    * Analytics report message counts and engagement for the resources in an environment.
    */
   analytics: API.Analytics = new API.Analytics(this);
+  /**
+   * API logs record the requests made to the Knock API in an environment and the responses they got.
+   */
+  apiLogs: API.APILogs = new API.APILogs(this);
 }
 
 KnockMgmt.Templates = Templates;
@@ -1420,6 +1431,7 @@ KnockMgmt.GuideGroups = GuideGroups;
 KnockMgmt.Domains = Domains;
 KnockMgmt.SigningKeys = SigningKeys;
 KnockMgmt.Analytics = Analytics;
+KnockMgmt.APILogs = APILogs;
 
 export declare namespace KnockMgmt {
   export type RequestOptions = Opts.RequestOptions;
@@ -1989,6 +2001,14 @@ export declare namespace KnockMgmt {
     type MessageAnalyticsBreakdown as MessageAnalyticsBreakdown,
     type AnalyticsMessagesResponse as AnalyticsMessagesResponse,
     type AnalyticsMessagesParams as AnalyticsMessagesParams,
+  };
+
+  export {
+    APILogs as APILogs,
+    type APILog as APILog,
+    type APILogsEntriesCursor as APILogsEntriesCursor,
+    type APILogRetrieveParams as APILogRetrieveParams,
+    type APILogListParams as APILogListParams,
   };
 
   export type MessageTypeBooleanField = API.MessageTypeBooleanField;

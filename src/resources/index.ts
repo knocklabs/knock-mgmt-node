@@ -12,6 +12,13 @@ export {
   type APIKeysEntriesCursor,
 } from './api-keys';
 export {
+  APILogs,
+  type APILog,
+  type APILogRetrieveParams,
+  type APILogListParams,
+  type APILogsEntriesCursor,
+} from './api-logs';
+export {
   Analytics,
   type MessageAnalyticsBreakdown,
   type AnalyticsMessagesResponse,
