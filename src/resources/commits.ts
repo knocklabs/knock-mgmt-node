@@ -65,7 +65,7 @@ export class Commits extends APIResource {
 
   /**
    * Promote all changes across all resources to the target environment from its
-   * preceding environment.
+   * preceding environment or a branch.
    *
    * @example
    * ```ts
@@ -356,8 +356,7 @@ export interface CommitRevertResponse {
 export interface CommitListParams extends EntriesCursorParams {
   /**
    * The slug of a branch to use. When `environment` is omitted, the branch is
-   * resolved from Development after the account default is injected. When
-   * `environment` is supplied, it must be `"development"`.
+   * resolved from the account's default environment.
    */
   branch?: string;
 
@@ -440,8 +439,7 @@ export interface CommitCommitAllParams {
 
   /**
    * The slug of a branch to use. When `environment` is omitted, the branch is
-   * resolved from Development after the account default is injected. When
-   * `environment` is supplied, it must be `"development"`.
+   * resolved from the account's default environment.
    */
   branch?: string;
 
@@ -488,12 +486,15 @@ export interface CommitCommitAllParams {
 
 export interface CommitPromoteAllParams {
   /**
-   * A slug of the target environment to which you want to promote all changes from
-   * its directly preceding environment.
+   * A slug of the target environment to which you want to promote all changes. When
+   * a `"branch"` param is also provided, changes will be promoted to this
+   * environment from the given branch. Otherwise, changes will be promoted from the
+   * target environment's directly preceding environment.
    *
    * For example, if you have three environments “development”, “staging”, and
-   * “production” (in that order), setting this param to “production” will promote
-   * all commits not currently in production from staging.
+   * “production” (in that order), setting this param to “production” without
+   * specifying a `"branch"` param will promote all commits not currently in
+   * production from staging.
    *
    * When this param is set to `"development"`, the `"branch"` param must be
    * provided.
@@ -539,8 +540,7 @@ export interface CommitPromoteAllParams {
 export interface CommitRevertParams {
   /**
    * The slug of a branch to use. When `environment` is omitted, the branch is
-   * resolved from Development after the account default is injected. When
-   * `environment` is supplied, it must be `"development"`.
+   * resolved from the account's default environment.
    */
   branch?: string;
 

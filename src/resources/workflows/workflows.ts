@@ -2921,8 +2921,7 @@ export interface WorkflowRetrieveParams {
 
   /**
    * The slug of a branch to use. When `environment` is omitted, the branch is
-   * resolved from Development after the account default is injected. When
-   * `environment` is supplied, it must be `"development"`.
+   * resolved from the account's default environment.
    */
   branch?: string;
 
@@ -2946,8 +2945,7 @@ export interface WorkflowListParams extends EntriesCursorParams {
 
   /**
    * The slug of a branch to use. When `environment` is omitted, the branch is
-   * resolved from Development after the account default is injected. When
-   * `environment` is supplied, it must be `"development"`.
+   * resolved from the account's default environment.
    */
   branch?: string;
 
@@ -2979,8 +2977,7 @@ export interface WorkflowActivateParams {
 
   /**
    * Query param: The slug of a branch to use. When `environment` is omitted, the
-   * branch is resolved from Development after the account default is injected. When
-   * `environment` is supplied, it must be `"development"`.
+   * branch is resolved from the account's default environment.
    */
   branch?: string;
 
@@ -2994,8 +2991,7 @@ export interface WorkflowActivateParams {
 export interface WorkflowAnalyticsParams {
   /**
    * The slug of a branch to use. When `environment` is omitted, the branch is
-   * resolved from Development after the account default is injected. When
-   * `environment` is supplied, it must be `"development"`.
+   * resolved from the account's default environment.
    */
   branch?: string;
 
@@ -3031,8 +3027,7 @@ export interface WorkflowAnalyticsParams {
 export interface WorkflowDiscardParams {
   /**
    * The slug of a branch to use. When `environment` is omitted, the branch is
-   * resolved from Development after the account default is injected. When
-   * `environment` is supplied, it must be `"development"`.
+   * resolved from the account's default environment.
    */
   branch?: string;
 
@@ -3051,8 +3046,7 @@ export interface WorkflowRunParams {
 
   /**
    * Query param: The slug of a branch to use. When `environment` is omitted, the
-   * branch is resolved from Development after the account default is injected. When
-   * `environment` is supplied, it must be `"development"`.
+   * branch is resolved from the account's default environment.
    */
   branch?: string;
 
@@ -3162,8 +3156,7 @@ export interface WorkflowUpsertParams {
 
   /**
    * Query param: The slug of a branch to use. When `environment` is omitted, the
-   * branch is resolved from Development after the account default is injected. When
-   * `environment` is supplied, it must be `"development"`.
+   * branch is resolved from the account's default environment.
    */
   branch?: string;
 
@@ -3200,8 +3193,7 @@ export interface WorkflowValidateParams {
 
   /**
    * Query param: The slug of a branch to use. When `environment` is omitted, the
-   * branch is resolved from Development after the account default is injected. When
-   * `environment` is supplied, it must be `"development"`.
+   * branch is resolved from the account's default environment.
    */
   branch?: string;
 

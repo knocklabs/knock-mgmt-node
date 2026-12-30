@@ -1045,8 +1045,7 @@ export interface BroadcastRetrieveParams {
 
   /**
    * The slug of a branch to use. When `environment` is omitted, the branch is
-   * resolved from Development after the account default is injected. When
-   * `environment` is supplied, it must be `"development"`.
+   * resolved from the account's default environment.
    */
   branch?: string;
 
@@ -1070,8 +1069,7 @@ export interface BroadcastListParams extends EntriesCursorParams {
 
   /**
    * The slug of a branch to use. When `environment` is omitted, the branch is
-   * resolved from Development after the account default is injected. When
-   * `environment` is supplied, it must be `"development"`.
+   * resolved from the account's default environment.
    */
   branch?: string;
 
@@ -1090,8 +1088,7 @@ export interface BroadcastListParams extends EntriesCursorParams {
 export interface BroadcastDeleteParams {
   /**
    * The slug of a branch to use. When `environment` is omitted, the branch is
-   * resolved from Development after the account default is injected. When
-   * `environment` is supplied, it must be `"development"`.
+   * resolved from the account's default environment.
    */
   branch?: string;
 
@@ -1104,8 +1101,7 @@ export interface BroadcastDeleteParams {
 export interface BroadcastAnalyticsParams {
   /**
    * The slug of a branch to use. When `environment` is omitted, the branch is
-   * resolved from Development after the account default is injected. When
-   * `environment` is supplied, it must be `"development"`.
+   * resolved from the account's default environment.
    */
   branch?: string;
 
@@ -1118,8 +1114,7 @@ export interface BroadcastAnalyticsParams {
 export interface BroadcastCancelParams {
   /**
    * The slug of a branch to use. When `environment` is omitted, the branch is
-   * resolved from Development after the account default is injected. When
-   * `environment` is supplied, it must be `"development"`.
+   * resolved from the account's default environment.
    */
   branch?: string;
 
@@ -1137,8 +1132,7 @@ export interface BroadcastRunParams {
 
   /**
    * Query param: The slug of a branch to use. When `environment` is omitted, the
-   * branch is resolved from Development after the account default is injected. When
-   * `environment` is supplied, it must be `"development"`.
+   * branch is resolved from the account's default environment.
    */
   branch?: string;
 
@@ -1206,8 +1200,7 @@ export namespace BroadcastRunParams {
 export interface BroadcastSendParams {
   /**
    * Query param: The slug of a branch to use. When `environment` is omitted, the
-   * branch is resolved from Development after the account default is injected. When
-   * `environment` is supplied, it must be `"development"`.
+   * branch is resolved from the account's default environment.
    */
   branch?: string;
 
@@ -1228,8 +1221,7 @@ export interface BroadcastSendParams {
 export interface BroadcastUnarchiveParams {
   /**
    * The slug of a branch to use. When `environment` is omitted, the branch is
-   * resolved from Development after the account default is injected. When
-   * `environment` is supplied, it must be `"development"`.
+   * resolved from the account's default environment.
    */
   branch?: string;
 
@@ -1252,8 +1244,7 @@ export interface BroadcastUpsertParams {
 
   /**
    * Query param: The slug of a branch to use. When `environment` is omitted, the
-   * branch is resolved from Development after the account default is injected. When
-   * `environment` is supplied, it must be `"development"`.
+   * branch is resolved from the account's default environment.
    */
   branch?: string;
 
@@ -1272,8 +1263,7 @@ export interface BroadcastValidateParams {
 
   /**
    * Query param: The slug of a branch to use. When `environment` is omitted, the
-   * branch is resolved from Development after the account default is injected. When
-   * `environment` is supplied, it must be `"development"`.
+   * branch is resolved from the account's default environment.
    */
   branch?: string;
 

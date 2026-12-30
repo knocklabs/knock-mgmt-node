@@ -374,8 +374,7 @@ export interface TranslationRetrieveParams {
 
   /**
    * The slug of a branch to use. When `environment` is omitted, the branch is
-   * resolved from Development after the account default is injected. When
-   * `environment` is supplied, it must be `"development"`.
+   * resolved from the account's default environment.
    */
   branch?: string;
 
@@ -415,8 +414,7 @@ export interface TranslationListParams extends EntriesCursorParams {
 
   /**
    * The slug of a branch to use. When `environment` is omitted, the branch is
-   * resolved from Development after the account default is injected. When
-   * `environment` is supplied, it must be `"development"`.
+   * resolved from the account's default environment.
    */
   branch?: string;
 
@@ -473,8 +471,7 @@ export interface TranslationDeleteParams {
 export interface TranslationDiscardParams {
   /**
    * The slug of a branch to use. When `environment` is omitted, the branch is
-   * resolved from Development after the account default is injected. When
-   * `environment` is supplied, it must be `"development"`.
+   * resolved from the account's default environment.
    */
   branch?: string;
 
@@ -548,8 +545,7 @@ export interface TranslationUpsertParams {
 
   /**
    * Query param: The slug of a branch to use. When `environment` is omitted, the
-   * branch is resolved from Development after the account default is injected. When
-   * `environment` is supplied, it must be `"development"`.
+   * branch is resolved from the account's default environment.
    */
   branch?: string;
 
@@ -598,8 +594,7 @@ export interface TranslationValidateParams {
 
   /**
    * Query param: The slug of a branch to use. When `environment` is omitted, the
-   * branch is resolved from Development after the account default is injected. When
-   * `environment` is supplied, it must be `"development"`.
+   * branch is resolved from the account's default environment.
    */
   branch?: string;
 

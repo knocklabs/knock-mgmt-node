@@ -482,8 +482,7 @@ export interface PartialRetrieveParams {
 
   /**
    * The slug of a branch to use. When `environment` is omitted, the branch is
-   * resolved from Development after the account default is injected. When
-   * `environment` is supplied, it must be `"development"`.
+   * resolved from the account's default environment.
    */
   branch?: string;
 
@@ -507,8 +506,7 @@ export interface PartialListParams extends EntriesCursorParams {
 
   /**
    * The slug of a branch to use. When `environment` is omitted, the branch is
-   * resolved from Development after the account default is injected. When
-   * `environment` is supplied, it must be `"development"`.
+   * resolved from the account's default environment.
    */
   branch?: string;
 
@@ -534,8 +532,7 @@ export interface PartialDeleteParams {
 export interface PartialDiscardParams {
   /**
    * The slug of a branch to use. When `environment` is omitted, the branch is
-   * resolved from Development after the account default is injected. When
-   * `environment` is supplied, it must be `"development"`.
+   * resolved from the account's default environment.
    */
   branch?: string;
 
@@ -553,8 +550,7 @@ export interface PartialPreviewParams {
 
   /**
    * Query param: The slug of a branch to use. When `environment` is omitted, the
-   * branch is resolved from Development after the account default is injected. When
-   * `environment` is supplied, it must be `"development"`.
+   * branch is resolved from the account's default environment.
    */
   branch?: string;
 
@@ -616,8 +612,7 @@ export interface PartialUpsertParams {
 
   /**
    * Query param: The slug of a branch to use. When `environment` is omitted, the
-   * branch is resolved from Development after the account default is injected. When
-   * `environment` is supplied, it must be `"development"`.
+   * branch is resolved from the account's default environment.
    */
   branch?: string;
 
@@ -654,8 +649,7 @@ export interface PartialValidateParams {
 
   /**
    * Query param: The slug of a branch to use. When `environment` is omitted, the
-   * branch is resolved from Development after the account default is injected. When
-   * `environment` is supplied, it must be `"development"`.
+   * branch is resolved from the account's default environment.
    */
   branch?: string;
 

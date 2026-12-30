@@ -946,8 +946,7 @@ export interface TemplatePreviewParams {
 
   /**
    * Query param: The slug of a branch to use. When `environment` is omitted, the
-   * branch is resolved from Development after the account default is injected. When
-   * `environment` is supplied, it must be `"development"`.
+   * branch is resolved from the account's default environment.
    */
   branch?: string;
 

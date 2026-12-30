@@ -12,7 +12,7 @@ import { path } from '../internal/utils/path';
  */
 export class Branches extends APIResource {
   /**
-   * Creates a new branch off of the development environment with the given slug.
+   * Creates a new branch with the given slug off of an environment.
    *
    * @example
    * ```ts
@@ -89,7 +89,7 @@ export class Branches extends APIResource {
   }
 
   /**
-   * Rebases a branch onto the development environment, bringing in new and updated
+   * Rebases a branch onto its parent environment, bringing in new and updated
    * resources while preserving commits made on the branch.
    *
    * @example

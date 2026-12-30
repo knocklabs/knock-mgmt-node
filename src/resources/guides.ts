@@ -676,8 +676,7 @@ export interface GuideRetrieveParams {
 
   /**
    * The slug of a branch to use. When `environment` is omitted, the branch is
-   * resolved from Development after the account default is injected. When
-   * `environment` is supplied, it must be `"development"`.
+   * resolved from the account's default environment.
    */
   branch?: string;
 
@@ -707,8 +706,7 @@ export interface GuideListParams extends EntriesCursorParams {
 
   /**
    * The slug of a branch to use. When `environment` is omitted, the branch is
-   * resolved from Development after the account default is injected. When
-   * `environment` is supplied, it must be `"development"`.
+   * resolved from the account's default environment.
    */
   branch?: string;
 
@@ -743,8 +741,7 @@ export declare namespace GuideActivateParams {
 
     /**
      * Query param: The slug of a branch to use. When `environment` is omitted, the
-     * branch is resolved from Development after the account default is injected. When
-     * `environment` is supplied, it must be `"development"`.
+     * branch is resolved from the account's default environment.
      */
     branch?: string;
 
@@ -758,8 +755,7 @@ export declare namespace GuideActivateParams {
   export interface GuideScheduledActivationParams {
     /**
      * Query param: The slug of a branch to use. When `environment` is omitted, the
-     * branch is resolved from Development after the account default is injected. When
-     * `environment` is supplied, it must be `"development"`.
+     * branch is resolved from the account's default environment.
      */
     branch?: string;
 
@@ -786,8 +782,7 @@ export declare namespace GuideActivateParams {
 export interface GuideAnalyticsParams {
   /**
    * The slug of a branch to use. When `environment` is omitted, the branch is
-   * resolved from Development after the account default is injected. When
-   * `environment` is supplied, it must be `"development"`.
+   * resolved from the account's default environment.
    */
   branch?: string;
 
@@ -818,8 +813,7 @@ export interface GuideArchiveParams {
 export interface GuideDiscardParams {
   /**
    * The slug of a branch to use. When `environment` is omitted, the branch is
-   * resolved from Development after the account default is injected. When
-   * `environment` is supplied, it must be `"development"`.
+   * resolved from the account's default environment.
    */
   branch?: string;
 
@@ -855,8 +849,7 @@ export interface GuideUpsertParams {
 
   /**
    * Query param: The slug of a branch to use. When `environment` is omitted, the
-   * branch is resolved from Development after the account default is injected. When
-   * `environment` is supplied, it must be `"development"`.
+   * branch is resolved from the account's default environment.
    */
   branch?: string;
 
@@ -893,8 +886,7 @@ export interface GuideValidateParams {
 
   /**
    * Query param: The slug of a branch to use. When `environment` is omitted, the
-   * branch is resolved from Development after the account default is injected. When
-   * `environment` is supplied, it must be `"development"`.
+   * branch is resolved from the account's default environment.
    */
   branch?: string;
 

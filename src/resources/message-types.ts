@@ -50,6 +50,101 @@ export class MessageTypes extends APIResource {
   }
 
   /**
+   * Archives a message type by key across all environments and branches, not only
+   * the one in the request. The token needs the `message_types:manage` permission in
+   * every environment that holds a copy of the message type.
+   *
+   * When the environment is omitted, the account default is used. Message types are
+   * an account-shared catalog stored in Development, so archiving from any root
+   * environment archives that same message type. Archiving renames the message
+   * type's key, so a new message type can use the key.
+   *
+   * Returns a 422 with the code `message_type_in_use` while a guide in any
+   * environment uses the message type, in its current or committed version. Remove
+   * it from those guides first. Returns a 404 when no live message type has the key,
+   * including when it's already archived.
+   *
+   * @example
+   * ```ts
+   * const messageType = await client.messageTypes.delete(
+   *   'email',
+   * );
+   * ```
+   */
+  delete(
+    messageTypeKey: string,
+    params: MessageTypeDeleteParams | null | undefined = {},
+    options?: RequestOptions,
+  ): APIPromise<MessageTypeDeleteResponse> {
+    const { environment } = params ?? {};
+    return this._client.delete(path`/v1/message_types/${messageTypeKey}`, {
+      query: { environment },
+      ...options,
+    });
+  }
+
+  /**
+   * Discards the uncommitted changes to a message type, returning it to its last
+   * committed version. Only the copy the request reads is changed: the branch's copy
+   * when a branch is given, otherwise the shared Development catalog.
+   *
+   * When the environment is omitted, the account default is used. Returns the
+   * message type unchanged when it has no uncommitted changes. Returns a 422 when
+   * the message type has never been committed, or can't be changed in the
+   * environment.
+   *
+   * @example
+   * ```ts
+   * const response = await client.messageTypes.discard('email');
+   * ```
+   */
+  discard(
+    messageTypeKey: string,
+    params: MessageTypeDiscardParams | null | undefined = {},
+    options?: RequestOptions,
+  ): APIPromise<MessageTypeDiscardResponse> {
+    const { branch, environment } = params ?? {};
+    return this._client.put(path`/v1/message_types/${messageTypeKey}/discard`, {
+      query: { branch, environment },
+      ...options,
+    });
+  }
+
+  /**
+   * Restores an archived message type by its original key, with every copy archived
+   * alongside it in other environments and branches. The token needs the
+   * `message_types:manage` permission in every environment that holds a copy of the
+   * archived message type.
+   *
+   * When the environment is omitted, the account default is used. Message types are
+   * an account-shared catalog stored in Development, so unarchiving from any root
+   * environment restores that same message type. When the key was archived more than
+   * once, the most recent archive is restored.
+   *
+   * Returns a 404 when the key isn't archived, including when an earlier or
+   * concurrent request already restored it. Returns a 422 with the code `key_in_use`
+   * when a live message type uses the key.
+   *
+   * @example
+   * ```ts
+   * const response = await client.messageTypes.unarchive(
+   *   'email',
+   * );
+   * ```
+   */
+  unarchive(
+    messageTypeKey: string,
+    params: MessageTypeUnarchiveParams | null | undefined = {},
+    options?: RequestOptions,
+  ): APIPromise<MessageTypeUnarchiveResponse> {
+    const { environment } = params ?? {};
+    return this._client.put(path`/v1/message_types/${messageTypeKey}/unarchive`, {
+      query: { environment },
+      ...options,
+    });
+  }
+
+  /**
    * Updates a message type, or creates a new one if it does not yet exist.
    *
    * When the environment is omitted, the account default is used. Message types are
@@ -272,6 +367,38 @@ export interface MessageTypeVariant {
 }
 
 /**
+ * The response from archiving a message type.
+ */
+export interface MessageTypeDeleteResponse {
+  /**
+   * The result of the archive operation.
+   */
+  result: string;
+}
+
+/**
+ * Wraps the MessageType response under the `message_type` key.
+ */
+export interface MessageTypeDiscardResponse {
+  /**
+   * A message type is a schema for a message that maps to a UI component or element
+   * within your application.
+   */
+  message_type: MessageType;
+}
+
+/**
+ * Wraps the MessageType response under the `message_type` key.
+ */
+export interface MessageTypeUnarchiveResponse {
+  /**
+   * A message type is a schema for a message that maps to a UI component or element
+   * within your application.
+   */
+  message_type: MessageType;
+}
+
+/**
  * Wraps the MessageType response under the `message_type` key.
  */
 export interface MessageTypeUpsertResponse {
@@ -301,8 +428,7 @@ export interface MessageTypeRetrieveParams {
 
   /**
    * The slug of a branch to use. When `environment` is omitted, the branch is
-   * resolved from Development after the account default is injected. When
-   * `environment` is supplied, it must be `"development"`.
+   * resolved from the account's default environment.
    */
   branch?: string;
 
@@ -326,8 +452,7 @@ export interface MessageTypeListParams extends EntriesCursorParams {
 
   /**
    * The slug of a branch to use. When `environment` is omitted, the branch is
-   * resolved from Development after the account default is injected. When
-   * `environment` is supplied, it must be `"development"`.
+   * resolved from the account's default environment.
    */
   branch?: string;
 
@@ -341,6 +466,33 @@ export interface MessageTypeListParams extends EntriesCursorParams {
    * returned. When false, both committed and uncommitted changes will be returned.
    */
   hide_uncommitted_changes?: boolean;
+}
+
+export interface MessageTypeDeleteParams {
+  /**
+   * The environment slug. When omitted, the account's default environment is used.
+   */
+  environment?: string;
+}
+
+export interface MessageTypeDiscardParams {
+  /**
+   * The slug of a branch to use. When `environment` is omitted, the branch is
+   * resolved from the account's default environment.
+   */
+  branch?: string;
+
+  /**
+   * The environment slug. When omitted, the account's default environment is used.
+   */
+  environment?: string;
+}
+
+export interface MessageTypeUnarchiveParams {
+  /**
+   * The environment slug. When omitted, the account's default environment is used.
+   */
+  environment?: string;
 }
 
 export interface MessageTypeUpsertParams {
@@ -362,8 +514,7 @@ export interface MessageTypeUpsertParams {
 
   /**
    * Query param: The slug of a branch to use. When `environment` is omitted, the
-   * branch is resolved from Development after the account default is injected. When
-   * `environment` is supplied, it must be `"development"`.
+   * branch is resolved from the account's default environment.
    */
   branch?: string;
 
@@ -409,8 +560,7 @@ export interface MessageTypeValidateParams {
 
   /**
    * Query param: The slug of a branch to use. When `environment` is omitted, the
-   * branch is resolved from Development after the account default is injected. When
-   * `environment` is supplied, it must be `"development"`.
+   * branch is resolved from the account's default environment.
    */
   branch?: string;
 
@@ -426,11 +576,17 @@ export declare namespace MessageTypes {
     type MessageType as MessageType,
     type MessageTypeRequest as MessageTypeRequest,
     type MessageTypeVariant as MessageTypeVariant,
+    type MessageTypeDeleteResponse as MessageTypeDeleteResponse,
+    type MessageTypeDiscardResponse as MessageTypeDiscardResponse,
+    type MessageTypeUnarchiveResponse as MessageTypeUnarchiveResponse,
     type MessageTypeUpsertResponse as MessageTypeUpsertResponse,
     type MessageTypeValidateResponse as MessageTypeValidateResponse,
     type MessageTypesEntriesCursor as MessageTypesEntriesCursor,
     type MessageTypeRetrieveParams as MessageTypeRetrieveParams,
     type MessageTypeListParams as MessageTypeListParams,
+    type MessageTypeDeleteParams as MessageTypeDeleteParams,
+    type MessageTypeDiscardParams as MessageTypeDiscardParams,
+    type MessageTypeUnarchiveParams as MessageTypeUnarchiveParams,
     type MessageTypeUpsertParams as MessageTypeUpsertParams,
     type MessageTypeValidateParams as MessageTypeValidateParams,
   };

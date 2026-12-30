@@ -21,6 +21,46 @@ describe('resource channels', () => {
   });
 
   // Mock server tests are disabled
+  test.skip('update: only required params', async () => {
+    const responsePromise = client.channels.update('channel_key', { channel: {} });
+    const rawResponse = await responsePromise.asResponse();
+    expect(rawResponse).toBeInstanceOf(Response);
+    const response = await responsePromise;
+    expect(response).not.toBeInstanceOf(Response);
+    const dataAndResponse = await responsePromise.withResponse();
+    expect(dataAndResponse.data).toBe(response);
+    expect(dataAndResponse.response).toBe(rawResponse);
+  });
+
+  // Mock server tests are disabled
+  test.skip('update: required and optional params', async () => {
+    const response = await client.channels.update('channel_key', {
+      channel: {
+        description: 'Receipts and password resets',
+        environment_settings: {
+          development: {
+            channel_settings: { from_address: 'bar', from_name: 'bar' },
+            conditions: {
+              all: [
+                {
+                  operator: 'equal_to',
+                  variable: 'recipient.email_opt_in',
+                  argument: 'true',
+                },
+              ],
+            },
+            is_sandbox: true,
+            provider_settings: { foo: 'bar' },
+          },
+        },
+        name: 'Transactional email',
+        provider: 'email_sendgrid',
+        visible_in: ['workflow', 'broadcast'],
+      },
+    });
+  });
+
+  // Mock server tests are disabled
   test.skip('list', async () => {
     const responsePromise = client.channels.list();
     const rawResponse = await responsePromise.asResponse();
@@ -50,6 +90,18 @@ describe('resource channels', () => {
   });
 
   // Mock server tests are disabled
+  test.skip('delete', async () => {
+    const responsePromise = client.channels.delete('channel_key');
+    const rawResponse = await responsePromise.asResponse();
+    expect(rawResponse).toBeInstanceOf(Response);
+    const response = await responsePromise;
+    expect(response).not.toBeInstanceOf(Response);
+    const dataAndResponse = await responsePromise.withResponse();
+    expect(dataAndResponse.data).toBe(response);
+    expect(dataAndResponse.response).toBe(rawResponse);
+  });
+
+  // Mock server tests are disabled
   test.skip('analytics', async () => {
     const responsePromise = client.channels.analytics('channel_key');
     const rawResponse = await responsePromise.asResponse();
@@ -76,5 +128,45 @@ describe('resource channels', () => {
         { path: '/_stainless_unknown_path' },
       ),
     ).rejects.toThrow(KnockMgmt.NotFoundError);
+  });
+
+  // Mock server tests are disabled
+  test.skip('validate: only required params', async () => {
+    const responsePromise = client.channels.validate('channel_key', { channel: {} });
+    const rawResponse = await responsePromise.asResponse();
+    expect(rawResponse).toBeInstanceOf(Response);
+    const response = await responsePromise;
+    expect(response).not.toBeInstanceOf(Response);
+    const dataAndResponse = await responsePromise.withResponse();
+    expect(dataAndResponse.data).toBe(response);
+    expect(dataAndResponse.response).toBe(rawResponse);
+  });
+
+  // Mock server tests are disabled
+  test.skip('validate: required and optional params', async () => {
+    const response = await client.channels.validate('channel_key', {
+      channel: {
+        description: 'Receipts and password resets',
+        environment_settings: {
+          development: {
+            channel_settings: { from_address: 'bar', from_name: 'bar' },
+            conditions: {
+              all: [
+                {
+                  operator: 'equal_to',
+                  variable: 'recipient.email_opt_in',
+                  argument: 'true',
+                },
+              ],
+            },
+            is_sandbox: true,
+            provider_settings: { foo: 'bar' },
+          },
+        },
+        name: 'Transactional email',
+        provider: 'email_sendgrid',
+        visible_in: ['workflow', 'broadcast'],
+      },
+    });
   });
 });

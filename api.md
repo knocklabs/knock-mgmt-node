@@ -206,6 +206,9 @@ Types:
 - <code><a href="./src/resources/message-types.ts">MessageType</a></code>
 - <code><a href="./src/resources/message-types.ts">MessageTypeRequest</a></code>
 - <code><a href="./src/resources/message-types.ts">MessageTypeVariant</a></code>
+- <code><a href="./src/resources/message-types.ts">MessageTypeDeleteResponse</a></code>
+- <code><a href="./src/resources/message-types.ts">MessageTypeDiscardResponse</a></code>
+- <code><a href="./src/resources/message-types.ts">MessageTypeUnarchiveResponse</a></code>
 - <code><a href="./src/resources/message-types.ts">MessageTypeUpsertResponse</a></code>
 - <code><a href="./src/resources/message-types.ts">MessageTypeValidateResponse</a></code>
 
@@ -213,6 +216,9 @@ Methods:
 
 - <code title="get /v1/message_types/{message_type_key}">client.messageTypes.<a href="./src/resources/message-types.ts">retrieve</a>(messageTypeKey, { ...params }) -> MessageType</code>
 - <code title="get /v1/message_types">client.messageTypes.<a href="./src/resources/message-types.ts">list</a>({ ...params }) -> MessageTypesEntriesCursor</code>
+- <code title="delete /v1/message_types/{message_type_key}">client.messageTypes.<a href="./src/resources/message-types.ts">delete</a>(messageTypeKey, { ...params }) -> MessageTypeDeleteResponse</code>
+- <code title="put /v1/message_types/{message_type_key}/discard">client.messageTypes.<a href="./src/resources/message-types.ts">discard</a>(messageTypeKey, { ...params }) -> MessageTypeDiscardResponse</code>
+- <code title="put /v1/message_types/{message_type_key}/unarchive">client.messageTypes.<a href="./src/resources/message-types.ts">unarchive</a>(messageTypeKey, { ...params }) -> MessageTypeUnarchiveResponse</code>
 - <code title="put /v1/message_types/{message_type_key}">client.messageTypes.<a href="./src/resources/message-types.ts">upsert</a>(messageTypeKey, { ...params }) -> MessageTypeUpsertResponse</code>
 - <code title="put /v1/message_types/{message_type_key}/validate">client.messageTypes.<a href="./src/resources/message-types.ts">validate</a>(messageTypeKey, { ...params }) -> MessageTypeValidateResponse</code>
 
@@ -261,18 +267,24 @@ Types:
 
 - <code><a href="./src/resources/channels.ts">Channel</a></code>
 - <code><a href="./src/resources/channels.ts">ChannelEnvironmentSettings</a></code>
+- <code><a href="./src/resources/channels.ts">ChannelRequest</a></code>
 - <code><a href="./src/resources/channels.ts">ChatChannelSettings</a></code>
 - <code><a href="./src/resources/channels.ts">EmailChannelSettings</a></code>
 - <code><a href="./src/resources/channels.ts">InAppFeedChannelSettings</a></code>
 - <code><a href="./src/resources/channels.ts">PushChannelSettings</a></code>
 - <code><a href="./src/resources/channels.ts">SMSChannelSettings</a></code>
+- <code><a href="./src/resources/channels.ts">ChannelUpdateResponse</a></code>
 - <code><a href="./src/resources/channels.ts">ChannelAnalyticsResponse</a></code>
+- <code><a href="./src/resources/channels.ts">ChannelValidateResponse</a></code>
 
 Methods:
 
 - <code title="get /v1/channels/{channel_key}">client.channels.<a href="./src/resources/channels.ts">retrieve</a>(channelKey) -> Channel</code>
+- <code title="put /v1/channels/{channel_key}">client.channels.<a href="./src/resources/channels.ts">update</a>(channelKey, { ...params }) -> ChannelUpdateResponse</code>
 - <code title="get /v1/channels">client.channels.<a href="./src/resources/channels.ts">list</a>({ ...params }) -> ChannelsEntriesCursor</code>
+- <code title="delete /v1/channels/{channel_key}">client.channels.<a href="./src/resources/channels.ts">delete</a>(channelKey) -> void</code>
 - <code title="get /v1/channels/{channel_key}/analytics">client.channels.<a href="./src/resources/channels.ts">analytics</a>(channelKey, { ...params }) -> ChannelAnalyticsResponse</code>
+- <code title="put /v1/channels/{channel_key}/validate">client.channels.<a href="./src/resources/channels.ts">validate</a>(channelKey, { ...params }) -> ChannelValidateResponse</code>
 
 # Members
 
