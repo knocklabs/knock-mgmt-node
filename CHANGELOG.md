@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.52.0](https://github.com/knocklabs/knock-mgmt-node/compare/v0.51.0...v0.52.0) (2027-01-01)
+
+
+### Features
+
+* Add API log listing and lookup by request ID (v0.1.1881) ([6609708](https://github.com/knocklabs/knock-mgmt-node/commit/66097088041f126e246bab0a07d84c633462fabe))
+* add channel upsert, validate, and delete plus message type archive controls (v0.1.1882) ([2ee4a2b](https://github.com/knocklabs/knock-mgmt-node/commit/2ee4a2bf3f119298eb5bc94c8fd6c9da12d2bfba))
+* Commit responses now include promoted_at, the time a promote copied a commit (v0.1.1875) ([f3820b6](https://github.com/knocklabs/knock-mgmt-node/commit/f3820b6bead7660c2ed3212f50ec038968b45e4a))
+
 ## [0.51.0](https://github.com/knocklabs/knock-mgmt-node/compare/v0.50.0...v0.51.0) (2026-12-29)
 
 
